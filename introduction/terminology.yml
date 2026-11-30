@@ -12,3 +12,13 @@
     designation: capability
     description: |
         expression of the  ability of a system, product, or process to meet current or projected business goals
+  - entry:
+    designation: software
+    description: |
+        set of instructions or commands that tells a computer how to perform a specific task. Avoid stand-alone usage of ambiguous synonyms like: "solution"; "candidate"; "system".
+  - entry:
+    designation: building block software
+    description: |
+        a software (see entry "software") conformant to a certain degree to the GovStack Building Block specifications
+---
+
