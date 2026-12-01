@@ -42,3 +42,13 @@
     description: |
       the list of extensions, and of alternatives of variation points, that a software solution claims. It is supplied with the software solution when it is assessed.
     designated_at: govstack:spec
+  - entry:
+    designation: software
+    description: |
+        set of instructions or commands that tells a computer how to perform a specific task. Avoid stand-alone usage of ambiguous synonyms like: "solution"; "candidate"; "system".
+  - entry:
+    designation: building block software
+    description: |
+        a software (see entry "software") conformant to a certain degree to the GovStack Building Block specifications
+---
+
