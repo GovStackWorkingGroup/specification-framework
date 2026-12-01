@@ -14,8 +14,8 @@ Fill in the tables as the conversations happen, and keep this document with the 
 |---|---|---|
 | 1. Audience | Who the specification is written for | Calibrates every chapter |
 | 2. Groundwork reading | What already exists, and what we take from it | `introduction/references.md` |
-| 3. Use cases and workflows | Where the Building Block appears in real services | Workflows in `requirements/` |
-| 4. Capabilities and functionalities | What the Building Block provides, and how it is organised | `introduction/purpose.md` (capabilities), `introduction/technical_overview.md` (functionalities), one `requirements/` file per functionality |
+| 3. Use cases and workflows | Where the Building Block appears in real services | Workflows in the functionality files under `modules/` |
+| 4. Capabilities and functionalities | What the Building Block provides, and how it is organised | `introduction/purpose.md` (capabilities), `introduction/technical_overview.md` (functionalities), one file per functionality under `modules/` |
 | 5. Actors and interfaces | Who and what the Building Block deals with | `introduction/technical_overview.md`, `resources/tests/` |
 | 6. Boundary | What this specification leaves to others | `introduction/scope.md` |
 | 7. Scope statement | The draft scope | `introduction/scope.md` |
@@ -111,7 +111,7 @@ Turn the marked steps into the shape of the specification.
 | `custody` | Credential Custody | A person keeps the credentials issued to them and can use them whenever they need to |
 | | | |
 
-**Functionalities** organise the requirements. Group the marked steps from section 3 into functionalities. Each functionality becomes one file in `requirements/`, and each must realise at least one capability. A functionality may realise several capabilities, and a capability is often realised by several functionalities.
+**Functionalities** organise the requirements. Group the marked steps from section 3 into functionalities. Each functionality becomes one file in the `functionalities/` folder of the core or of an extension, under `modules/`, and each must realise at least one capability. A functionality may realise several capabilities, and a capability is often realised by several functionalities.
 
 | Functionality | Steps from section 3 | Capabilities it realises |
 |---|---|---|

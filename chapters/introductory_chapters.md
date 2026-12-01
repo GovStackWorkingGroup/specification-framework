@@ -132,7 +132,7 @@ Its boundary includes <what is inside>. It excludes <closely related things outs
 It is applicable to any software solution claiming conformance to <publication identifier>.
 ```
 
-When the specification has extensions, add a conformance statement: what every conformant software solution meets, and what a software solution adds by claiming each extension.
+When the specification has extensions, add a conformance statement: what every conformant software solution meets, and what a software solution adds by claiming each extension. List only `PUBLISHED` extensions, which are the only ones a software solution can claim. Name extensions that are released but not yet published in a separate sentence, as not yet claimable.
 
 ```markdown
 A conformant software solution meets the core of this document. It may also claim one or more of these
@@ -232,22 +232,24 @@ Keep it short: one to four paragraphs, and a table of sources when there are mor
 
 ## Functionalities
 
-List the functionalities the specification is organised by, with one sentence each. Each functionality has its own file in `requirements/`, and the names here match the file titles exactly. The **Description** column repeats the `description` field of the file. The **Realises** column names the capabilities from the *Value* section of the Purpose that the functionality realises, and matches its `realises` field. The **Conformance** column says whether the functionality is in the core, which every conformant software solution meets, or in an extension, which a software solution may claim in addition to the core. It matches the `conformance` and `extension` fields of the functionality's file (see `chapters/functionalities_and_extensions.md`).
+List the functionalities the specification is organised by, with one sentence each. Each functionality has its own file in the `functionalities/` folder of its module under `modules/`, and the names here match the file titles exactly. The **Description** column repeats the `description` field of the file. The **Realises** column names the capabilities from the *Value* section of the Purpose that the functionality realises, and matches its `realises` field. The **Conformance** column says whether the functionality is in the core, which every conformant software solution meets, or in an extension, which a software solution may claim in addition to the core. It matches the `conformance` and `extension` fields of the functionality's file, and the module folder the file sits in (see `chapters/functionalities_and_extensions.md`).
 
 | Functionality | Realises | Conformance | Description | Requirements |
 |---|---|---|---|---|
-| Credential Intake | Credential Custody | Core | Receiving a credential the Holder supplies, recognising its format, and checking it before it is stored | `requirements/credential-intake.md` |
-| Credential Management | Credential Custody, Holder Control | Core | Keeping, displaying, deleting, backing up and recovering credentials | `requirements/credential-management.md` |
-| Holder Consent | Holder Control | Core | Showing the Holder what is requested and recording their decision | `requirements/holder-consent.md` |
-| Credential Presentation | Selective Disclosure | Core | Presenting a credential with only the attributes the Holder agreed to disclose | `requirements/credential-presentation.md` |
-| Credential Issuance | Credential Custody | Issuance extension | Obtaining credentials from a Credential Issuer through the issuance exchange | `requirements/credential-issuance.md` |
-| Presentation Exchange | Selective Disclosure | Presentation extension | Answering a Credential Verifier's request through the presentation exchange | `requirements/presentation-exchange.md` |
+| Credential Intake | Credential Custody | Core | Receiving a credential the Holder supplies, recognising its format, and checking it before it is stored | `modules/core/functionalities/credential-intake.md` |
+| Credential Management | Credential Custody, Holder Control | Core | Keeping, displaying, deleting, backing up and recovering credentials | `modules/core/functionalities/credential-management.md` |
+| Holder Consent | Holder Control | Core | Showing the Holder what is requested and recording their decision | `modules/core/functionalities/holder-consent.md` |
+| Credential Presentation | Selective Disclosure | Core | Presenting a credential with only the attributes the Holder agreed to disclose | `modules/core/functionalities/credential-presentation.md` |
+| Credential Issuance | Credential Custody | Issuance extension | Obtaining credentials from a Credential Issuer through the issuance exchange | `modules/extensions/issuance/functionalities/credential-issuance.md` |
+| Presentation Exchange | Selective Disclosure | Presentation extension | Answering a Credential Verifier's request through the presentation exchange | `modules/extensions/presentation/functionalities/presentation-exchange.md` |
 
 Then explain how the functionalities divide the capabilities. Where several functionalities realise one capability, say how they divide it, and when some of them are in an extension, what a software solution that claims the extension provides beyond the core. Why these functionalities were chosen is already in the *Market assessment*; do not repeat it here.
 
 ### Core and extensions
 
 When the specification has extensions, explain how its functionalities divide between the core and the extensions. A specification without extensions says so in one sentence, and skips the rest of this section.
+
+This section is a summary for readers of the overview. Each module also opens with its own `introduction.md`, in `modules/core/` and `modules/extensions/<id>/`, which a reader of the requirements meets first. Keep the two consistent: what this section says about a module is a shorter form of its introduction.
 
 Explain the **core** first, and why it stands alone: what a software solution that meets only the core can do, and why that is enough to make it an instance of the Building Block. A reader who knows what the core guarantees knows what every conformant software solution guarantees.
 
@@ -260,7 +262,8 @@ Then list the **extensions**, one row each:
 
 Guidance:
 
-- The extensions listed here match the `extensions` declared in `metadata.yml`, with the same titles
+- The extensions listed here are the folders under `modules/extensions/`, with the titles declared in their `introduction.md`
+- Mark every extension that is not `PUBLISHED` with its status after its title, for example "Remote Presentation (`DRAFT`)". A buyer cannot require it yet. Leave out `WITHDRAWN` extensions
 - **Adds** says what a software solution that claims the extension can do that the core alone cannot. Write it for a buyer deciding whether to require the extension
 - **Role served** names the role the Building Block performs through the extension, and the Domain Reference Architecture that describes it. Leave it empty when the extension serves no particular role
 - Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, or it depends on infrastructure that not every deployment has
@@ -337,8 +340,8 @@ When present, list what passes across each interface, in which direction, and wh
 
 | Interface | Counterpart | Direction | Functionality | Type | Contract defined in |
 |---|---|---|---|---|---|
-| Credential issuance | Credential Issuer | Inbound | Credential Issuance | Protocol | `govstack:ra:credentials`, realised by `requirements/credential-issuance.md` |
-| Presentation exchange | Credential Verifier | Inbound request, outbound response | Presentation Exchange | Protocol | `govstack:ra:credentials`, realised by `requirements/presentation-exchange.md` |
+| Credential issuance | Credential Issuer | Inbound | Credential Issuance | Protocol | `govstack:ra:credentials`, realised by `modules/extensions/issuance/functionalities/credential-issuance.md` |
+| Presentation exchange | Credential Verifier | Inbound request, outbound response | Presentation Exchange | Protocol | `govstack:ra:credentials`, realised by `modules/extensions/presentation/functionalities/presentation-exchange.md` |
 | Trust and status lookup | Trust Registry | Outbound | Credential Issuance, Presentation Exchange | Service | `govstack:ra:credentials` |
 | Consent prompt | Holder | Outbound prompt, inbound decision | Holder Consent | User interface | This specification |
 
@@ -369,8 +372,9 @@ Guidance:
 - [ ] A capability realised only by extension functionalities is said to be so in the Purpose
 - [ ] The scope states what the Building Block is and where its boundary sits
 - [ ] The Market assessment says what was surveyed and why it led to the functionalities listed
-- [ ] Every functionality in the Technical Overview has a file in `requirements/`, with the same name
-- [ ] The **Conformance** column of every functionality matches the `conformance` and `extension` fields of its file, and the extensions listed match those declared in `metadata.yml`
+- [ ] Every functionality in the Technical Overview has a file in a `functionalities/` folder under `modules/`, with the same name
+- [ ] The **Conformance** column of every functionality matches the `conformance` and `extension` fields of its file and the folder it sits in, and the extensions listed are the folders under `modules/extensions/`
+- [ ] The core and every extension have an `introduction.md`, consistent with what the Technical Overview says about them
 - [ ] A software solution that meets only the core is a useful instance of the Building Block, and the Technical Overview says why
 - [ ] Every extension has at least one `REQUIRED` requirement, and appears in the conformance statement and in **Covered** in `scope.md`
 - [ ] When the actor and interface tables are present, every actor in the functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table

@@ -3,7 +3,7 @@ title: Functionalities and Extensions
 ---
 
 {% hint style="info" %}
-This chapter describes the mechanisms proposed in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`) for core and extensions, and in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`) for capabilities. Neither has yet been decided by the Architecture Committee.
+This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`), which has not yet been decided.
 {% endhint %}
 
 A Building Block specification is organised by functionalities, and each functionality realises one or more capabilities. This chapter says what a capability is, what a functionality is, how the two are linked, and how a specification sorts its functionalities into a **core**, which every conformant software solution meets, and **extensions**, which a software solution may claim in addition to the core.
@@ -40,9 +40,9 @@ Capabilities and functionalities answer different questions, for different reade
 |---|---|---|
 | Answers | What the Building Block makes possible | What a conformant software solution does, and for which actor |
 | Written for | A decision-maker or buyer reading the *Purpose* | An implementer or assessor reading the requirements |
-| Carries requirements | No | Yes, in its file in `requirements/` |
-| Core or extension | Neither. It follows from the functionalities that realise it | Exactly one of the two |
-| Declared in | `metadata.yml`, `capabilities` | Its own file in `requirements/` |
+| Carries requirements | No | Yes, in its own file |
+| Core or extension | Neither. It follows from the functionalities that realise it | Exactly one of the two, in its `conformance` and `extension` fields, and shown by the folder its file sits in |
+| Declared in | `metadata.yml`, `capabilities` | Its own file, in the `functionalities/` folder of its module under `modules/` |
 
 A functionality names the capabilities it realises in its `realises` field. The link is many-to-many. One capability is often realised by several functionalities, and these may sit on both sides of the line between the core and an extension: in the Wallet, Credential Intake (core) and Credential Issuance (Issuance extension) both realise Credential Custody. One functionality may also realise several capabilities: Credential Management realises both Credential Custody and Holder Control.
 
@@ -59,7 +59,7 @@ A Domain Reference Architecture has capabilities of its own, in its capability m
 
 # Functionalities
 
-A functionality is a service the Building Block provides to an actor outside it, realised by a set of requirements. It is the unit a specification is organised by: each functionality has its own file in `requirements/`, and the functionalities named in the Technical Overview are those files, with the same names (`chapters/structure_of_specifications.md`).
+A functionality is a service the Building Block provides to an actor outside it, realised by a set of requirements. It is the unit a specification is organised by: each functionality has its own file in the `functionalities/` folder of the core or of one extension, under `modules/`, and the functionalities named in the Technical Overview are those files, with the same names (`chapters/structure_of_specifications.md`).
 
 This follows the "feature" organisation of requirements in ISO/IEC/IEEE 29148: a feature is a service the system provides externally, which may need a sequence of inputs to produce its result. A functionality is such a feature, and the sequence of inputs and responses that realises it is its workflow, described in the body of its file.
 
@@ -100,40 +100,109 @@ requirements:
 
 `conformance` defaults to `CORE`. A specification with no extensions is all core.
 
+## Layout
+
+The core and each extension are **modules** of the specification. Each module has a folder under `modules/`, at the root of the repository, and each functionality file sits in the folder of the module its classifiers name:
+
+```text
+modules/
+├── core/
+│   ├── introduction.md
+│   └── functionalities/
+│       ├── credential-intake.md
+│       ├── credential-management.md
+│       ├── credential-presentation.md
+│       ├── holder-consent.md
+│       └── key-management.md
+└── extensions/
+    ├── issuance/
+    │   ├── introduction.md
+    │   └── functionalities/
+    │       └── credential-issuance.md
+    └── presentation/
+        ├── introduction.md
+        └── functionalities/
+            └── presentation-exchange.md
+```
+
+| Folder | Holds |
+|---|---|
+| `modules/core/` | The functionalities whose `conformance` is `CORE` |
+| `modules/extensions/<id>/` | The functionalities of one extension. The name of the folder is the extension's id |
+| `introduction.md` | In each module: prose that introduces the module to a reader of the requirements. In an extension, its front matter also declares the extension |
+| `functionalities/` | In each module: one file per functionality, in the format of the requirement file template (`chapters/structure_of_specifications.md`) |
+
+A specification with no extensions has only `modules/core/`, and no `extensions/` folder.
+
+The folder of a functionality file and its `conformance` and `extension` fields say the same thing twice: the folder for a reader of the repository and the table of contents, the fields for the compiler and the compliance process. The two must agree. When a folder disagrees with the fields of a file, the specification fails to compile, and the Working Group corrects whichever is wrong. To move a functionality to another module, change its fields and move its file in the same change.
+
 ## The core
 
 The core is what makes a software solution an instance of the Building Block. A software solution that meets the core is a useful, conformant product on its own, even if it claims no extension.
 
 The core of a specification is never empty, and never depends on an extension.
 
+`modules/core/introduction.md` says what a software solution that meets only the core can do, and why that is enough to make it an instance of the Building Block. A reader who knows what the core guarantees knows what every conformant software solution guarantees.
+
 ## Extensions
 
 An extension is a named set of one or more functionalities that a software solution may claim in addition to the core. A software solution that claims an extension meets every `REQUIRED` requirement in it, as it does for the core. An extension is therefore all or nothing: a software solution cannot claim half of one.
 
-Each extension is declared once, in `metadata.yml`:
+Each extension is declared once, in the front matter of its `introduction.md`. For `modules/extensions/issuance/introduction.md`:
 
 ```yaml
-extensions:
-  - id: issuance
-    title: Issuance
-    description: Obtaining credentials from an Issuer through the issuance exchange.
-    role: Credential Holder, towards the Credential Issuer
-    reference_architecture: govstack:ra:credentials # optional
-    requires: [] # ids of other extensions this one depends on
+---
+id: issuance # kebab-case; the name of the extension's folder
+status: DRAFT # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
+title: Issuance
+description: Obtaining credentials from an Issuer through the issuance exchange.
+role: Credential Holder, towards the Credential Issuer
+reference_architecture: govstack:ra:credentials # optional
+requires: [] # ids of other extensions this one depends on
+---
 ```
 
 | Field | Content |
 |---|---|
-| `id` | A short identifier, unique in the specification and never reused |
+| `id` | A short identifier in `kebab-case`, lowercase words joined by hyphens, unique in the specification. The extension's folder carries the same name, `modules/extensions/<id>/`. Permanent once the extension is accepted: never changed and never reused |
+| `status` | Where the extension is in its lifecycle (see *Status of an extension*). `DRAFT` when missing |
 | `title` | The name used in the Technical Overview, the scope and GovMarket |
 | `description` | One sentence: what a software solution that claims the extension can do that the core alone cannot |
 | `role` | The role the Building Block performs through the extension, and towards whom. Optional when the extension serves no particular role |
 | `reference_architecture` | The Domain Reference Architecture that describes that role. Optional |
 | `requires` | Other extensions a software solution must also claim when it claims this one |
 
+The body of the extension's `introduction.md` says what a software solution that claims the extension can do that the core alone cannot, written for a buyer deciding whether to require it, and why the extension is not core (see *Deciding what is core and what is an extension*). The *Core and extensions* section of the Technical Overview summarises every module in one table; the introduction of each module is where a reader of the requirements finds it in full (`chapters/introductory_chapters.md`).
+
+The core has no `id` and no `status`. It is what the specification is, and it is released with every version.
+
+### Status of an extension
+
+An extension moves through the same lifecycle as a requirement (`chapters/requirements.md`, *Requirement status*; ARCH-ADR-5), as a whole:
+
+| Status | Meaning | Can be claimed |
+|---|---|---|
+| `DRAFT` | Being written. Its id, functionalities and declaration may change freely | No |
+| `CANDIDATE` | Submitted to the Working Group's review: is it an extension and not core, do its functionalities stand together, is its declaration complete | No |
+| `ACCEPTED` | Approved by the Working Group, not yet in a released version. Its id is now permanent | No |
+| `PUBLISHED` | In a released version of the specification | Yes |
+| `DEPRECATED` | Retired. It keeps its folder, id and requirements, so that past claims can be audited, and may be reinstated as `PUBLISHED` | No new claims |
+| `WITHDRAWN` | Abandoned before publication. Before acceptance it may be deleted or reopened as `DRAFT`; after acceptance it keeps its folder, so that its id is never reused | No |
+
+The permitted transitions are those of a requirement: `DRAFT` to `CANDIDATE` or `WITHDRAWN`; `CANDIDATE` to `DRAFT`, `WITHDRAWN` or `ACCEPTED`; `WITHDRAWN` to `DRAFT`, only before acceptance; `ACCEPTED` to `PUBLISHED`, when a version containing it is released, or to `WITHDRAWN`; `PUBLISHED` to `DEPRECATED`; and `DEPRECATED` back to `PUBLISHED`.
+
+The status of an extension and the status of its requirements work together:
+
+- A requirement in an extension takes part in compliance only when both the requirement and its extension are `PUBLISHED`.
+- A requirement is `PUBLISHED` only in an extension that is `PUBLISHED` or `DEPRECATED`. When a version is released, an `ACCEPTED` extension and the `ACCEPTED` requirements in it become `PUBLISHED` together.
+- The one exception is a requirement already published elsewhere and moved into an extension that is not yet published, in a major release. It keeps its `PUBLISHED` status, since a published requirement never returns to an unpublished one, but it binds only once its new extension is published.
+- A released version may contain extensions that are not yet published, so that implementations can experiment with them. They are rendered as not normative, and cannot be claimed.
+- A `PUBLISHED` extension requires only `PUBLISHED` extensions, so that it can always be claimed.
+- Deprecating an extension does not change the status of its requirements. They stop binding because the extension can no longer be claimed.
+
 Rules:
 
-1. A functionality is either core or in exactly one extension. Its requirements are not split between the two.
+1. A functionality is either core or in exactly one extension, and its file sits in the `functionalities/` folder of that module. Its requirements are not split between the two.
 2. An extension may add to the behaviour of a core functionality when it is claimed. It may not weaken or replace a core requirement.
 3. An extension may require other extensions. The core never depends on an extension, and there are no cycles.
 4. A variation point (ARCH-ADR-6) may sit in an extension. It then binds only the software solutions that claim the extension.
@@ -178,7 +247,8 @@ An extension names the role it serves and the reference architecture that descri
 - A software solution declares the extensions it claims, in its conformance declaration. For each claimed extension, and each extension it requires, the software solution meets every `REQUIRED` requirement.
 - The requirements of an extension that is not claimed are **not applicable**, neither passed nor failed. A `RECOMMENDED` requirement in an unclaimed extension is left out of the share GovMarket reports.
 - GovMarket shows the claimed extensions as facts about the software solution, not as a score: "Wallet 2.0: core, Issuance, Presentation". A buyer can filter on them, and cite them in a procurement.
-- An extension takes part in compliance through its `PUBLISHED` requirements (ARCH-ADR-5). An extension can be introduced with `DRAFT` requirements, so that implementations can experiment with it before it binds anything.
+- A software solution can claim only a `PUBLISHED` extension, and is judged on the extension's `PUBLISHED` requirements (ARCH-ADR-5). An extension can be released before it is published, so that implementations can experiment with it before it binds anything.
+- A `DEPRECATED` extension is not accepted in a new conformance declaration. GovMarket keeps the claims made while it was published, marked as deprecated.
 
 # Versioning
 
@@ -186,9 +256,11 @@ An extension's requirements follow the rules of *Versioning and Change Documenta
 
 | Change | Release | Reason |
 |---|---|---|
-| Adding an extension | minor | No existing claim changes |
+| Publishing an extension, or reinstating a deprecated one | minor | No existing claim changes |
+| Changing the status of an extension that is not published, including withdrawing an accepted one | none of its own | Nothing a software solution can claim changes |
 | Moving a functionality from the core into an extension | major | Every citation of the specification loses a guarantee |
 | Moving a functionality from an extension into the core | major | Every software solution gains obligations |
+| Moving a functionality from one extension into another | major | What each claim guarantees changes |
 | Deprecating an extension | major | Software solutions that claim it lose their claim |
 | Adding an extension to another one's `requires` | major | Software solutions that claim the first must now claim the second |
 
@@ -231,7 +303,7 @@ A complete worked example of the introductory chapters, with this split, is in `
 
 - ARCH-ADR-5, *Separate a requirement's obligation level from its lifecycle status*
 - ARCH-ADR-6 (proposed), *Model alternative and conditional requirements*
-- ARCH-ADR-7 (proposed), *Organise a specification's functionalities into a core and extensions*
+- ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 - ARCH-TDR-1 (proposed), *Declare capabilities and link functionalities to them*
 - ISO/IEC/IEEE 29148:2018, *Systems and software engineering — Life cycle processes — Requirements engineering*
 - OGC 08-131r3, *The Specification Model — A Standard for Modular Specifications*, Open Geospatial Consortium, 2009

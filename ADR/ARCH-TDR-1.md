@@ -38,7 +38,7 @@ The Wallet worked example (`resources/examples/wallet/introduction/overview.md`)
 | Selective Disclosure | Key Management, Credential Presentation | Presentation Exchange (Presentation) |
 | Holder Control | Holder Consent, Credential Management | |
 
-The link is many-to-many. One capability needs several functionalities, and Credential Management serves two capabilities. A capability also crosses the line between the core and an extension, which ARCH-ADR-7 (proposed) draws per functionality.
+The link is many-to-many. One capability needs several functionalities, and Credential Management serves two capabilities. A capability also crosses the line between the core and an extension, which ARCH-ADR-7 draws per functionality.
 
 The *Description* is built on functionalities: the functionality map, the actor table ("reaches the Building Block through") and the interface table ("realised by") all assume a unit that an actor reaches through an interface. A capability, stated as an outcome, is not such a unit.
 
@@ -73,7 +73,7 @@ The author recommends **Option 4**. It is the only option that makes the link ch
 
 ### Fields
 
-Capabilities are declared once, in `metadata.yml`, next to `extensions`:
+Capabilities are declared once, in `metadata.yml`:
 
 ```yaml
 capabilities:
@@ -82,7 +82,7 @@ capabilities:
     description: A person keeps the credentials issued to them and can use them whenever they need to.
 ```
 
-Each functionality lists the capabilities it realises. Its existing `capability` field, which describes the functionality, is renamed `description`, and the *Functionalities* table of the overview repeats it:
+Each functionality lists the capabilities it realises. Its existing `capability` field, which describes the functionality, is renamed `description`, and the *Functionalities* table of the overview repeats it. For `modules/extensions/issuance/functionalities/credential-issuance.md`:
 
 ```yaml
 ---
@@ -126,7 +126,7 @@ Capabilities are informative content under *Versioning and Change Documentation*
 * *Introductory Chapters* gains a **Realises** column in the *Functionalities* table, replaces the paragraph that explained in prose which capability each functionality realises with guidance on how functionalities divide a capability, and adds the new checks before publication.
 * *Structure of Specifications* and `bb-template` replace `capability` with `description` and `realises` in the requirement file template, and `bb-template`'s `metadata.yml` gains `capabilities`.
 * The preparatory work guide (`resources/preparatory_work.md`) gives each capability an id, and allows a functionality to realise several.
-* ARCH-ADR-7 (proposed) shows a functionality file with the `description` field, as renamed here.
+* ARCH-ADR-7 shows a functionality file with the `description` field, as renamed here.
 * The Specification Framework's own requirement files (`requirements/`) use `description` and `realises`.
 * A Domain Reference Architecture can cite a Building Block's capabilities by id in its Part 3, *Capability mapping*. The Building Block's capabilities never reference the reference architecture.
 * The `publications-compiler` requirements parser implements the checks above.
@@ -169,7 +169,7 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * Good, because which capabilities a core-only software solution provides becomes derivable, not asserted
 * Good, because "capability" gets one meaning
 * Good, because existing specifications stay valid, with a warning
-* Neutral, because `metadata.yml` gains one more block, next to `extensions`
+* Neutral, because `metadata.yml` gains one more block
 * Bad, because every functionality carries one more field, and the overview table one more column, which must be kept in step with the files
 
 ## More information
@@ -180,5 +180,5 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * `resources/preparatory_work.md`, section 4, *Capabilities and functionalities*
 * `resources/examples/wallet/introduction/overview.md`
 * `govstack-process/chapters/reference_architectures.md`, Part 3, *Capability mapping*
-* ARCH-ADR-7 (proposed), *Organise a specification's functionalities into a core and extensions*
+* ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 * ISO/IEC/IEEE 29148:2018, the "feature" organisation of requirements, which GovStack functionalities follow (`chapters/functionalities_and_extensions.md`, *Functionalities*)
