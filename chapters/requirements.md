@@ -17,7 +17,7 @@ The requirements are the normative content of a Building Block specification. A 
 
 A requirement is a single, verifiable statement of something the Building Block software does or is. Its subject is always the Building Block software, as delimited in *Subject and applicability* in the scope (`chapters/introductory_chapters.md`). A statement whose subject is a person, an organisation or another system is not a requirement of this specification, because nobody can submit that subject for assessment.
 
-Each requirement belongs to exactly one functionality, and lives in that functionality's file in the `functionalities/` folder of its conformance profile (`chapters/structure_of_specifications.md`, *Functionality files*). Requirements every Building Block shares, such as transport security or structured logging, are cross-functional requirements. They live in `govstack:spec:cfr` and are inherited, not restated.
+Each requirement belongs to exactly one functionality, and lives in that functionality's file in the `functionalities/` folder of its module, the core or an extension (`chapters/structure_of_specifications.md`, *Functionality files*). Requirements every Building Block shares, such as transport security or structured logging, are cross-functional requirements. They live in `govstack:spec:cfr` and are inherited, not restated.
 
 # Writing the statement
 
@@ -191,7 +191,7 @@ The interaction type says where a tester has to stand to see the requirement met
 | `FILE` | reads or writes a file or data package in a defined format | This specification, or an external standard for the format | Sample files, and a validator for the files produced |
 | `INTERNAL` | has a characteristic that does not cross any boundary | This specification | Indirect observation, or evidence artefacts |
 
-The first seven types are the interface types of the optional *Interfaces* table in the introduction of each conformance profile (`chapters/functionalities_and_extensions.md`, *The introduction of a conformance profile*). When the table is present, a requirement of the profile of any type except `INTERNAL` realises one of the interfaces listed there.
+The first seven types are the interface types of the optional *Interfaces* table in the introduction of each module (`chapters/functionalities_and_extensions.md`, *The introduction of a module*). When the table is present, a requirement of the module of any type except `INTERNAL` realises one of the interfaces listed there.
 
 ## Deciding the type
 
@@ -211,7 +211,7 @@ Rules:
 1. Every requirement has exactly one interaction type. A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
 2. A requirement of type `SERVICE_API` names its operation in `api_operation_id`, and that operation exists in `resources/api.yml`.
 3. A requirement of type `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` whose contract is defined elsewhere names that contract in `contract`: a publication identifier with the operation, role or section, or a document listed in `references.md`.
-4. When the introduction of a conformance profile has an *Interfaces* table, every interface in it is realised by at least one requirement of the profile of the matching type, and every requirement of the profile that is not `INTERNAL` realises an interface listed in it.
+4. When the introduction of a module has an *Interfaces* table, every interface in it is realised by at least one requirement of the module of the matching type, and every requirement of the module that is not `INTERNAL` realises an interface listed in it.
 5. Interfaces inherited from the cross-functional requirements, such as logging and monitoring, are not given an interaction type here. They belong to the requirements of `govstack:spec:cfr`.
 
 Guidance:
@@ -241,7 +241,7 @@ Requirements for the abstract Example Building Block (`resources/abstract_exampl
 
 | Where | Use |
 |---|---|
-| *Interfaces* in the introduction of a conformance profile, when present | Each interface is realised by requirements of its type. A row with none is missing its requirements |
+| *Interfaces* in the introduction of a module, when present | Each interface is realised by requirements of its type. A row with none is missing its requirements |
 | Compliance tests | The type tells the test author which harness the requirement needs: client, stand-in, simulator, reference hardware, sample files or evidence |
 | Versioning | The rules in *Interface changes* (`chapters/versioning_and_change_documentation.md`) apply to `SERVICE_API` requirements. Changes to the contract of a `CONSUMED_API`, `PROTOCOL` or `FILE` requirement are judged by the same question: does an existing software solution or counterpart break? |
 | Extensions | A software solution that claims only the core never needs a harness for the types used only in extensions |

@@ -8,15 +8,15 @@ The `introduction/` directory of a Building Block specification opens the public
 |---|---|
 |`purpose.md`|Why the Building Block exists|
 | `scope.md` | What **this document** covers, and what it leaves to others |
-| `technical_overview.md` | Why the specification is divided into these conformance profiles, what each is suited to, and what a conformance claim looks like |
+| `technical_overview.md` | Why the specification is divided into a core and these extensions, what each is suited to, and what a conformance claim looks like |
 |`terminology.yml`| A selection of terms that help explain key concepts on the Specification |
 | `references.md` | List of sources the Working Group used as reference material for the specification. |
 
-The `purpose.md` and the `scope.md` files are directed at a non-technical audience, specially decision-makers aiming to understand what a Specification does for them. The `technical_overview.md` file is directed at technical audiences, specially teams building or implementing a solution that fits the specification scope, for them to understand the conformance profiles available and choose the ones to meet. Each profile's own introduction, in `conformance-profiles/`, then describes its functionalities, actors and interfaces.
+The `purpose.md` and the `scope.md` files are directed at a non-technical audience, specially decision-makers aiming to understand what a Specification does for them. The `technical_overview.md` file is directed at technical audiences, specially teams building or implementing a solution that fits the specification scope, for them to understand the core and the extensions available and choose the ones to meet. The introduction of the core and of each extension, in `modules/`, then describes its functionalities, actors and interfaces.
 
 While the files are read in that order, the Working Groups often need to prepare them on a different one. For example, the scope is derived from the purpose and the technical overview, so it is written last. For this, see [Reading order and writing order](../resources/preparatory_work.md#reading-order-and-writing-order) in the Preparatory Work guide.
 
-Below you will find explanations for each file, with examples. The examples describe an abstract Building Block, the Example Building Block, whose capabilities, conformance profiles, functionalities and roles are placeholders listed in `resources/abstract_example.md`. Replace them with the names of your own Building Block.
+Below you will find explanations for each file, with examples. The examples describe an abstract Building Block, the Example Building Block, whose capabilities, extensions, functionalities and roles are placeholders listed in `resources/abstract_example.md`. Replace them with the names of your own Building Block.
 
 
 # Purpose
@@ -57,7 +57,7 @@ Guidance:
 - Every capability must be realised by at least one functionality, through the functionality's `realises` field. A capability nothing realises is either aspirational or misplaced
 - When a capability is realised only by an extension, say so. A reader must not assume that every conformant software 
 provides it
-- Name the beneficiaries without describing their behaviour. Behaviour belongs to the actor tables of the conformance profiles
+- Name the beneficiaries without describing their behaviour. Behaviour belongs to the actor tables in the introductions of the core and extensions
 - One to three paragraphs. A long *Value* section is a symptom of an undecided scope
 
 Skeleton:
@@ -132,7 +132,7 @@ Its boundary includes <what is inside>. It excludes <closely related things outs
 It is applicable to any software solution claiming conformance to <publication identifier>.
 ```
 
-When the specification has extensions, add a conformance statement: what every conformant software solution meets, and what a software solution adds by claiming each extension.
+When the specification has extensions, add a conformance statement: what every conformant software solution meets, and what a software solution adds by claiming each extension. List only `PUBLISHED` extensions, which are the only ones a software solution can claim. Name extensions that are released but not yet published in a separate sentence, as not yet claimable.
 
 ```markdown
 A conformant software solution meets the core of this document. It may also claim one or more of these
@@ -156,12 +156,12 @@ The extension of the cross-functional requirements applies whether or not it is 
 
 ## Covered
 
-One entry per functionality, with the aspect of it that this document treats. Add the interfaces whose contract this document defines, if the functionality list does not already make them obvious. Group the entries under the core and each extension, in the order of the *Conformance profiles* table of the Technical Overview.
+One entry per functionality, with the aspect of it that this document treats. Add the interfaces whose contract this document defines, if the functionality list does not already make them obvious. Group the entries under the core and each extension, in the order of the *Core and extensions* table of the Technical Overview.
 
 ```markdown
 ### Covered
 
-**Core Profile**
+**Core**
 
 - Functionality A: <the aspect of it this document treats>
 - Functionality B: <the aspect of it this document treats>
@@ -211,83 +211,84 @@ Name the Working Group that owns the specification, and where change requests go
 
 # Technical Overview
 
-The `technical_overview.md` file identifies what a conformant software solution is, before the conformance profiles say what it must do. It is written for teams building, implementing or assessing a software solution, and it assumes the reader has read the Purpose and the Scope.
+The `technical_overview.md` file identifies what a conformant software solution is, before the requirements say what it must do. It is written for teams building, implementing or assessing a software solution, and it assumes the reader has read the Purpose and the Scope.
 
-It explains the conformance profiles as a whole. What belongs to one profile, such as its functionalities, its functionality map, its actors and its interfaces, is in that profile's `introduction.md` (`chapters/functionalities_and_extensions.md`, *The introduction of a conformance profile*), and is not repeated here. The file has two sections: *Market assessment* and *Conformance profiles*.
+It explains the core and extensions as a whole. What belongs to one module, such as its functionalities, its functionality map, its actors and its interfaces, is in that module's `introduction.md` (`chapters/functionalities_and_extensions.md`, *The introduction of a module*), and is not repeated here. The file has two sections: *Market assessment* and *Core and extensions*.
 
 ## Market assessment
 
-Explain what the Working Group surveyed before choosing the functionalities, and how the survey led to the conformance profiles. A reader who finishes this section knows why the specification asks for these functionalities and not others, and why they are grouped as they are.
+Explain what the Working Group surveyed before choosing the functionalities, and how the survey led to the core and extensions. A reader who finishes this section knows why the specification asks for these functionalities and not others, and why they are grouped as they are.
 
 Describe:
 
 - **The state of the art**: the kinds of systems that already do what the Building Block does, in country implementations, open-source projects and products, and how mature the field is
 - **The systems, standards and protocols examined**, and what each contributed. Naming protocols and standards is fine here. Describe products by category rather than by name, so that the specification stays vendor-neutral
-- **Why the survey led to these conformance profiles**: what all the surveyed systems have in common became the core; what distinguishes a kind of system, and matters for interoperability, became an extension. Say what was considered and left out. Whatever was left out and has an owner reappears in **Not covered** in `scope.md`
+- **Why the survey led to this core and these extensions**: what all the surveyed systems have in common became the core; what distinguishes a kind of system, and matters for interoperability, became an extension. Say what was considered and left out. Whatever was left out and has an owner reappears in **Not covered** in `scope.md`
 
 The material comes from the *Groundwork reading* of the preparatory work (`resources/preparatory_work.md`). The sources the Working Group adopted or referenced are listed in `references.md`; this section explains what they taught the Working Group, not what they are.
 
-Keep it short: one to four paragraphs, and a table of the kinds of system surveyed when there are more than a few. It sits directly before the *Conformance profiles*, which it justifies.
+Keep it short: one to four paragraphs, and a table of the kinds of system surveyed when there are more than a few. It sits directly before *Core and extensions*, which it justifies.
 
-## Conformance profiles
+## Core and extensions
 
-List the conformance profiles in one table, the core first. Each profile has its own folder in `conformance-profiles/`, and the names here match the `title` in the front matter of each profile's `introduction.md`. Link each profile to its introduction.
+List the core and the extensions in one table, the core first. The core has its folder in `modules/core/`, and each extension in `modules/extensions/<id>/`. The names here match the `title` in the front matter of each module's `introduction.md`. Link each module to its introduction.
 
-| Conformance profile | Type | Functionalities | Requires | Suited to |
+| Module | Conformance | Functionalities | Requires | Suited to |
 |---|---|---|---|---|
-| [Core Profile](../conformance-profiles/core-profile/introduction.md) | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution: <what it can do on its own> |
-| [Extension X](../conformance-profiles/extension-x/introduction.md) | Extension | Functionality X | | Software solutions that exchange with System P through Protocol P of `govstack:ra:example` |
-| [Extension Y](../conformance-profiles/extension-y/introduction.md) | Extension | Functionality Y | Extension X | Software solutions that exchange with System Q through Protocol Q, where Registry R is operated |
+| [Core](../modules/core/introduction.md) | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution: <what it can do on its own> |
+| [Extension X](../modules/extensions/extension-x/introduction.md) | Extension | Functionality X | | Software solutions that exchange with System P through Protocol P of `govstack:ra:example` |
+| [Extension Y](../modules/extensions/extension-y/introduction.md) | Extension | Functionality Y | Extension X | Software solutions that exchange with System Q through Protocol Q, where Registry R is operated |
 
 Guidance:
 
-- **Type** and **Requires** match the `type` and `requires` fields of each profile's front matter. **Functionalities** lists the files in its `functionalities/` folder, by title
-- **Suited to** says which software solutions the profile is for. Write it for a buyer deciding whether to require the profile
+- **Conformance** says whether the module is the core or an extension. **Requires** matches the `requires` field of each extension's front matter. **Functionalities** lists the files in its `functionalities/` folder, by title
+- Mark every extension that is not `PUBLISHED` with its status after its title, for example "Extension X (`DRAFT`)". A buyer cannot require it yet. Leave out `WITHDRAWN` extensions
+- **Suited to** says which software solutions the module is for. Write it for a buyer deciding whether to require the extension
 - Explain the **core** first, and why it stands alone: what a software solution that meets only the core can do, and why that is enough to make it an instance of the Building Block
 - Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, or it depends on infrastructure that not every deployment has. When an extension serves a role, name the role and the Domain Reference Architecture that describes it
-- A specification with a single conformance profile says so in one sentence, and skips the rest of this section
+- A specification with only a core says so in one sentence, and skips the rest of this section
 
-Add a small diagram of the profiles and how they depend on each other, when there are more than two. The functionality maps are in the profiles' introductions.
+Add a small diagram of the extensions and how they depend on each other, when there are more than two. The functionality maps are in the modules' introductions.
 
 ### What a conformance claim looks like
 
-Show, for the kinds of system from the *Market assessment*, which conformance profiles each would claim, and which would fail the core and why. A buyer reads this to know what to ask for; a vendor reads it to know what to claim.
+Show, for the kinds of system from the *Market assessment*, which extensions each would claim, and which would fail the core and why. A buyer reads this to know what to ask for; a vendor reads it to know what to claim.
 
 | Software solution | Claim |
 |---|---|
-| A kind of system that takes part in both exchanges of the domain | Example 1.0: Core Profile, Extension X, Extension Y |
-| A kind of system that exchanges with System P only | Example 1.0: Core Profile, Extension X |
-| A kind of system used without any counterpart of the domain | Example 1.0: Core Profile. No extension |
-| A kind of system that exchanges with System Q only | Example 1.0: Core Profile. It cannot claim Extension Y without Extension X |
+| A kind of system that takes part in both exchanges of the domain | Example 1.0: core, Extension X, Extension Y |
+| A kind of system that exchanges with System P only | Example 1.0: core, Extension X |
+| A kind of system used without any counterpart of the domain | Example 1.0: core. No extension |
+| A kind of system that exchanges with System Q only | Example 1.0: core. It cannot claim Extension Y without Extension X |
 | A kind of system that does only what Functionality C does | Fails the core: it lacks Functionality A (requirement 3) |
 
 Name kinds of system, never products. Cite the requirement a system fails on when it fails the core because of one.
 
-### How the conformance profiles divide the capabilities
+### How the core and extensions divide the capabilities
 
-Show which functionalities of which profile realise each capability from the *Value* section of the Purpose. The table follows from the `realises` field of every functionality file.
+Show which functionalities of which module realise each capability from the *Value* section of the Purpose. The table follows from the `realises` field of every functionality file.
 
-| Capability | Core Profile | Extension X | Extension Y |
+| Capability | Core | Extension X | Extension Y |
 |---|---|---|---|
 | Capability A | Functionality A, Functionality B | | |
 | Capability B | Functionality B, Functionality C | | Functionality Y |
 | Capability C | | Functionality X | |
 
-Then, where a capability spans several profiles, say in a sentence what a software solution that claims the extension provides beyond the core. Name the capabilities that only extensions provide; the Purpose must say so too.
+Then, where a capability spans several modules, say in a sentence what a software solution that claims the extension provides beyond the core. Name the capabilities that only extensions provide; the Purpose must say so too.
 
 # Checks before publication
 
 - [ ] The Purpose names at least one capability, and the capabilities it names are those declared in `metadata.yml`, with the same titles
-- [ ] Every capability is realised by at least one functionality, and every functionality realises at least one capability. The **Realises** column of each profile's *Functionalities* table matches the `realises` field of each file
+- [ ] Every capability is realised by at least one functionality, and every functionality realises at least one capability. The **Realises** column of each module's *Functionalities* table matches the `realises` field of each file
 - [ ] A capability realised only by extension functionalities is said to be so in the Purpose
 - [ ] The scope states what the Building Block is and where its boundary sits
-- [ ] The Market assessment says what was surveyed and why it led to the conformance profiles listed
-- [ ] Every conformance profile in the Technical Overview has a folder in `conformance-profiles/`, with the same title in the front matter of its `introduction.md`, and the same type and requirements
-- [ ] Every functionality listed in a profile's introduction has a file in that profile's `functionalities/` folder, with the same name, and every file there is listed
+- [ ] The Market assessment says what was surveyed and why it led to the core and extensions listed
+- [ ] Every module in the Technical Overview has a folder in `modules/`, with the same title in the front matter of its `introduction.md`, and the same requirements
+- [ ] Every functionality listed in a module's introduction has a file in that module's `functionalities/` folder, with the same name, and every file there is listed
 - [ ] A software solution that meets only the core is a useful instance of the Building Block, and the Technical Overview says why
 - [ ] Every extension has at least one `REQUIRED` requirement, and appears in the conformance statement and in **Covered** in `scope.md`
-- [ ] When a profile's introduction has actor and interface tables, every actor in its functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table
-- [ ] When an interface table is present, every interface is realised by at least one requirement of the profile
+- [ ] When a module's introduction has actor and interface tables, every actor in its functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table
+- [ ] When an interface table is present, every interface is realised by at least one requirement of the module
 - [ ] Every actor outside the boundary, and every functionality placed elsewhere, appears in **Not covered** with an owner
 - [ ] None of the three files contains a requirement, a product name or a vendor name
 

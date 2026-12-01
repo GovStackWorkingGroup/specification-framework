@@ -16,9 +16,9 @@ Fill in the tables as the conversations happen, and keep this document with the 
 |---|---|---|
 | 1. Audience | Who the specification is written for | Calibrates every chapter |
 | 2. Groundwork reading | What already exists, and what we take from it | `introduction/references.md` |
-| 3. Use cases and workflows | Where the Building Block appears in real services | Workflows in the functionality files, in `conformance-profiles/<profile>/functionalities/` |
-| 4. Capabilities and functionalities | What the Building Block provides, and how it is organised | `introduction/purpose.md` (capabilities), `introduction/technical_overview.md` (conformance profiles), `conformance-profiles/<profile>/introduction.md` (functionalities), one `requirements/` file per functionality |
-| 5. Actors and interfaces | Who and what the Building Block deals with | `conformance-profiles/<profile>/introduction.md`, `resources/tests/` |
+| 3. Use cases and workflows | Where the Building Block appears in real services | Workflows in the functionality files, in the `functionalities/` folder of each module under `modules/` |
+| 4. Capabilities and functionalities | What the Building Block provides, and how it is organised | `introduction/purpose.md` (capabilities), `introduction/technical_overview.md` (core and extensions), the `introduction.md` of each module (functionalities), one functionality file per functionality |
+| 5. Actors and interfaces | Who and what the Building Block deals with | The `introduction.md` of each module, `resources/tests/` |
 | 6. Boundary | What this specification leaves to others | `introduction/scope.md` |
 | 7. Scope statement | The draft scope | `introduction/scope.md` |
 | 8. Terminology | The terms to define | `introduction/terminology.yml` |
@@ -33,10 +33,10 @@ Authors write in a different order. Write the Purpose first, then the Technical 
 |---|---|
 | The boundary decided in section 6, *Boundary* | The subject, boundary and applicability statements |
 | *Place in larger systems*, in `purpose.md` | The extension and relationship statements |
-| *Functionalities*, in each `conformance-profiles/<profile>/introduction.md` | The **Covered** list, one entry per functionality, with the same names |
-| *Conformance profiles*, in `technical_overview.md` | The conformance statement, and the **Covered** list grouped into the core and each extension |
+| *Functionalities*, in the `introduction.md` of each module | The **Covered** list, one entry per functionality, with the same names |
+| *Core and extensions*, in `technical_overview.md` | The conformance statement, and the **Covered** list grouped into the core and each extension |
 | Functionalities considered in the *Market assessment* and placed elsewhere | **Not covered** entries, with the owner of each |
-| *Actors relevant for testing* outside the boundary, in each profile's introduction, when the actor table is present | **Not covered** entries, with the publication in **Specified where** as owner |
+| *Actors relevant for testing* outside the boundary, in each module's introduction, when the actor table is present | **Not covered** entries, with the publication in **Specified where** as owner |
 | *Interfaces* whose contract is defined elsewhere, when the interface table is present | **Covered**: this Building Block's side of the interface. **Not covered**: the counterpart's behaviour |
 
 When the Purpose or the Technical Overview changes, review the scope against this table.
@@ -113,14 +113,14 @@ Turn the marked steps into the shape of the specification.
 | `capability-a` | Capability A | <the outcome, for whom> |
 | | | |
 
-**Functionalities** organise the requirements. Group the marked steps from section 3 into functionalities. Each functionality becomes one file in the `functionalities/` folder of its conformance profile, and each must realise at least one capability. A functionality may realise several capabilities, and a capability is often realised by several functionalities.
+**Functionalities** organise the requirements. Group the marked steps from section 3 into functionalities. Each functionality becomes one file in the `functionalities/` folder of its module, and each must realise at least one capability. A functionality may realise several capabilities, and a capability is often realised by several functionalities.
 
-| Functionality | Steps from section 3 | Capabilities it realises | Conformance profile |
+| Functionality | Steps from section 3 | Capabilities it realises | Module |
 |---|---|---|---|
-| Functionality A | <Step 1> | `capability-a` | `core-profile` (core) |
+| Functionality A | <Step 1> | `capability-a` | core |
 | | | | |
 
-Then sort the functionalities into **conformance profiles**: the core, which every conformant software solution needs, and extensions, which some legitimately lack (`chapters/functionalities_and_extensions.md`, *Deciding what is core and what is an extension*). Each profile becomes a folder in `conformance-profiles/`, named in kebab-case.
+Then sort the functionalities into the **core** and **extensions**: the core, which every conformant software solution needs, and extensions, which some legitimately lack (`chapters/functionalities_and_extensions.md`, *Deciding what is core and what is an extension*). The core becomes `modules/core/`, and each extension a folder in `modules/extensions/`, named after its id in kebab-case.
 
 Check the result:
 

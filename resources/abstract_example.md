@@ -24,30 +24,31 @@ A person, the **End User**, uses the Building Block directly.
 | `capability-b` | Capability B | An outcome the core provides, and Extension Y adds to |
 | `capability-c` | Capability C | An outcome only Extension X provides |
 
-## Conformance profiles and functionalities
+## Core, extensions and functionalities
 
 ```text
-conformance-profiles/
-  core-profile/              # CORE
+modules/
+  core/
     introduction.md
     functionalities/
-      functionality-a.md     # realises capability-a
-      functionality-b.md     # realises capability-a, capability-b
-      functionality-c.md     # realises capability-b
-  extension-x/               # EXTENSION, towards Role P
-    introduction.md
-    functionalities/
-      functionality-x.md     # realises capability-c
-  extension-y/               # EXTENSION, towards Role Q, requires extension-x
-    introduction.md
-    functionalities/
-      functionality-y.md     # realises capability-b
+      functionality-a.md       # conformance: CORE; realises capability-a
+      functionality-b.md       # conformance: CORE; realises capability-a, capability-b
+      functionality-c.md       # conformance: CORE; realises capability-b
+  extensions/
+    extension-x/               # id: extension-x; towards Role P
+      introduction.md
+      functionalities/
+        functionality-x.md     # conformance: EXTENSION, extension: extension-x; realises capability-c
+    extension-y/               # id: extension-y; towards Role Q; requires extension-x
+      introduction.md
+      functionalities/
+        functionality-y.md     # conformance: EXTENSION, extension: extension-y; realises capability-b
 ```
 
-| Conformance profile | Type | Functionalities | Requires | Why it is a separate profile |
+| Module | Conformance | Functionalities | Requires | Why it is a separate module |
 |---|---|---|---|---|
-| Core Profile | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution needs it |
+| Core | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution needs it |
 | Extension X | Extension | Functionality X | | An obligation towards Role P that not every deployment has |
 | Extension Y | Extension | Functionality Y | Extension X | An obligation towards Role Q that depends on Registry R, which not every deployment operates |
 
-Real folder names name the profile, as `file-management` or `records-management`. `core-profile` and `extension-x` are placeholders only.
+Real extension ids name the extension, as `records-management`. `extension-x` and `extension-y` are placeholders only. The core has no id.

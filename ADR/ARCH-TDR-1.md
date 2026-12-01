@@ -46,8 +46,8 @@ The *Description* is built on functionalities: the functionality map, the actor 
 
 * The rule "every capability is realised by a functionality" must be checkable, by a reviewer and by the compiler
 * The *Purpose* must stay readable by a decision-maker or buyer, in outcomes, without technology
-* The unit of conformance must not change: each functionality belongs to one conformance profile, the core or an extension (ARCH-ADR-7)
-* The model must allow a capability to be realised by several functionalities, in different conformance profiles, and a functionality to realise several capabilities
+* The unit of conformance must not change: each functionality belongs to the core or to one extension (ARCH-ADR-7)
+* The model must allow a capability to be realised by several functionalities, in the core and in extensions, and a functionality to realise several capabilities
 * One word, one meaning: "capability" should not name both an outcome of the *Purpose* and a description of a functionality
 * Published specifications must stay valid, and the change to templates and tooling must be small
 * The one-way relationship with Domain Reference Architectures must be kept: a reference architecture may cite a specification, never the reverse
@@ -68,7 +68,7 @@ The author recommends **Option 4**. It is the only option that makes the link ch
 ### Vocabulary
 
 * **Capability**: an outcome the Building Block makes possible for its beneficiaries, named in the *Purpose*. Informative: it carries no requirements, is not claimed and is not assessed.
-* **Functionality**: a service the Building Block provides to an actor outside it, realised by a set of requirements. The unit a specification is organised by. Each belongs to one conformance profile, the core or an extension, by the folder its file is in (ARCH-ADR-7).
+* **Functionality**: a service the Building Block provides to an actor outside it, realised by a set of requirements. The unit a specification is organised by. Each belongs to the core or to one extension, as its `conformance` and `extension` fields and the folder its file is in say (ARCH-ADR-7).
 * **Realises**: the relationship from a functionality to the capabilities it contributes to.
 
 ### Fields
@@ -82,7 +82,7 @@ capabilities:
     description: <one sentence: the outcome, from the point of view of the beneficiary>
 ```
 
-Each functionality lists the capabilities it realises. Its existing `capability` field, which describes the functionality, is renamed `description`, and the *Functionalities* table in the introduction of its conformance profile repeats it:
+Each functionality lists the capabilities it realises. Its existing `capability` field, which describes the functionality, is renamed `description`, and the *Functionalities* table in the introduction of its module repeats it:
 
 ```yaml
 ---
@@ -90,6 +90,7 @@ title: Functionality B
 description: |
    <what the functionality provides, from the point of view of the business>
 realises: [capability-a, capability-b]
+conformance: CORE
 requirements:
   - ...
 ---
@@ -100,7 +101,7 @@ requirements:
 1. Every capability is realised by at least one functionality.
 2. Every functionality realises at least one capability.
 3. A capability that at least one core functionality realises is provided by every conformant software solution. A capability that only extension functionalities realise is provided only by software solutions that claim one of those extensions, and the *Purpose* says so.
-4. When the core and an extension both realise a capability, the *Technical Overview* says what a software solution that claims the extension provides beyond the core, under *How the conformance profiles divide the capabilities*.
+4. When the core and an extension both realise a capability, the *Technical Overview* says what a software solution that claims the extension provides beyond the core, under *How the core and extensions divide the capabilities*.
 5. Capability ids are unique in the specification and never reused.
 
 ### Conformance and versioning
@@ -120,11 +121,11 @@ Capabilities are informative content under *Versioning and Change Documentation*
 
 ### Consequences
 
-* *Functionalities and Conformance Profiles* (`chapters/functionalities_and_extensions.md`) gains a *Capabilities* section with the vocabulary, the `metadata.yml` block, the rules and the contrast between capabilities and functionalities. The example of the chapter shows `realises`.
-* The introduction of each conformance profile gains a **Realises** column in its *Functionalities* table (`chapters/functionalities_and_extensions.md`). *Introductory Chapters* replaces the paragraph that explained in prose which capability each functionality realises with a table of how the conformance profiles divide the capabilities, in the Technical Overview, and adds the new checks before publication.
+* *Functionalities and Extensions* (`chapters/functionalities_and_extensions.md`) gains a *Capabilities* section with the vocabulary, the `metadata.yml` block, the rules and the contrast between capabilities and functionalities. The example of the chapter shows `realises`.
+* The introduction of each module gains a **Realises** column in its *Functionalities* table (`chapters/functionalities_and_extensions.md`). *Introductory Chapters* replaces the paragraph that explained in prose which capability each functionality realises with a table of how the core and extensions divide the capabilities, in the Technical Overview, and adds the new checks before publication.
 * *Structure of Specifications* and `bb-template` replace `capability` with `description` and `realises` in the functionality file template, and `bb-template`'s `metadata.yml` gains `capabilities`.
 * The preparatory work guide (`resources/preparatory_work.md`) gives each capability an id, and allows a functionality to realise several.
-* ARCH-ADR-7 (proposed) shows functionality files with the `description` field, as renamed here, in the `functionalities/` folder of their conformance profile.
+* ARCH-ADR-7 shows functionality files with the `description` field, as renamed here, in the `functionalities/` folder of their module.
 * The Specification Framework's own requirement files (`requirements/`) use `description` and `realises`.
 * A Domain Reference Architecture can cite a Building Block's capabilities by id in its Part 3, *Capability mapping*. The Building Block's capabilities never reference the reference architecture.
 * The `publications-compiler` requirements parser implements the checks above.
@@ -168,7 +169,7 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * Good, because "capability" gets one meaning
 * Good, because existing specifications stay valid, with a warning
 * Neutral, because `metadata.yml` gains one more block
-* Bad, because every functionality carries one more field, and the *Functionalities* table of its conformance profile one more column, which must be kept in step with the files
+* Bad, because every functionality carries one more field, and the *Functionalities* table of its module one more column, which must be kept in step with the files
 
 ## More information
 
@@ -178,5 +179,5 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * `resources/preparatory_work.md`, section 4, *Capabilities and functionalities*
 * `resources/abstract_example.md`
 * `govstack-process/chapters/reference_architectures.md`, Part 3, *Capability mapping*
-* ARCH-ADR-7 (proposed), *Organise a specification's functionalities into conformance profiles*
+* ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 * ISO/IEC/IEEE 29148:2018, the "feature" organisation of requirements, which GovStack functionalities follow (`chapters/functionalities_and_extensions.md`, *Functionalities*)

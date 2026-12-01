@@ -12,3 +12,33 @@
     designation: capability
     description: |
         expression of the  ability of a system, product, or process to meet current or projected business goals
+- entry:
+    designation: core
+    description: |
+      the functionalities of a GovStack specification that every conformant software solution meets. They are what makes a software solution an instance of the Building Block.
+    designated_at: govstack:spec
+- entry:
+    designation: extension
+    description: |
+      a named set of one or more functionalities of a GovStack specification that a software solution may claim in addition to the core. A software solution that claims an extension meets every REQUIRED requirement in it. Not to be confused with `extends`, by which one specification inherits another.
+    designated_at: govstack:spec
+- entry:
+    designation: core functionality
+    description: |
+      a functionality whose `conformance` is `CORE`, and whose file sits in `modules/core/functionalities/`.
+    designated_at: govstack:spec
+- entry:
+    designation: extension functionality
+    description: |
+      a functionality whose `conformance` is `EXTENSION`, which names its extension in its `extension` field, and whose file sits in `modules/extensions/<id>/functionalities/`.
+    designated_at: govstack:spec
+- entry:
+    designation: module
+    description: |
+      the core, or one extension, of a GovStack specification, as laid out in a folder under `modules/` with an `introduction.md` and a `functionalities/` folder.
+    designated_at: govstack:spec
+- entry:
+    designation: conformance declaration
+    description: |
+      the list of extensions, and of alternatives of variation points, that a software solution claims. It is supplied with the software solution when it is assessed.
+    designated_at: govstack:spec
