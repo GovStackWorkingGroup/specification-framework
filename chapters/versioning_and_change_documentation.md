@@ -34,7 +34,7 @@ The normative content binds two kinds of party, and within one major version the
 | Party | Who they are | What the specification promises them within a major version |
 |---|---|---|
 | **Implementers** | Those who build software solutions and claim conformance | A software solution that conforms to an earlier version also conforms to every later version |
-| **Dependents** | Those who rely on a conformant software solution behaving as specified: the integrators who build services on top of a software solution, the specifications that extend this one, the procurement documents and laws that cite its requirements, and GovMarket, which reports conformance to buyers | Anything they were entitled to rely on in an earlier version still holds in every later version |
+| **Dependents** | Those who rely on a conformant software solution behaving as specified: the integrators who build services on top of a software solution, the specifications that extend this one, the procurement documents and laws that cite its requirements, and GovStack's marketplace, which reports conformance to buyers | Anything they were entitled to rely on in an earlier version still holds in every later version |
 
 A software API usually only has to protect its callers. A specification also has to protect implementers, because it describes what they must build, and they have no control over what it demands. A change that breaks **either** promise therefore starts a new major version. The three parts of the number then mean:
 
@@ -44,7 +44,7 @@ A software API usually only has to protect its callers. A specification also has
 | **MINOR** | Your software solution still conforms. There are new or changed RECOMMENDED requirements, or announced deprecations, that you may want to act on | Nothing you relied on has changed. There may be new optional capabilities to look for |
 | **PATCH** | Nothing to do | Nothing to do |
 
-One consequence is worth stating plainly, because procurement depends on it: **within a major version, the set of REQUIRED obligations does not change.** Conformance to Example 2.0.0 and conformance to Example 2.7.3 are the same pass or fail result; the minor versions differ only in RECOMMENDED content, which affects the coverage GovMarket reports and not the conformance verdict. A buyer can therefore require "conformance to Example 2" and know what they are asking for.
+One consequence is worth stating plainly, because procurement depends on it: **within a major version, the set of REQUIRED obligations does not change.** Conformance to Wallet 2.0.0 and conformance to Wallet 2.7.3 are the same pass or fail result; the minor versions differ only in RECOMMENDED content, which affects the coverage GovStack's marketplace reports and not the conformance verdict. A buyer can therefore require "conformance to Wallet 2" and know what they are asking for.
 
 # Deciding the release type
 
@@ -78,7 +78,7 @@ A change is **breaking** if it adds an obligation that a conformant software sol
 - **Promoting a requirement from RECOMMENDED to REQUIRED.** Software solutions that did not implement it no longer conform
 - **Demoting a requirement from REQUIRED to RECOMMENDED.** Software solutions still conform, but a dependent that relied on every conformant software solution offering the behaviour can no longer rely on it
 - **Retiring a REQUIRED requirement** (`PUBLISHED` to `DEPRECATED`). For the same reason as demotion
-- **Changing the intent of a REQUIRED requirement**, whether it narrows what a software solution may do (implementers break) or broadens it (dependents break). "The software solution returns items in JSON" changed to "in JSON or CBOR" is breaking: an integrator that only reads JSON stops working with some conformant software solutions
+- **Changing the intent of a REQUIRED requirement**, whether it narrows what a software solution may do (implementers break) or broadens it (dependents break). "The software solution returns credentials in JSON" changed to "in JSON or CBOR" is breaking: an integrator that only reads JSON stops working with some conformant software solutions
 - **Changing an interface a REQUIRED requirement refers to** in a way listed as breaking in [Interface changes](#interface-changes)
 - **Restricting the mutability of a requirement**, such as `REPLACEABLE` to `EXTENSIBLE` or `EXTENSIBLE` to `IMMUTABLE`. Extending specifications that replaced or switched off the rule are no longer valid
 - **Changing the intent of an `IMMUTABLE` requirement**, at any level. `chapters/requirements.md` already forbids this within a major version
@@ -90,11 +90,11 @@ A change is **breaking** if it adds an obligation that a conformant software sol
 A change is **non-breaking** if it changes normative content but keeps both promises. These are minor changes:
 
 - **Adding a RECOMMENDED requirement.** No software solution loses conformance, and no dependent could have relied on a requirement that did not exist
-- **Changing the intent of a RECOMMENDED requirement.** Conformance is unaffected. GovMarket recomputes the coverage it reports, and the changelog says which software solutions may be affected
+- **Changing the intent of a RECOMMENDED requirement.** Conformance is unaffected. GovStack's marketplace recomputes the coverage it reports, and the changelog says which software solutions may be affected
 - **Retiring a RECOMMENDED requirement.** Dependents could never rely on an optional requirement being met
 - **Reinstating a deprecated requirement as RECOMMENDED**
 - **Loosening the mutability of a requirement**, such as `IMMUTABLE` to `EXTENSIBLE` or `EXTENSIBLE` to `REPLACEABLE`. Every existing extending specification stays valid, and an extended rule must still pass its base behaviour, so dependents keep what they relied on
-- **Changing how a requirement is verified** (`OBSERVABLE` to `AUDITABLE` or back) without changing what it demands. GovMarket re-verifies the requirement for software solutions already listed, and the changelog says so. See question 4 at the end
+- **Changing how a requirement is verified** (`OBSERVABLE` to `AUDITABLE` or back) without changing what it demands. GovStack's marketplace re-verifies the requirement for software solutions already listed, and the changelog says so. See question 4 at the end
 - **Announcing a deprecation.** A requirement that will be retired in the next major version is marked as such in the changelog while it remains in force. See [Deprecate first, retire later](#deprecate-first-retire-later)
 - **Changing an interface** in a way listed as non-breaking in [Interface changes](#interface-changes)
 - **Moving to a new minor version of an extended specification**, since it brings in new RECOMMENDED requirements
@@ -161,9 +161,19 @@ Two of these rows depend on a rule the specification may or may not state: that 
 
 Tests are derived from requirements, and the requirement text governs. A test is never the place to change what a specification demands.
 
-- **Correcting a test so that it agrees with its requirement** is a patch change. If the correction makes a software solution fail that used to pass, that software solution never met the requirement, but the changelog must say so in plain terms, because its listing on GovMarket may change
+- **Correcting a test so that it agrees with its requirement** is a patch change. If the correction makes a software solution fail that used to pass, that software solution never met the requirement, but the changelog must say so in plain terms, because its listing on GovStack's marketplace may change
 - **Adding a test for a requirement that had none** is a patch change, on the same reasoning
 - **A test that cannot be made to agree with its requirement** means the requirement is wrong. The requirement is changed, and the change is classified as a change to the requirement
+
+## Maturity changes
+
+A specification raises its maturity by adding artefacts (`chapters/specification_maturity.md`). The release type follows from what the new artefacts make software solutions do.
+
+| Change | Release | Why |
+|---|---|---|
+| Maturity rises from 0 to 1 | as for the requirements that are added or changed | Writing a classifier's default explicitly is not a change; every other classifier change follows *Classifier changes* |
+| Maturity rises from 1 to 2 | MAJOR, when `REQUIRED` requirements now bind software solutions to a common contract; otherwise PATCH | An OpenAPI contract for `SERVICE_API` requirements, or a contract named in `contract`, binds software solutions that met the requirements in their own design, and they may no longer conform. The *Actors* and *Interfaces* sections only summarise what the requirements say |
+| Maturity rises from 2 to 3 | PATCH | Test scenarios are added; as for adding a test to a requirement that had none, under *Compliance tests* |
 
 ## Extended specifications
 
@@ -179,11 +189,11 @@ An extending specification is not forced to adopt a new release of what it exten
 
 # Managing breaking changes
 
-Under these rules, any change to a REQUIRED obligation is a major release. That is deliberate: it is what lets a buyer cite "Example 2" and know what they get. It also means Working Groups need a way to evolve a specification without releasing a new major version for every improvement. Three practices provide it.
+Under these rules, any change to a REQUIRED obligation is a major release. That is deliberate: it is what lets a buyer cite "Wallet 2" and know what they get. It also means Working Groups need a way to evolve a specification without releasing a new major version for every improvement. Three practices provide it.
 
 ## Recommend first, require later
 
-A new obligation enters the specification as a RECOMMENDED requirement in a minor release. Implementers can adopt it, GovMarket reports who has, and the Working Group learns whether it is practical. In the next major release the Working Group promotes it to REQUIRED, with evidence that software solutions can meet it. Requirements written this way are rarely reworked after they become mandatory.
+A new obligation enters the specification as a RECOMMENDED requirement in a minor release. Implementers can adopt it, GovStack's marketplace reports who has, and the Working Group learns whether it is practical. In the next major release the Working Group promotes it to REQUIRED, with evidence that software solutions can meet it. Requirements written this way are rarely reworked after they become mandatory.
 
 ## Deprecate first, retire later
 
@@ -196,7 +206,7 @@ Each major release costs every implementer and every dependent a migration. A Wo
 ## Pre-releases and initial development
 
 - **Pre-releases** carry a suffix: `3.0.0-draft.1` for a working draft open to comment, `3.0.0-rc.1` for a release candidate. A pre-release makes no promise, and no software solution can claim conformance to one. The `1.0-draft` currently in this specification's `metadata.yml` is not a valid version under this scheme, and would become `1.0.0-draft.1`
-- **Versions below 1.0.0** mark a specification in initial development. Semantic Versioning makes no compatibility promise below 1.0.0, and neither does GovStack. A specification should reach 1.0.0 before GovMarket lists conformance against it
+- **Versions below 1.0.0** mark a specification in initial development. Semantic Versioning makes no compatibility promise below 1.0.0, and neither does GovStack. A specification should reach 1.0.0 before GovStack's marketplace lists conformance against it
 - **Legacy versions** in the `YYQN` scheme are not compared with semantic versions. The first semantic version of a legacy specification is a major release, as `requirements/use_semantic_versioning.md` already provides
 
 ## Released versions never change
@@ -232,7 +242,7 @@ Each entry:
 
 Changes to informative content can be summarised in one entry, such as "Rewrote the technical overview". Changes to unpublished requirements are not listed until they are published.
 
-An illustrative example, for a release of the abstract Example Building Block specification (`resources/abstract_example.md`):
+An illustrative example, for a fictitious release of the Wallet specification:
 
 ```markdown
 ## [Unreleased]
@@ -240,11 +250,11 @@ An illustrative example, for a release of the abstract Example Building Block sp
 ## [2.1.0] - 2026-11-30
 
 ### Added
-- req-23 (RECOMMENDED): the software solution exports the items it holds in a portable format. Will be proposed as REQUIRED in 3.0.0. (#142)
+- req-23 (RECOMMENDED): the software solution exports a holder's credentials in a portable format. Will be proposed as REQUIRED in 3.0.0. (#142)
 
 ### Changed
-- req-15 (RECOMMENDED): the backup must now be encrypted at rest. Software solutions with unencrypted backups lose coverage for req-15 on GovMarket. (#139)
-- `listItems` operation: added the optional response field `expiresAt`. Clients ignore fields they do not know. (#140)
+- req-15 (RECOMMENDED): the backup must now be encrypted at rest. Software solutions with unencrypted backups lose coverage for req-15 on GovStack's marketplace. (#139)
+- `listCredentials` operation: added the optional response field `expiresAt`. Clients ignore fields they do not know. (#140)
 
 ### Deprecated
 - req-7 (REQUIRED): the proprietary export endpoint. Will be retired in 3.0.0 and replaced by req-23. (#142)
@@ -271,7 +281,7 @@ A breaking change is a decision with consequences for other parties, and the rea
 
 ## Release metadata
 
-The version itself is recorded in `metadata.yml`, with the release date and a short description. The short description summarises the release in one sentence for listings, such as GovMarket and the specification index, and links the changelog for detail. It names the release type when it is a major release.
+The version itself is recorded in `metadata.yml`, with the release date and a short description. The short description summarises the release in one sentence for listings, such as GovStack's marketplace and the specification index, and links the changelog for detail. It names the release type when it is a major release.
 
 # Checking the release type
 
@@ -294,7 +304,7 @@ This proposal departs from `requirements/use_semantic_versioning.md` in these pl
 
 # Questions for the Architecture Working Group
 
-1. **Two-sided compatibility.** This proposal treats a change as breaking if it hurts implementers *or* dependents, so relaxing a REQUIRED obligation is a major change. The alternative is to protect implementers only: a software solution that conformed keeps conforming, and relaxations become minor. That gives fewer major releases, but conformance to "Example 2" would then mean different things in different minor versions. Which does the Working Group want?
+1. **Two-sided compatibility.** This proposal treats a change as breaking if it hurts implementers *or* dependents, so relaxing a REQUIRED obligation is a major change. The alternative is to protect implementers only: a software solution that conformed keeps conforming, and relaxations become minor. That gives fewer major releases, but conformance to "Wallet 2" would then mean different things in different minor versions. Which does the Working Group want?
 2. **New REQUIRED requirements.** Is the Working Group prepared to treat every new REQUIRED requirement as a major release, relying on *recommend first, require later* to keep major releases rare?
 3. **Tolerant clients and open value sets.** Should the cross-functional requirements oblige every client to ignore response fields it does not recognise, and should value sets be open by default? Either would turn several breaking interface changes into minor ones, across every Building Block.
 4. **Observability changes.** Moving a requirement from `OBSERVABLE` to `AUDITABLE` does not change what a software solution must do, but it changes the evidence a vendor must produce. Is that minor, as proposed, or major?
