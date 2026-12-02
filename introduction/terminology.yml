@@ -13,42 +13,34 @@
     description: |
         expression of the  ability of a system, product, or process to meet current or projected business goals
 - entry:
-    designation: core
-    description: |
-      the functionalities of a GovStack specification that every conformant software solution meets. They are what makes a software solution an instance of the Building Block.
-    designated_at: govstack:spec
-- entry:
-    designation: extension
-    description: |
-      a named set of one or more functionalities of a GovStack specification that a software solution may claim in addition to the core. A software solution that claims an extension meets every REQUIRED requirement in it. Not to be confused with `extends`, by which one specification inherits another.
-    designated_at: govstack:spec
-- entry:
-    designation: core functionality
-    description: |
-      a functionality whose `conformance` is `CORE`, and whose file sits in `modules/core/functionalities/`.
-    designated_at: govstack:spec
-- entry:
-    designation: extension functionality
-    description: |
-      a functionality whose `conformance` is `EXTENSION`, which names its extension in its `extension` field, and whose file sits in `modules/extensions/<id>/functionalities/`.
-    designated_at: govstack:spec
-- entry:
-    designation: module
-    description: |
-      the core, or one extension, of a GovStack specification, as laid out in a folder under `modules/` with an `introduction.md` and a `functionalities/` folder.
-    designated_at: govstack:spec
-- entry:
-    designation: conformance declaration
-    description: |
-      the list of extensions, and of alternatives of variation points, that a software solution claims. It is supplied with the software solution when it is assessed.
-    designated_at: govstack:spec
-  - entry:
     designation: software
     description: |
-        set of instructions or commands that tells a computer how to perform a specific task. Avoid stand-alone usage of ambiguous synonyms like: "solution"; "candidate"; "system".
-  - entry:
-    designation: building block software
+      set of instructions or commands that tells a computer how to perform a specific task. Avoid stand-alone usage of ambiguous synonyms like: "solution"; "candidate"; "system".
+- entry:
+    designation: software solution
     description: |
-        a software (see entry "software") conformant to a certain degree to the GovStack Building Block specifications
----
-
+      a software product, or a deployment of one, that is assessed against GovStack specifications.
+- entry:
+    designation: specification maturity
+    description: |
+      how far a GovStack specification is developed, on a scale from 0 (none) to 3 (testing scope); see chapters/specification_maturity.md.
+- entry:
+    designation: functional conformance class
+    description: |
+      a named set of requirements that a software solution claims to meet as a whole: Compatible Software or Building Block Software; see chapters/conformance.md.
+- entry:
+    designation: Compatible Software
+    description: |
+      the functional conformance class of a software solution that meets every REQUIRED cross-functional requirement, without being an instance of a Building Block.
+- entry:
+    designation: Building Block Software
+    description: |
+      the functional conformance class of a software solution that is Compatible Software and meets every REQUIRED requirement of a Building Block's core and of each extension it claims.
+- entry:
+    designation: API conformance class
+    description: |
+      a named set of API checks that a software solution claims to pass as a whole, in addition to its functional conformance class: API Ruleset conformance or API operations conformance; see chapters/conformance.md.
+- entry:
+    designation: assurance level
+    description: |
+      how strongly a single result of a software solution is evidenced, from 0 (not assessed) to 3 (automatically tested).
