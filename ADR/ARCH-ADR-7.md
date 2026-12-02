@@ -1,6 +1,6 @@
 ---
 title: Organise a specification's functionalities into a core and extensions
-status: proposed
+status: closed
 date: 2026-11-22
 decision-makers:
   - Architecture Committee
