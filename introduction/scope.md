@@ -11,7 +11,7 @@ It has the following objectives:
 2. Explain how to organize requirements into capability groups
 3. Rules for crafting well-formed GovStack requirements
 
-The ownership of this publication is by the GovStack Technical Committee. Change requests to this publication are welcome on its [discussion channel](#TODO).
+The ownership of this publication is by the GovStack Architecture Committee. Change requests to this publication are welcome on its [discussion channel](https://govstack.slack.com/archives/C04SZC0PADU).
 
 ## Out of Scope
 

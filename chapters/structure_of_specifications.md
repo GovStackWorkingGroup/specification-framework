@@ -12,7 +12,7 @@ references:
 The structure of GovStack Specifications is based off the Software Requirements Specification instrument outlined at ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering. It takes the sections as a starting point and discards everything related to specific implementations. The minimum structure is as follows:
 
 ```mermaid
-treeView
+treeView-beta
   .github/
   ADR/
   assets/
