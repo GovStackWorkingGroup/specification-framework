@@ -210,7 +210,7 @@ List the functionalities of the module, one row each, in the order of `toc.yml`.
 
 | Functionality | Realises | Description |
 |---|---|---|
-| [Functionality Y](functionalities/functionality-y.md) | Capability B | <the `description` field of the file> |
+| Functionality Y (`functionalities/functionality-y.md`) | Capability B | <the `description` field of the file> |
 
 Then draw a **functionality map**: the functionalities of the module, the actors outside the Building Block that reach them, and how. For an extension, draw the core functionalities it builds on as a separate group, so that a reader sees where the extension attaches to the core. This is the diagram a reader returns to while reading the requirements.
 
