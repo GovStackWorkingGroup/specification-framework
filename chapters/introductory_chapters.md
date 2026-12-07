@@ -235,9 +235,9 @@ List the core and the extensions in one table, the core first. The core has its 
 
 | Module | Conformance | Functionalities | Requires | Suited to |
 |---|---|---|---|---|
-| [Core](../modules/core/introduction.md) | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution: <what it can do on its own> |
-| [Extension X](../modules/extensions/extension-x/introduction.md) | Extension | Functionality X | | Software solutions that exchange with System P through Protocol P of `govstack:ra:example` |
-| [Extension Y](../modules/extensions/extension-y/introduction.md) | Extension | Functionality Y | Extension X | Software solutions that exchange with System Q through Protocol Q, where Registry R is operated |
+| Core (`modules/core/introduction.md`) | Core | Functionality A, Functionality B, Functionality C | | Every conformant software solution: <what it can do on its own> |
+| Extension X (`modules/extensions/extension-x/introduction.md`) | Extension | Functionality X | | Software solutions that exchange with System P through Protocol P of `govstack:ra:example` |
+| Extension Y (`modules/extensions/extension-y/introduction.md`) | Extension | Functionality Y | Extension X | Software solutions that exchange with System Q through Protocol Q, where Registry R is operated |
 
 Guidance:
 
@@ -296,27 +296,36 @@ Then, where a capability spans several modules, say in a sentence what a softwar
 
 The `terminology.yml` file lists the terms this specification uses in a sense a reader might not assume, and the terms it shares with adjacent publications. It is not meant as a comprehensive glossary of the domain, but only as a reference for either key terms, or terms that a reader could misread due to competing definitions elsewhere.
 
-How to choose terms, write definitions, take a definition from another publication or propose a term to the GovStack common terminology is covered in GovStack Terminologies `govstack:terminologies`. You can find guidance on how to collect the candidate terms during the preparatory work ([Terminology](../resources/preparatory_work.md#8-terminology)). This section only describes the file.
+How to choose terms, write definitions, take a definition from another publication or propose a term to the GovStack common terminology is covered in GovStack Terminologies `govstack:terminology`. You can find guidance on how to collect the candidate terms during the preparatory work ([Terminology](../resources/preparatory_work.md#8-terminology)). This section only describes the file.
 
-Each term is one entry:
+The file holds one list, `terms`, with one entry for each term. The format is the one set in GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, so that every GovStack publication writes its terms the same way and the compiler reads them all:
 
 ```yaml
-- entry:
-    designation: Role B
-    description: |
+terms:
+  - term: role b
+    definition: >-
       <definition, following the rules in GovStack Terminologies>
-    designated_at: govstack:ra:example
-    urn: govstack:term:<id>
+    urn:
+    source: govstack:ra:example
+    notes:
+      - >-
+        <a clarification, such as a concept it is not to be confused with>
 ```
 
-| Field | Holds |
-|---|---|
-| `designation` | The term, written exactly as the specification uses it |
-| `description` | The definition, following the rules in GovStack Terminologies |
-| `designated_at` | The identifier of the publication that defines the term: this specification, or the publication the definition is taken from |
-| `urn` | The identifier of the term, as assigned under GovStack Terminologies |
+| Field | Required | Holds |
+|---|---|---|
+| `term` | Yes | The preferred term, written exactly as the specification uses it |
+| `abbreviation` | No | The abbreviated form, where the specification uses one |
+| `definition` | Yes | The definition, following the rules in GovStack Terminologies |
+| `urn` | Yes, may be empty | The identifier of the term. Leave it empty: the form of term identifiers is not yet defined |
+| `origin` | No | `adopted` if the definition is quoted unchanged from `source`, `adapted` if it is based on `source` and modified, `govstack` if GovStack wrote it. Omitted, it is `govstack` |
+| `source` | No; yes if `origin` is `adopted` or `adapted` | The identifier of the publication that defines the term, such as this specification or `govstack:ra:example`, or a citation of the document the definition is taken from |
+| `notes` | No | Notes to entry: clarifications about the term, never a continuation of the definition |
+| `related` | No | Other terms of the same file that a reader should look at too |
 
-Actor names, role names and functionality names are the terms most often shared with other publications. Where a Domain Reference Architecture or another specification already defines a term, point to it through `designated_at` rather than defining it again.
+A note clarifies how the term is used: a concept it is not to be confused with, a synonym to avoid, or how an adapted definition differs from its source. It does not complete the definition. If a definition needs a second sentence to be understood, the second sentence belongs in the definition, or the definition should be rewritten. GovStack Terminologies, *Structure of a Term entry*, *Note to entry*, gives the rule.
+
+Actor names, role names and functionality names are the terms most often shared with other publications. Where a Domain Reference Architecture or another specification already defines a term, point to it through `source` rather than defining it again.
 
 # References
 

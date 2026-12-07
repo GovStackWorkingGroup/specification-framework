@@ -1,6 +1,6 @@
-
-## Foreword
-
+---
+title: Foreword
+---
 GovStack Specifications for [version 1.0](https://github.com/GovStackWorkingGroup/bb-template/releases/tag/v1.0) had a canonical form consisting of 10 chapters as in the figure below: 
 
 | Chapter | Description |

@@ -13,3 +13,6 @@ toc:
     - requirements.md
     - versioning_and_change_documentation.md
   resources:
+    - preparatory_work.md
+    - requirements_template.md
+    - abstract_example.md
