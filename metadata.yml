@@ -6,7 +6,7 @@ repository: https://github.com/GovStackWorkingGroup/specification-framework
 urn: govstack:spec
 owner_group: govstack:team:technical-committee
 versions:
-  - version: 1.0-draft
+  - version: 1.0-draft.1
     url_suffix: /specification-framework/1.0-draft
     latest: true
     release_date:
