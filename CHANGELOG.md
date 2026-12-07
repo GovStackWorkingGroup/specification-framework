@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [ARCH-ADR-7](ADR/ARCH-ADR-7.md) (closed): organise a specification's functionalities into a core and extensions. (#1, #12)
   - [ARCH-TDR-1](ADR/ARCH-TDR-1.md) (proposed): declare capabilities and link functionalities to them. (#1)
 - `.github/CODEOWNERS` and the list of contributing authors in `authors.yml`.
+- `.github/workflows/compile.yml`, which runs the GovStack publications compiler on every pull request and published release.
+- The preparatory work, the requirements template and the abstract example are listed under `resources` in `toc.yml`.
 
 ### Changed
 
@@ -31,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Technical Overview is reduced to the market assessment and one table of the core and extensions, with example conformance claims and how the core and extensions divide the capabilities. Why to choose an extension, example use cases, the functionality map and optional actors and interfaces now belong in each module's introduction. (#12)
 - Extensions are no longer listed in `metadata.yml`. The `conformance` and `extension` fields of a functionality file stay, and must agree with the folder the file sits in, or the specification fails to compile. (#12, [ARCH-ADR-7](ADR/ARCH-ADR-7.md))
 - Folder trees in the chapters use the beta tree view.
+- **BREAKING:** `terminology.yml` takes the format set in GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, shared with the GovStack Process, `bb-template` and the compiler: a `terms` list whose entries carry `term`, `definition` and `urn`, and optionally `abbreviation`, `origin`, `source`, `notes` and `related`. `designation`, `description` and `designated_at` become `term`, `definition` and `source`; `urn` stays and is left empty until term identifiers are defined. Notes to entry clarify a term and never continue its definition. *Introductory Chapters*, *Terminology* describes each field.
 
 ### Removed
 
@@ -38,3 +41,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Wallet worked example in `resources/examples/wallet/` and `resources/wallet_worked_example.md`, replaced by the abstract example. (#12)
 - The `requirements/` folder layout for functionalities, replaced by `modules/`. (#12)
 - A duplicate copy of ARCH-ADR-1 in `resources/`.
+- The empty `resources/skills.md`.
+
+### Fixed
+
+- Links to the GovStack Architecture in the overview and scope use the publication identifier `govstack:ra:architecture`, and no longer point to paths that do not exist.
+- The example tables in *Introductory Chapters* and *Functionalities and Extensions* show the paths of module and functionality files as code, instead of links to files this repository does not hold.
+- The foreword has a title.
