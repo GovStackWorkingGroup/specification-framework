@@ -196,13 +196,15 @@ The status of an extension and the status of its requirements work together:
 
 The `introduction.md` of a module is the page a reader opens to decide whether to require it, and the page an assessor opens to plan its tests. It describes the module only. An extension's introduction refers to the core's introduction for the core's actors and interfaces, and does not repeat them.
 
-| Section | Required | Content |
-|---|---|---|
-| *What the core guarantees*, or *Why choose this extension?* | Yes | One or two paragraphs for a buyer: the need the module meets, and what a software solution that meets it guarantees. For an extension, also say that a software solution that claims it meets the core |
-| *Example use cases* | Yes | Three to six short scenarios from real services, each a bold title and one or two sentences |
-| *Functionalities* | Yes | One row per functionality, followed by a functionality map |
-| *Actors relevant for testing* | No | The actors an assessor needs to simulate or involve |
-| *Interfaces* | No | The exchanges that cross the boundary of the Building Block through this module |
+| Section | Content |
+|---|---|
+| *What the core guarantees*, or *Why choose this extension?* | One or two paragraphs for a buyer: the need the module meets, and what a software solution that meets it guarantees. For an extension, also say that a software solution that claims it meets the core |
+| *Example use cases* | Three to six short scenarios from real services, each a bold title and one or two sentences |
+| *Functionalities* | One row per functionality, followed by a functionality map |
+| *Actors relevant for testing* | The actors an assessor needs to simulate or involve |
+| *Interfaces* | The exchanges that cross the boundary of the Building Block through this module |
+
+Which of these sections are mandatory, and from which specification maturity, is set in *Specification Maturity* (`chapters/specification_maturity.md`).
 
 ### Functionalities
 
@@ -238,9 +240,9 @@ flowchart LR
 
 *Figure: functionality map of Extension Y, with the functionalities of the core and of Extension X it builds on. Abstract.*
 
-### Actors relevant for testing (optional)
+### Actors relevant for testing
 
-Include an actor table when the functionality map alone does not make clear who the Building Block deals with through this module, or where each actor's behaviour is specified.
+The actor table says who the Building Block deals with through this module, and where each actor's behaviour is specified.
 
 | Actor | Kind | Role in tests | Functionalities | Specified where |
 |---|---|---|---|---|
@@ -254,9 +256,9 @@ Guidance:
 - Every actor outside the boundary reappears in **Not covered** in `scope.md`, with its owner
 - An actor that appears only in an extension's table is one a software solution that claims only the core never deals with
 
-### Interfaces (optional)
+### Interfaces
 
-Include an interface table when a reader needs one place that lists every exchange crossing the boundary of the Building Block through this module. Each requirement already records its interaction type in its `interaction` classifier (`chapters/requirements.md`), so the table is a summary of what the requirements say, not a second source of truth.
+The interface table gives a reader one place that lists every exchange crossing the boundary of the Building Block through this module. Each requirement already records its interaction type in its `interaction` classifier (`chapters/requirements.md`), so the table is a summary of what the requirements say, not a second source of truth.
 
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
@@ -267,7 +269,7 @@ Types worth distinguishing:
 
 | Type | Meaning | Contract usually lives in |
 |---|---|---|
-| Service API | An API this Building Block exposes for others to call | This specification, `resources/api.yml` |
+| Service API | An API this Building Block exposes for others to call | This specification: its requirements and, once written, `resources/api.yml` |
 | Consumed API | An API of another Building Block or system that this one calls | That Building Block's specification |
 | Protocol | A multi-party exchange defined for a domain | A Domain Reference Architecture or an external standard |
 | Event | A message published or subscribed to | This specification, or the publishing Building Block's |

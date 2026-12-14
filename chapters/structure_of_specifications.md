@@ -46,7 +46,9 @@ treeView-beta
 
 metadata.yml, authors.yml and toc.yml are files necessary for the compilation of a specification. Further explanation can be read at `govstack:process` on its Compiling Specifications chapter.
 
-A specification declares its capabilities in metadata.yml, under `capabilities`. Its extensions are not declared in metadata.yml: each is declared in the front matter of its own `introduction.md` (see *Module files* below, and `chapters/functionalities_and_extensions.md`).
+A specification declares its capabilities in metadata.yml, under `capabilities`. Its extensions are not declared in metadata.yml: each is declared in the front matter of its own `introduction.md` (see *Module files* below, and `chapters/functionalities_and_extensions.md`). It declares its specification maturity under `maturity` (`chapters/specification_maturity.md`).
+
+This chapter describes where each file sits and what it holds. Which files, sections, fields and classifiers are mandatory, and from which specification maturity, is set in *Specification Maturity* (`chapters/specification_maturity.md`).
 
 ## Introduction files
 
