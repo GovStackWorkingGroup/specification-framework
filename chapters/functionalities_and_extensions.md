@@ -242,7 +242,7 @@ flowchart LR
 
 ### Actors relevant for testing
 
-The actor table says who the Building Block deals with through this module, and where each actor's behaviour is specified.
+You may include an actor table when the functionality map alone does not make clear who the Building Block deals with through this module, or where each actor's behaviour is specified.
 
 | Actor | Kind | Role in tests | Functionalities | Specified where |
 |---|---|---|---|---|
@@ -258,7 +258,7 @@ Guidance:
 
 ### Interfaces
 
-The interface table gives a reader one place that lists every exchange crossing the boundary of the Building Block through this module. Each requirement already records its interaction type in its `interaction` classifier (`chapters/requirements.md`), so the table is a summary of what the requirements say, not a second source of truth.
+You may include the interface table when a reader needs one place that lists every exchange crossing the boundary of the Building Block through this module. Each requirement already records its interaction type in its `interaction` classifier (`chapters/requirements.md`), so the table is a summary of what the requirements say, not a second source of truth.
 
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
@@ -269,7 +269,7 @@ Types worth distinguishing:
 
 | Type | Meaning | Contract usually lives in |
 |---|---|---|
-| Service API | An API this Building Block exposes for others to call | This specification: its requirements and, once written, `resources/api.yml` |
+| Service API | An API this Building Block exposes for others to call | This specification, `resources/api.yml` |
 | Consumed API | An API of another Building Block or system that this one calls | That Building Block's specification |
 | Protocol | A multi-party exchange defined for a domain | A Domain Reference Architecture or an external standard |
 | Event | A message published or subscribed to | This specification, or the publishing Building Block's |
