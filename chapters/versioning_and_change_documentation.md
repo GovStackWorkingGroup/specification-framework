@@ -165,6 +165,16 @@ Tests are derived from requirements, and the requirement text governs. A test is
 - **Adding a test for a requirement that had none** is a patch change, on the same reasoning
 - **A test that cannot be made to agree with its requirement** means the requirement is wrong. The requirement is changed, and the change is classified as a change to the requirement
 
+## Maturity changes
+
+A specification raises its 'maturity' by adding the content the next level makes mandatory, and by raising the maturity number in its metadata.yml (see the chapter *Specification Maturity* of this framework, 'chapters/specification_maturity.md'). The release type follows from what the new content makes software solutions do.
+
+| Change | Release | Why |
+|---|---|---|
+| Maturity rises from 0 to 1 | as for the requirements that are added or changed | Writing a classifier's default explicitly is not a change; every other classifier change follows *Classifier changes* |
+| Maturity rises from 1 to 2 | MAJOR, when `REQUIRED` requirements now bind software solutions to a common contract; otherwise PATCH | An OpenAPI contract for the Service API, or a contract named in `contract`, binds software solutions that met the requirements in their own design, and they may no longer conform. The *Actors relevant for testing* and *Interfaces* sections only summarise what the requirements say |
+| Maturity rises from 2 to 3 | PATCH | Test scenarios are added, as for adding a test to a requirement that had none, under *Compliance tests* |
+
 ## Extended specifications
 
 Every Building Block specification extends the cross-functional requirements, and a specification can itself be extended by a profile. An extending specification names the version of each specification it extends, and moving to another version is a change to its own normative content:
