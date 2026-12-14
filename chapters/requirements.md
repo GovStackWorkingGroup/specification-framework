@@ -182,7 +182,7 @@ The interaction type says where a tester has to stand to see the requirement met
 
 | Type | The Building Block software … | Contract usually lives in | A test needs |
 |---|---|---|---|
-| `SERVICE_API` | offers an API operation that others call | This specification: its requirements and, once written, `resources/api.yml` | A client that calls the Building Block software |
+| `SERVICE_API` | offers an API operation that others call | This specification, `resources/api.yml` | A client that calls the Building Block software |
 | `CONSUMED_API` | calls an API operation of another Building Block or system | The counterpart's specification | A stand-in for the counterpart that records the calls |
 | `PROTOCOL` | takes a role in a multi-party exchange defined for a domain | A Domain Reference Architecture or an external standard | A simulator of the other roles |
 | `EVENT` | publishes or subscribes to a message | This specification, or the publishing Building Block's | A broker, or a stand-in publisher or subscriber |
