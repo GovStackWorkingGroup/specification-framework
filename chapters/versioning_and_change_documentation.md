@@ -167,7 +167,7 @@ Tests are derived from requirements, and the requirement text governs. A test is
 
 ## Maturity changes
 
-A specification raises its maturity by adding content (`chapters/specification_maturity.md`). The release type follows from what the new content makes software solutions do.
+A specification raises its 'maturity' by adding the content the next level makes mandatory, and by raising the maturity number in its metadata.yml (see the chapter *Specification Maturity* of this framework, 'chapters/specification_maturity.md'). The release type follows from what the new content makes software solutions do.
 
 | Change | Release | Why |
 |---|---|---|
