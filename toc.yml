@@ -11,6 +11,7 @@ toc:
     - introductory_chapters.md
     - functionalities_and_extensions.md
     - requirements.md
+    - specification_maturity.md
     - versioning_and_change_documentation.md
   resources:
     - preparatory_work.md
