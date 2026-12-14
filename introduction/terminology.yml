@@ -75,6 +75,16 @@ terms:
     urn:
     source: govstack:spec
 
+  - term: specification maturity
+    definition: >-
+      how far a GovStack specification is developed, on a scale from 0 (none) to 3 (testing
+      scope), and therefore which of its files, sections, fields and classifiers are present
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        Not to be confused with the `level` classifier of a requirement, REQUIRED or RECOMMENDED.
+
   - term: conformance declaration
     definition: >-
       the list of extensions, and of alternatives of variation points, that a software solution
