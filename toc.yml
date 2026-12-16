@@ -12,6 +12,7 @@ toc:
     - functionalities_and_extensions.md
     - requirements.md
     - specification_maturity.md
+    - conformance.md
     - versioning_and_change_documentation.md
   resources:
     - preparatory_work.md
