@@ -15,7 +15,7 @@ For each level, two tables say what is mandatory. *Files and sections* lists the
 
 The other chapters of this framework describe what each file, section, field and classifier holds. Whether it is mandatory, and from which maturity, is set in this chapter only.
 
-Maturity describes the **specification**, not a software solution. Always write "specification maturity 2", or "maturity 2" where the context is clear. On its own, "level" means the `level` classifier of a requirement, `REQUIRED` or `RECOMMENDED` (`chapters/requirements.md`).
+Maturity describes the **specification**, not a software solution. How a software solution is assessed against a specification is set in *Conformance* (`chapters/conformance.md`). Always write "specification maturity 2", or "maturity 2" where the context is clear. On its own, "level" means the `level` classifier of a requirement, `REQUIRED` or `RECOMMENDED` (`chapters/requirements.md`).
 
 # The levels
 
@@ -35,7 +35,7 @@ Rules:
 5. Maturity is declared for the specification as a whole, not per module, functionality or requirement.
 6. Maturity does not limit the testing of a single requirement. A requirement that has a test scenario can be tested before the specification reaches maturity 3.
 
-At maturity 1 there is no common API. A conformant software solution meets the requirements in its own API design, and is not drop-in replaceable. From maturity 2, conformant software solutions take the requests and give the responses of a common contract.
+At maturity 1 there is no common API: a software solution meets the requirements in its own API design. From maturity 2 the specification has a common contract. A software solution still meets the requirements in its own design; whether it offers the operations of the contract in the contract's shape is shown by API operations conformance (`chapters/conformance.md`).
 
 # Maturity 1: Functional scope
 
