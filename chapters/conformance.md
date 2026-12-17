@@ -11,10 +11,10 @@ A software solution is assessed against the requirements of GovStack specificati
 
 | Term | Describes | Values |
 |---|---|---|
-| Functional conformance class | Which requirements a software solution meets | Building Block Software |
+| Functional conformance class | Which requirements a software solution meets | Complementary Software, Building Block Software |
 | Assurance level | How strongly a single result is evidenced | 0 to 3 |
 
-Every listed software solution holds a functional conformance class. Each result behind it carries an assurance level, and [the maturity of the specification](specification_maturity.md) limits which assessments and assurance levels are possible.
+Every listed software solution holds one functional conformance class. Each result behind it carries an assurance level, and [the maturity of the specification](specification_maturity.md) limits which assessments and assurance levels are possible.
 
 # Functional conformance
 
@@ -22,18 +22,19 @@ Functional conformance assesses, requirement by requirement, whether a software 
 
 ## Functional conformance classes
 
-A functional conformance class is a named set of requirements that a software solution claims to meet as a whole.
+A functional conformance class is a named set of requirements that a software solution claims to meet as a whole. Every software solution listed on GovStack's marketplace holds one of two classes, and the second builds on the first.
 
 | Class | Claimed by | The software solution meets |
 |---|---|---|
-| **Building Block Software** | A software solution that claims to be an instance of a Building Block, in a named version | Every `REQUIRED` published requirement of the cross-functional requirements, `govstack:spec:cfr`, and of the Building Block's core and of each extension the software solution claims |
+| **Complementary Software** | A software solution that complements an architecture of Building Block Software without being an instance of a Building Block, such as a sector application that uses Building Blocks | Every `REQUIRED` published requirement of the cross-functional requirements, `govstack:spec:cfr` |
+| **Building Block Software** | A software solution that claims to be an instance of a Building Block, in a named version | The Complementary Software class, and every `REQUIRED` published requirement of the Building Block's core and of each extension the software solution claims |
 
 Rules:
 
 1. Every requirement of the class is met at assurance level 1 or higher (see *Assurance levels*). Higher levels are optional, and GovStack's marketplace shows them.
 2. A software solution that does not meet one `REQUIRED` requirement of a class does not hold that class.
 3. The share of `RECOMMENDED` requirements met is reported, and does not decide the class.
-4. A software solution may hold the Building Block Software class for several Building Blocks.
+4. A software solution may hold the Building Block Software class for several Building Blocks. It holds the Complementary Software class once.
 
 ## Assessing the requirements
 
@@ -74,6 +75,7 @@ Where a requirement carries the `interaction` classifier, it tells the test auth
 
 GovStack's marketplace lists software solutions by functional conformance class:
 
+- **Complementary Software:** software solutions that hold the Complementary Software class and no Building Block Software class.
 - **Building Block Software:** software solutions that hold the Building Block Software class, listed under each Building Block and version, with the extensions they claim (see *Conformance* in `chapters/functionalities_and_extensions.md`).
 
 Each listed software solution shows these markers.

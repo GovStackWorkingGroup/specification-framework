@@ -102,20 +102,32 @@ terms:
 
   - term: building block software
     definition: >-
-      functional conformance class of a software solution that meets every REQUIRED published
-      requirement of the cross-functional requirements, and of a Building Block's core and of
-      each extension it claims
+      functional conformance class of a software solution that meets the Complementary Software
+      class, and every REQUIRED published requirement of a Building Block's core and of each
+      extension it claims
     urn:
     source: govstack:spec
-    related: [functional conformance class]
+    related: [complementary software, functional conformance class]
+
+  - term: complementary software
+    definition: >-
+      functional conformance class of a software solution that meets every REQUIRED published
+      requirement of the cross-functional requirements, so that it can complement an architecture
+      of Building Block Software without being an instance of a Building Block
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        It does not by itself guarantee interoperability with any Building Block.
+    related: [building block software, functional conformance class]
 
   - term: functional conformance class
     definition: >-
-      named set of requirements that a software solution claims to meet as a whole, such as
-      Building Block Software
+      named set of requirements that a software solution claims to meet as a whole: Complementary
+      Software or Building Block Software
     urn:
     source: govstack:spec
-    related: [building block software]
+    related: [complementary software, building block software]
 
   - term: assurance level
     definition: >-
