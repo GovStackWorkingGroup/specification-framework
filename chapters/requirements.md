@@ -191,7 +191,7 @@ The interaction type says where a tester has to stand to see the requirement met
 | `FILE` | reads or writes a file or data package in a defined format | This specification, or an external standard for the format | Sample files, and a validator for the files produced |
 | `INTERNAL` | has a characteristic that does not cross any boundary | This specification | Indirect observation, or evidence artefacts |
 
-The first seven types are the interface types of the optional *Interfaces* table in the introduction of each module (`chapters/functionalities_and_extensions.md`, *The introduction of a module*). When the table is present, a requirement of the module of any type except `INTERNAL` realises one of the interfaces listed there.
+The first seven types are the interface types of the *Interfaces* table in the introduction of each module (`chapters/functionalities_and_extensions.md`, *The introduction of a module*). When the table is present, a requirement of the module of any type except `INTERNAL` realises one of the interfaces listed there.
 
 ## Deciding the type
 
@@ -209,7 +209,7 @@ Ask in order, and stop at the first yes:
 Rules:
 
 1. Every requirement has exactly one interaction type. A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
-2. A requirement of type `SERVICE_API` names its operation in `api_operation_id`, and that operation exists in `resources/api.yml`.
+2. Once the specification has a contract for its Service API, a requirement of type `SERVICE_API` names its operation in `api_operation_id`, and that operation exists in `resources/api.yml`, or in the domain standard the specification references instead.
 3. A requirement of type `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` whose contract is defined elsewhere names that contract in `contract`: a publication identifier with the operation, role or section, or a document listed in `references.md`.
 4. When the introduction of a module has an *Interfaces* table, every interface in it is realised by at least one requirement of the module of the matching type, and every requirement of the module that is not `INTERNAL` realises an interface listed in it.
 5. Interfaces inherited from the cross-functional requirements, such as logging and monitoring, are not given an interaction type here. They belong to the requirements of `govstack:spec:cfr`.
