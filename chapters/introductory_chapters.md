@@ -14,6 +14,8 @@ The `introduction/` directory of a Building Block specification opens the public
 
 The `purpose.md` and the `scope.md` files are directed at a non-technical audience, specially decision-makers aiming to understand what a Specification does for them. The `technical_overview.md` file is directed at technical audiences, specially teams building or implementing a solution that fits the specification scope, for them to understand the core and the extensions available and choose the ones to meet. The introduction of the core and of each extension, in `modules/`, then describes its functionalities, actors and interfaces.
 
+This chapter describes what each file and section holds. Which of them are mandatory, and from which specification maturity, is set in *Specification Maturity* (`chapters/specification_maturity.md`).
+
 While the files are read in that order, the Working Groups often need to prepare them on a different one. For example, the scope is derived from the purpose and the technical overview, so it is written last. For this, see [Reading order and writing order](../resources/preparatory_work.md#reading-order-and-writing-order) in the Preparatory Work guide.
 
 Below you will find explanations for each file, with examples. The examples describe an abstract Building Block, the Example Building Block, whose capabilities, extensions, functionalities and roles are placeholders listed in `resources/abstract_example.md`. Replace them with the names of your own Building Block.
@@ -23,7 +25,7 @@ Below you will find explanations for each file, with examples. The examples desc
 
 The `purpose.md` file is the first presentation of a Specification. It explains why this Building Block exists, the value it provides and the larger systems it interacts with.
 
-Authors should think of it as Building Block pitch for a general audience. A reader who finishes the Purpose should know whether the Building Block addresses their need. The suggested subsections are as follows:
+Authors should think of it as Building Block pitch for a general audience. A reader who finishes the Purpose should know whether the Building Block addresses their need. Its subsections are as follows:
 
 ## Value
 
@@ -278,6 +280,7 @@ Then, where a capability spans several modules, say in a sentence what a softwar
 
 # Checks before publication
 
+- [ ] The specification holds everything mandatory for the maturity declared in `metadata.yml` (`chapters/specification_maturity.md`)
 - [ ] The Purpose names at least one capability, and the capabilities it names are those declared in `metadata.yml`, with the same titles
 - [ ] Every capability is realised by at least one functionality, and every functionality realises at least one capability. The **Realises** column of each module's *Functionalities* table matches the `realises` field of each file
 - [ ] A capability realised only by extension functionalities is said to be so in the Purpose

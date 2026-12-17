@@ -75,6 +75,16 @@ terms:
     urn:
     source: govstack:spec
 
+  - term: specification maturity
+    definition: >-
+      how far a GovStack specification is developed, on a scale from 0 (none) to 3 (testing
+      scope), and therefore which of its files, sections, fields and classifiers are present
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        Not to be confused with the `level` classifier of a requirement, REQUIRED or RECOMMENDED.
+
   - term: conformance declaration
     definition: >-
       the list of extensions, and of alternatives of variation points, that a software solution
@@ -92,6 +102,27 @@ terms:
 
   - term: building block software
     definition: >-
-      a software conformant to a certain degree to the GovStack Building Block specifications
+      functional conformance class of a software solution that meets every REQUIRED published
+      requirement of the cross-functional requirements, and of a Building Block's core and of
+      each extension it claims
     urn:
-    related: [software]
+    source: govstack:spec
+    related: [functional conformance class]
+
+  - term: functional conformance class
+    definition: >-
+      named set of requirements that a software solution claims to meet as a whole, such as
+      Building Block Software
+    urn:
+    source: govstack:spec
+    related: [building block software]
+
+  - term: assurance level
+    definition: >-
+      how strongly a single result of conformance is evidenced, from 0 (not assessed) through
+      1 (self-declared) and 2 (manually tested) to 3 (automatically tested)
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        Not a level of assurance of identity, such as those of eIDAS or NIST SP 800-63.
