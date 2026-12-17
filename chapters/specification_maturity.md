@@ -35,7 +35,7 @@ Rules:
 5. Maturity is declared for the specification as a whole, not per module, functionality or requirement.
 6. Maturity does not limit the testing of a single requirement. A requirement that has a test scenario can be tested before the specification reaches maturity 3.
 
-At maturity 1 there is no common API: a software solution meets the requirements in its own API design. From maturity 2 the specification has a common contract. A software solution still meets the requirements in its own design (`chapters/conformance.md`).
+At maturity 1 there is no common API: a software solution meets the requirements in its own API design. From maturity 2 the specification has a common contract. A software solution still meets the requirements in its own design; whether it offers the operations of the contract in the contract's shape is shown by API operations conformance (`chapters/conformance.md`).
 
 # Maturity 1: Functional scope
 

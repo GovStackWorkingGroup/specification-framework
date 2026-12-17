@@ -117,6 +117,18 @@ terms:
     source: govstack:spec
     related: [building block software]
 
+  - term: API operations conformance
+    definition: >-
+      assessment, operation by operation, of whether a client written against a Building Block's
+      contract can call a software solution's operations without change
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        It is informative and does not decide the functional conformance class. It concerns the
+        shape of the operations, not their behaviour, which the requirements cover.
+    related: [functional conformance class]
+
   - term: assurance level
     definition: >-
       how strongly a single result of conformance is evidenced, from 0 (not assessed) through
