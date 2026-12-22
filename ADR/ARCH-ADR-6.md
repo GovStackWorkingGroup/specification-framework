@@ -9,6 +9,8 @@ updated:
     message: "Conditional requirements move to ARCH-ADR-9."
   - date: 2026-11-26
     message: "Shortened. Unreleased explorations (file-level cardinality, flat options, max, presented_by, options in requires) move to the end. Options are numbered when accepted, as in ARCH-ADR-5. Six questions become two."
+  - date: 2026-12-22
+    message: "The question on options met by claiming an extension, and rule 5, is delegated to ARCH-ADR-9. Every variation point is an open set; there is no closed kind. No questions remain open."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -137,7 +139,7 @@ This does not break ARCH-ADR-7, rule 5 ("the core never depends on an extension"
 2. A variation point states the choice and nothing else. It has no `interaction`, `api_operation_id` or `test`: it is verified by counting the options that pass.
 3. An option has level `OPTION` and an id of the form `n.m`, and sits in the `options` list of its variation point. It has its own `status`, `interaction` and `test`, unless it is met by claiming an extension, and no `select` or `options` of its own.
 4. An option with `extension` names an extension declared in `metadata.yml`.
-5. In a core functionality, at least `min` options of each variation point have no `extension`, so that the core stands alone.
+5. In a core functionality, at least `min` options of each variation point have no `extension`, so that the core stands alone. ARCH-ADR-9 decides this rule, and prevails where it differs.
 6. A variation point may sit in an extension, and then binds only solutions that claim it. This is how choices nest: the choice of credential format sits in the `verifiable-credentials` extension, never as options inside option 30.3.
 
 The compiler enforces these rules, and warns when a `REQUIRED` variation point has fewer than `min` published options.
@@ -166,6 +168,8 @@ The compiler enforces these rules, and warns when a `REQUIRED` variation point h
 | Any change to an option that is not yet published | PATCH |
 
 Publishing an option is minor because a variation point is an **open set**. No solution stops conforming: each still meets the options it declared. And a dependent never relies on "every conformant solution meets one of the options listed today", only on the options a solution declares. A verifier that needs verifiable credentials asks for `vc`. *Versioning and Change Documentation* already treats an open value set the same way. Extending specifications are not widened either, because they list the options they accept.
+
+There is no closed variation point. Where dependents must handle every way a solution may behave, such as a receiver that verifies messages signed with either of two algorithms, the limit is written as a `REQUIRED` requirement of its own: "The solution signs messages with A or B". Broadening it is MAJOR, like any broadening of a `REQUIRED` requirement. A closed kind can be added later if a specification needs one.
 
 ### Consequences
 
@@ -209,8 +213,7 @@ The specification defines named profiles, each listing the requirements it inclu
 
 ## Questions for the Architecture Working Group
 
-1. **Publishing an option as MINOR.** Does the Working Group accept that every variation point is an open set, so that dependents rely only on declared options? Is there a case for a closed variation point, where publishing an option would be MAJOR?
-2. **Options met by claiming an extension.** Does the Working Group accept `extension` on an option, and the reading of ARCH-ADR-7, rule 5 above?
+None remain open in this ADR. Whether options met by claiming an extension fit ARCH-ADR-7, rule 5, and so rule 5 above, is decided in ARCH-ADR-9 and is not a question for this ADR.
 
 ## More information
 
