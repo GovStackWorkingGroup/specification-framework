@@ -1,6 +1,6 @@
 ---
 title: Model options
-status: proposed
+status: closed
 date: 2026-10-27
 updated:
   - date: 2026-11-22
@@ -10,7 +10,7 @@ updated:
   - date: 2026-11-26
     message: "Shortened. Unreleased explorations (file-level cardinality, flat options, max, presented_by, options in requires) move to the end. Options are numbered when accepted, as in ARCH-ADR-5. Six questions become two."
   - date: 2026-12-22
-    message: "The question on options met by claiming an extension, and rule 5, is delegated to ARCH-ADR-9. Every variation point is an open set; there is no closed kind. No questions remain open. Aligned with ARCH-ADR-7 as decided: `modules/` folders, extensions declared in their introduction, and `software solution`."
+    message: "The question on options met by claiming an extension, and rule 5, is delegated to ARCH-ADR-9. Every variation point is an open set; there is no closed kind. No questions remain open, and Approach 1 is chosen. Aligned with ARCH-ADR-7 as decided: `modules/` folders, extensions declared in their introduction, and `software solution`."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -68,9 +68,7 @@ The same pattern appears wherever a Building Block admits several formats, chann
 
 ## Decision Outcome
 
-*To be completed by the Architecture Committee.*
-
-The Wallet Working Group recommends **Approach 1**.
+Chosen approach: **Approach 1**, nested options, as recommended by the Wallet Working Group. Rule 5 below, on options met by claiming an extension, is delegated to ARCH-ADR-9.
 
 ### Vocabulary
 

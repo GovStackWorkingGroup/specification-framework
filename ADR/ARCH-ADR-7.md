@@ -56,7 +56,7 @@ The test kept one core with extensions that add to it, and showed that each conf
 |---|---|---|
 | `extends`, and profiles (`chapters/versioning_and_change_documentation.md`, *Extended specifications*) | A whole specification inherits another, and may tighten it | Too coarse. Each part would be a separate publication, owned by the same Working Group, with its own version and release, and a buyer would cite several documents for one product |
 | `RECOMMENDED` | One requirement | Says the requirement may be skipped, and turns a whole capability into a quality score. A product that claims a capability must meet all of it, which `RECOMMENDED` cannot express |
-| Variation points and conditional requirements (ARCH-ADR-6, proposed) | One requirement and the requirements that depend on it | Expresses "at least one of" inside a functionality. It has no unit for "these functionalities, as a whole, are claimed or not", and a variation point has `min` of at least 1, so it cannot be skipped |
+| Variation points (ARCH-ADR-6) and conditional requirements (ARCH-ADR-9, proposed) | One requirement and the requirements that depend on it | Expresses "at least one of" inside a functionality. It has no unit for "these functionalities, as a whole, are claimed or not", and a variation point has `min` of at least 1, so it cannot be skipped |
 
 What is missing is the middle: **a named set of functionalities inside one specification that a software solution claims or does not claim, and must meet in full when it claims it.**
 
@@ -222,7 +222,7 @@ The Technical Overview no longer lists the functionalities, draws the whole func
 3. The core must stand alone: a software solution that meets only the core is a useful, conformant instance of the Building Block.
 4. An extension holds only what it adds, and does not repeat the core. It may add to the behaviour of a core functionality, for example by requiring more of it when the extension is claimed. It may not weaken or replace a core requirement.
 5. An extension may require other extensions (`requires`). The core never depends on an extension.
-6. Under ARCH-ADR-6, `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only when the extension is claimed. Without ARCH-ADR-6, such a requirement is written in a functionality of the extension.
+6. Under ARCH-ADR-9 (proposed), `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only when the extension is claimed. Without ARCH-ADR-9, such a requirement is written in a functionality of the extension.
 7. A variation point may sit in an extension. It then binds only software solutions that claim the extension.
 
 ### Conformance
@@ -256,7 +256,7 @@ Errors, which fail compilation:
 * `conformance` is `CORE` or `EXTENSION`. `extension` is set if and only if `conformance` is `EXTENSION`, and names the `id` of an extension.
 * The folders disagree with the fields: a file in `modules/core/functionalities/` whose `conformance` is `EXTENSION`; a file in `modules/extensions/<id>/functionalities/` whose `conformance` is not `EXTENSION`, or whose `extension` is not `<id>`; or a functionality file outside a `functionalities/` folder.
 * Every id in `requires` is an extension, and there are no cycles. A `PUBLISHED` extension requires only `PUBLISHED` extensions.
-* Every entry in `applies_when` is the key of an option or the id of an extension (with ARCH-ADR-6).
+* Every entry in `applies_when` is the key of an option or the id of an extension (with ARCH-ADR-9).
 * A requirement is `PUBLISHED` only in an extension that is `PUBLISHED` or `DEPRECATED`, unless it was already `PUBLISHED` in the last released version.
 * Against the last released version: an extension that was `PUBLISHED` or `DEPRECATED` is still present, with the same id, and is `PUBLISHED` or `DEPRECATED`.
 * Against the default branch: an extension that was `ACCEPTED` or later is still present, with the same id, and has not returned to `DRAFT` or `CANDIDATE`.
@@ -365,5 +365,5 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * `bb-wallet/research/2.0-requirements-reorganization-proposal.md`, *Autonomous and Reference Architecture bound requirements* and *What a conformance claim looks like*
 * `bb-file-management`, drafts v0.3 to v0.6, `CHANGELOG.md`
 * ARCH-ADR-5, *Separate a requirement's obligation level from its lifecycle status*
-* ARCH-ADR-6 (proposed), *Model options*, `ADR/ARCH-ADR-6.md`
+* ARCH-ADR-6, *Model options*, `ADR/ARCH-ADR-6.md`
 * OGC 08-131r3, *The Specification Model — A Standard for Modular Specifications*, Open Geospatial Consortium, 2009

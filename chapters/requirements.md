@@ -8,7 +8,7 @@ references:
 ---
 
 {% hint style="info" %}
-This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), also not yet decided.
+This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
 {% endhint %}
 
 The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to tell what kind of interaction a requirement asks of the system under test.
@@ -253,7 +253,7 @@ Requirements for the abstract Example Building Block (`resources/abstract_exampl
 # Options
 
 {% hint style="info" %}
-This section describes the mechanism proposed in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`, Approach 1), which has not yet been decided by the Architecture Committee.
+This section describes the mechanism adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`, Approach 1).
 {% endhint %}
 
 Some requirements let a software solution choose how to meet them: "the Example Building Block accepts items of at least one of these kinds". The software solution cannot skip the requirement, but it chooses which kinds.

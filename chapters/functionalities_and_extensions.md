@@ -3,7 +3,7 @@ title: Functionalities and Extensions
 ---
 
 {% hint style="info" %}
-This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), the options proposed in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`). The last two have not yet been decided.
+This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), the options adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`), which has not yet been decided.
 {% endhint %}
 
 A Building Block specification is organised by functionalities, and each functionality realises one or more capabilities. Functionalities are sorted into a **core**, which every conformant software solution meets, and **extensions**, which a software solution may claim in addition to the core. This chapter says what a capability, a functionality, the core and an extension are, how they are linked, and how a Working Group decides what goes where.
@@ -168,7 +168,7 @@ Rules:
 2. An extension may add to the behaviour of a core functionality when it is claimed. It may not weaken or replace a core requirement.
 3. An extension may require other extensions. The core never depends on an extension, and there are no cycles. An option met by claiming an extension is not a dependency, as long as the core meets `min` of that variation point's options without one. ARCH-ADR-9 decides this rule.
 4. A variation point (ARCH-ADR-6) may sit in an extension. It then binds only the software solutions that claim the extension.
-5. With ARCH-ADR-6, `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only to software solutions that claim the extension. Use it when the requirement belongs in the core functionality by meaning, for example a requirement that core Functionality B records the identity of System Q for each exchange, which only a software solution that claims Extension Y has. Without ARCH-ADR-6, write such a requirement in a functionality of the extension.
+5. With ARCH-ADR-9 (proposed), `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only to software solutions that claim the extension. Use it when the requirement belongs in the core functionality by meaning, for example a requirement that core Functionality B records the identity of System Q for each exchange, which only a software solution that claims Extension Y has. Without ARCH-ADR-9, write such a requirement in a functionality of the extension.
 
 ### Status of an extension
 
@@ -390,7 +390,7 @@ The abstract example in `resources/abstract_example.md` shows every rule of this
 # References
 
 - ARCH-ADR-5, *Separate a requirement's obligation level from its lifecycle status*
-- ARCH-ADR-6 (proposed), *Model options*
+- ARCH-ADR-6, *Model options*
 - ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 - ARCH-TDR-1 (proposed), *Declare capabilities and link functionalities to them*
 - ISO/IEC/IEEE 29148:2018, *Systems and software engineering — Life cycle processes — Requirements engineering*
