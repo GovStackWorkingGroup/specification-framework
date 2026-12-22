@@ -4,11 +4,15 @@ toc:
     - foreword.md
     - overview.md
     - scope.md # to update references to terminology as a document
-    - terminology.md # to complete table
+    - terminology.yml # to complete table
     - references.md # to update format
   chapters:
     - structure_of_specifications.md
     - introductory_chapters.md
     - functionalities_and_extensions.md
     - requirements.md
+    - versioning_and_change_documentation.md
   resources:
+    - preparatory_work.md
+    - requirements_template.md
+    - abstract_example.md
