@@ -8,10 +8,10 @@ references:
 ---
 
 {% hint style="info" %}
-This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
+This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. *Observability* and *Interaction types* follow ARCH-ADR-8 (`ADR/ARCH-ADR-8.md`), which has been decided. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
 {% endhint %}
 
-The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to tell what kind of interaction a requirement asks of the system under test.
+The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to record, optionally, what kind of interaction it asks of the Building Block software.
 
 # What a requirement is
 
@@ -62,7 +62,7 @@ A requirement is ready for review when it has every property in this table (ISO/
 | Appropriate | Its detail matches the level of the Building Block | It names a contract, not a design or a technology |
 | Unambiguous | It can be read in only one way | It uses the terms of `terminology.yml` and none of the words above |
 | Complete | Nothing outside it is needed to understand it | Conditions and constraints are in the statement or in its `documentation` |
-| Singular | It states one capability, characteristic or constraint | One subject, one action, one object, one interaction type |
+| Singular | It states one capability, characteristic or constraint | One subject, one action, one object |
 | Feasible | It can be met within known technical limits | The Working Group has seen it met, or can say how it would be |
 | Verifiable | A finite, repeatable procedure can show it is met | Its `observability` is set, and a test or a list of evidence follows from it |
 | Correct | It is something the Building Block software must do | It does not contradict an `IMMUTABLE` requirement it inherits |
@@ -99,16 +99,18 @@ Until the Architecture Working Group decides otherwise, a specification uses one
 
 # Classifiers
 
-Every requirement carries the following fields in the front matter of its functionality file.
+Every requirement carries the following fields in the front matter of its functionality file, except `interaction`, which is optional.
 
 | Field | Values | Default | Answers |
 |---|---|---|---|
 | `id` | A number, or `n.m` for an option | none until accepted | Which requirement, see *Unique identifier* |
 | `status` | DRAFT, CANDIDATE, ACCEPTED, WITHDRAWN, PUBLISHED, DEPRECATED | DRAFT | Where it stands in its life cycle |
 | `level` | REQUIRED, RECOMMENDED, OPTION | RECOMMENDED | Whether a software solution fails without it, or, for an option, that its variation point decides |
-| `observability` | OBSERVABLE, AUDITABLE | AUDITABLE | Whether it is verified from outside the running system, or by inspecting evidence |
+| `observability` | OBSERVABLE, AUDITABLE | OBSERVABLE | Whether it is verified from outside the running system, or by inspecting evidence |
 | `mutability` | IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE | REPLACEABLE | What an extending specification may do with it |
-| `interaction` | SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL | none | Where it is exercised: across which boundary, or at none |
+| `interaction` (optional) | SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL | none, left empty | Where it is exercised: across which boundary, or at none |
+
+`interaction` is metadata, not a classifier: it helps whoever writes the tests, and takes no part in compliance.
 
 Each classifier takes exactly one value at a time. A requirement without an explicit value takes the default, and writing the default explicitly is not a change. Every other change of a classifier requires a new version of the specification; `chapters/versioning_and_change_documentation.md`, *Classifier changes*, says which one.
 
@@ -154,7 +156,7 @@ No other transition is permitted. A numbered requirement never returns to `DRAFT
 
 ## Observability
 
-The observability says how compliance with the requirement is confirmed. A Building Block is assessed as a black box wherever possible.
+The observability says how compliance with the requirement is confirmed. Every requirement has one, because GovMarket and the assessor need to know whether to test the requirement or to ask for evidence. A Building Block is assessed as a black box wherever possible.
 
 **OBSERVABLE** - compliance can be verified by interacting with the running system, without access to its source code, configuration or infrastructure: through API calls, protocol exchanges or behavioural tests. An observable requirement is verified in one of three ways, in order of preference:
 
@@ -163,6 +165,8 @@ The observability says how compliance with the requirement is confirmed. A Build
 - **Operationally observable.** Evidence or behaviour observed at run time, where the outcome may not be binary or exactly reproducible.
 
 **AUDITABLE** - compliance cannot be determined from external behaviour alone, and requires inspecting architecture documentation, source code, deployment configuration, access control policies or third-party audit reports. Each AUDITABLE requirement lists in its `documentation` the evidence a vendor produces, so that the assessment stays deterministic even when it is manual.
+
+`OBSERVABLE` is the default. `AUDITABLE` is always written explicitly, because it asks the vendor for evidence.
 
 Prefer an observable formulation where one exists. "The Example Building Block keeps items across a restart" is observable; "The Example Building Block stores items in a database" is not, and it also names a design.
 
@@ -180,9 +184,13 @@ Every Building Block specification extends the cross-functional requirements, an
 
 An extending requirement cites the requirement it extends, replaces or switches off, for example `govstack:spec:bb:example#req-1 extends govstack:spec:cfr:data#req-3`.
 
-# Interaction types
+## Interaction types (optional)
 
-The interaction type says where a tester has to stand to see the requirement met. A requirement that asks the Building Block software to offer an endpoint is checked by calling it. One that asks it to call another system's API is checked by standing in for that system. One that concerns how the system keeps its data is checked at no boundary at all. Recording this in each requirement tells the reader which contract the requirement depends on, tells the assessor what the test set-up needs, and lets a specification be checked for interfaces that no requirement realises.
+The interaction type says where a tester has to stand to see the requirement met. A requirement that asks the Building Block software to offer an endpoint is checked by calling it. One that asks it to call another system's API is checked by standing in for that system. One that concerns how the system keeps its data is checked at no boundary at all. Recording this tells the reader which contract the requirement depends on, tells the assessor what the test set-up needs, and lets a specification be checked for interfaces that no requirement realises.
+
+**When to fill it in.** The field is optional, and a requirement without it is complete. Fill it in when someone will use it, for example when the Working Group plans to write test cases, and where the answer is known. Leave it empty when the information is not there: a guessed value misleads the test author, and an empty one does not. The same goes for AI tools, which must not invent it.
+
+The list of types is not final. It comes from a requirements-engineering standard, and will be revised as writing tests shows which distinctions are needed (see question 1 at the end).
 
 | Type | The Building Block software … | Contract usually lives in | A test needs |
 |---|---|---|---|
@@ -195,9 +203,9 @@ The interaction type says where a tester has to stand to see the requirement met
 | `FILE` | reads or writes a file or data package in a defined format | This specification, or an external standard for the format | Sample files, and a validator for the files produced |
 | `INTERNAL` | has a characteristic that does not cross any boundary | This specification | Indirect observation, or evidence artefacts |
 
-The first seven types are the interface types of the optional *Interfaces* table in the introduction of each module (`chapters/functionalities_and_extensions.md`, *The introduction of a module*). When the table is present, a requirement of the module of any type except `INTERNAL` realises one of the interfaces listed there.
+The first seven types are the interface types of the optional *Interfaces* table in the introduction of each module (`chapters/functionalities_and_extensions.md`, *The introduction of a module*). When the table is present, a requirement of the module that carries any type except `INTERNAL` realises one of the interfaces listed there.
 
-## Deciding the type
+### Deciding the type
 
 Ask in order, and stop at the first yes:
 
@@ -210,12 +218,12 @@ Ask in order, and stop at the first yes:
 7. Does the requirement concern a file or data package that the Building Block software reads or produces? Then `FILE`.
 8. Otherwise, `INTERNAL`.
 
-Rules:
+Rules, for the requirements that carry an interaction type:
 
-1. Every requirement has exactly one interaction type, except a variation point, and an option met by claiming an extension, which have none (see *Options*). A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
+1. A requirement has at most one interaction type. A variation point, and an option met by claiming an extension, have none (see *Options*). A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
 2. A requirement of type `SERVICE_API` names its operation in `api_operation_id`, and that operation exists in `resources/api.yml`.
 3. A requirement of type `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` whose contract is defined elsewhere names that contract in `contract`: a publication identifier with the operation, role or section, or a document listed in `references.md`.
-4. When the introduction of a module has an *Interfaces* table, every interface in it is realised by at least one requirement of the module of the matching type, and every requirement of the module that is not `INTERNAL` realises an interface listed in it.
+4. When the introduction of a module has an *Interfaces* table, every interface in it is realised by at least one requirement of the module, of the matching type if the requirement carries one, and every requirement that carries a type other than `INTERNAL` realises an interface listed in it.
 5. Interfaces inherited from the cross-functional requirements, such as logging and monitoring, are not given an interaction type here. They belong to the requirements of `govstack:spec:cfr`.
 
 Guidance:
@@ -226,7 +234,7 @@ Guidance:
 - `DEVICE` is for hardware the Building Block software interacts with. Hardware reached through an operating system service, such as a platform key store, is still `DEVICE` when the requirement depends on the hardware's properties, and `INTERNAL` when it does not
 - When a protocol is realised by a functionality of an extension, its `PROTOCOL` requirements all sit in that extension (`chapters/functionalities_and_extensions.md`)
 
-## Examples
+### Examples
 
 Requirements for the abstract Example Building Block (`resources/abstract_example.md`), one per type.
 
@@ -241,14 +249,14 @@ Requirements for the abstract Example Building Block (`resources/abstract_exampl
 | `FILE` | The Example Building Block exports the items it holds as a file in the format defined in *Data structures*. | |
 | `INTERNAL` | The Example Building Block keeps every stored item across a restart. | |
 
-## How the type is used elsewhere
+### How the type is used elsewhere
 
 | Where | Use |
 |---|---|
-| *Interfaces* in the introduction of a module, when present | Each interface is realised by requirements of its type. A row with none is missing its requirements |
-| Compliance tests | The type tells the test author which harness the requirement needs: client, stand-in, simulator, reference hardware, sample files or evidence |
-| Versioning | The rules in *Interface changes* (`chapters/versioning_and_change_documentation.md`) apply to `SERVICE_API` requirements. Changes to the contract of a `CONSUMED_API`, `PROTOCOL` or `FILE` requirement are judged by the same question: does an existing software solution or counterpart break? |
-| Extensions | A software solution that claims only the core never needs a harness for the types used only in extensions |
+| *Interfaces* in the introduction of a module, when present | Each interface is realised by at least one requirement, of the matching type if the requirement carries one. A row with none is missing its requirements |
+| Compliance tests | Where it is filled in, the type tells the test author which harness the requirement needs: client, stand-in, simulator, reference hardware, sample files or evidence |
+| Versioning | The rules in *Interface changes* (`chapters/versioning_and_change_documentation.md`) apply to every requirement that names an operation in `api_operation_id`, whether or not it carries a type. Changes to any other contract a requirement depends on are judged by the same question: does an existing software solution or counterpart break? |
+| Extensions | A software solution that claims only the core never needs a harness for requirements that are only in extensions |
 
 # Options
 
@@ -349,8 +357,8 @@ requirements:
 
 # Questions for the Architecture Working Group
 
-1. Should `interaction` be required on every requirement, or only recommended until the existing specifications are migrated?
-2. Some requirement files carry a `type` field with the values `FUNCTIONAL`, `WEBSERVICE` and `INTERFACE`. Should `interaction` replace it? `WEBSERVICE` would become `SERVICE_API`, `INTERFACE` would split into the other boundary types, and `FUNCTIONAL` would become `INTERNAL`.
+1. How should the list of interaction types change? Server-sent events, WebSockets and input from sensors have no clear place in it, and `EVENT` overlaps with other types (question 3). ARCH-ADR-8 leaves the list open until writing tests shows what is needed.
+2. Some requirement files carry a `type` field with the values `FUNCTIONAL`, `WEBSERVICE` and `INTERFACE`. Should it be dropped, now that `interaction` is optional? `WEBSERVICE` corresponds to `SERVICE_API`. `INTERFACE` and `FUNCTIONAL` have no single equivalent, so their `interaction` would be filled in only where it is known.
 3. Is `EVENT` needed as a type of its own, or is it a `SERVICE_API` or `CONSUMED_API` over a messaging channel?
 4. Should `contract` be a free reference, or a publication identifier with a defined anchor syntax, like requirement ids?
 5. Is an interface requirement a separate type of requirement, or a functional requirement with an interaction type? This chapter takes the second view.

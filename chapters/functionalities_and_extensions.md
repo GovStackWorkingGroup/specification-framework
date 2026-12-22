@@ -259,7 +259,7 @@ Guidance:
 
 ### Interfaces (optional)
 
-Include an interface table when a reader needs one place that lists every exchange crossing the boundary of the Building Block through this module. Each requirement already records its interaction type in its `interaction` classifier (`chapters/requirements.md`), so the table is a summary of what the requirements say, not a second source of truth.
+Include an interface table when a reader needs one place that lists every exchange crossing the boundary of the Building Block through this module. The table is a summary of what the requirements say, not a second source of truth. Requirements may record their interaction type in the optional `interaction` field (`chapters/requirements.md`, *Interaction types*), and the table agrees with it where they do.
 
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
@@ -280,7 +280,7 @@ Types worth distinguishing:
 
 Guidance:
 
-- Every interface in the table is realised by at least one requirement of the module, whose `interaction` classifier matches the type of the interface (`chapters/requirements.md`). An interface no requirement realises is either missing its requirement or does not belong in the table
+- Every interface in the table is realised by at least one requirement of the module. If that requirement carries the optional `interaction` field, it matches the type of the interface (`chapters/requirements.md`). An interface no requirement realises is either missing its requirement or does not belong in the table
 - A protocol defined for a domain is usually realised by an extension, because it is an obligation towards a role that not every deployment has. If such an interface is realised by the core, explain in *What the core guarantees* why every conformant software solution needs it
 - Interfaces every Building Block shares, such as logging, monitoring and deployment, are inherited from the cross-functional requirements and are not listed. List one only where this Building Block adds to the inherited contract
 - Exchanges between deployments across a network go through an Information Mediator in the GovStack Architecture. Record the logical counterpart, not the mediator, unless the Building Block depends on a mediation feature specifically

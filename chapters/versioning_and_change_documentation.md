@@ -108,7 +108,7 @@ A **patch** change corrects the specification without changing what any software
 - correcting spelling, grammar and formatting, in normative and informative text alike
 - rewording a requirement statement for clarity, where every software solution that met the old wording meets the new one and the other way round. If the rewording admits or excludes any behaviour, it is not a clarification, and it is classified as a change of intent
 - correcting an example, diagram or description that contradicted the normative text, so that it agrees with it
-- correcting a requirement's `type` (`FUNCTIONAL`, `WEBSERVICE`, `INTERFACE`) where the statement is unchanged
+- adding, correcting or removing a requirement's `interaction`, which is optional metadata (ARCH-ADR-8), or correcting its `type` (`FUNCTIONAL`, `WEBSERVICE`, `INTERFACE`) where the statement is unchanged
 - adding, changing or withdrawing requirements that are not yet published (`DRAFT`, `CANDIDATE`, `ACCEPTED`, `WITHDRAWN`). They take no part in conformance. See question 6 at the end
 - changing informative content: the purpose, the scope, the technical overview, terminology, references, explanatory text
 - updating a link or a reference to an external document, where the version of the external document the specification relies on does not change. Moving to a different version of a referenced standard is classified by its effect, like any other change
@@ -131,7 +131,7 @@ A **patch** change corrects the specification without changing what any software
 | `mutability` | towards more restrictive (`REPLACEABLE` → `EXTENSIBLE` → `IMMUTABLE`) | MAJOR |
 | `mutability` | towards less restrictive (`IMMUTABLE` → `EXTENSIBLE` → `REPLACEABLE`) | MINOR |
 | `observability` | `OBSERVABLE` ↔ `AUDITABLE`, demand unchanged | MINOR |
-| `interaction` | corrected, statement unchanged | PATCH |
+| `interaction` (optional metadata) | added, corrected or removed, statement unchanged | PATCH |
 | `status` | → `PUBLISHED` (a new option released), with `level: OPTION` | MINOR |
 | `status` | `PUBLISHED` → `DEPRECATED`, with `level: OPTION`, of a `REQUIRED` variation point | MAJOR |
 | `select` | any change to `min` of a `REQUIRED` variation point | MAJOR |

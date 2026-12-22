@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Chapter *Structure of Specifications*: the repository outline of a specification, with its compilation, introduction, module and functionality files and the table of contents.
 - Chapter *Introductory Chapters*: guidance for writing the Purpose, Scope, Technical Overview, Terminology and References of a specification, ordered for non-technical readers, with checks before publication. (#6)
 - Chapter *Functionalities and Extensions*: how a specification declares capabilities, groups its functionalities into a core and extensions, and how a software solution states a conformance claim. (#1, #12)
-- Chapter *Requirements*: what a requirement is, how to write its statement, its unique identifier, its classifiers (level, status, observability, mutability), its interaction types and its front matter. (#1)
+- Chapter *Requirements*: what a requirement is, how to write its statement, its unique identifier, its classifiers (level, status, observability, mutability), its optional interaction type and its front matter. (#1, #13)
 - Chapter *Versioning and Change Documentation*: semantic versioning for specifications, how to decide the release type, how to manage breaking changes, and the changelog, migration notes, decision records and release metadata that document a release. (#1)
 - Layout of functionalities in `modules/core/` and `modules/extensions/<id>/`, each with an `introduction.md` and a `functionalities/` folder. An extension is declared in the front matter of its `introduction.md`, with a kebab-case `id` equal to its folder name and a lifecycle `status`; only a `PUBLISHED` extension can be claimed. The chapters also define how extension and requirement statuses combine and which release type publishing, deprecating or reinstating an extension takes. (#12, [ARCH-ADR-7](ADR/ARCH-ADR-7.md))
 - Terminology in `introduction/terminology.yml`, including software, core, extension, core functionality, extension functionality, module and conformance declaration. (#1, #12)
@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [ARCH-ADR-5](ADR/ARCH-ADR-5.md) (proposed): separate a requirement's obligation level from its lifecycle status.
   - [ARCH-ADR-6](ADR/ARCH-ADR-6.md) (closed): model options. (#2)
   - [ARCH-ADR-7](ADR/ARCH-ADR-7.md) (closed): organise a specification's functionalities into a core and extensions. (#1, #12)
+  - [ARCH-ADR-8](ADR/ARCH-ADR-8.md) (closed): keep observability mandatory, with `OBSERVABLE` as the default, and make interaction optional. (#13)
   - [ARCH-TDR-1](ADR/ARCH-TDR-1.md) (proposed): declare capabilities and link functionalities to them. (#1)
 - `.github/CODEOWNERS` and the list of contributing authors in `authors.yml`.
 - `.github/workflows/compile.yml`, which runs the GovStack publications compiler on every pull request and published release.
