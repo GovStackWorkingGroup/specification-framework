@@ -11,11 +11,11 @@ It has the following objectives:
 2. Explain how to organize requirements into capability groups
 3. Rules for crafting well-formed GovStack requirements
 
-The ownership of this publication is by the GovStack Technical Committee. Change requests to this publication are welcome on its [discussion channel](#TODO).
+The ownership of this publication is by the GovStack Architecture Committee. Change requests to this publication are welcome on its [discussion channel](https://govstack.slack.com/archives/C04SZC0PADU).
 
 ## Out of Scope
 
-- How a GovStack Specification fits a systems architecture belongs to `govstack:ra:architecture`, in the [chapter about interoperability architecture](specs.govstack.global/govstack:ra:architecture/chapters/interoperability-architecture) and in the Specification Scope chapter. This is owned by the Architecture Working Group.
+- How a GovStack Specification fits a systems architecture belongs to `govstack:ra:architecture`, in the [chapter about interoperability architecture](govstack:ra:architecture#interoperability-architecture) and in the Specification Scope chapter. This is owned by the Architecture Working Group.
 - Changes to individual specifications are owned by the working group that owns it.
 - The governance of Working Groups and how specifications undergo the Publication Cycle belong to the GovStack Process, `govstack:process`
 - The governance process by which a new template would be adopted, phased in, or made mandatory for Working Groups — that belongs in `publication_tracks.md` within the GovStack Process

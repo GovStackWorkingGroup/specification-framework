@@ -44,7 +44,7 @@ A software API usually only has to protect its callers. A specification also has
 | **MINOR** | Your software solution still conforms. There are new or changed RECOMMENDED requirements, or announced deprecations, that you may want to act on | Nothing you relied on has changed. There may be new optional capabilities to look for |
 | **PATCH** | Nothing to do | Nothing to do |
 
-One consequence is worth stating plainly, because procurement depends on it: **within a major version, the set of REQUIRED obligations does not change.** Conformance to Wallet 2.0.0 and conformance to Wallet 2.7.3 are the same pass or fail result; the minor versions differ only in RECOMMENDED content, which affects the coverage GovMarket reports and not the conformance verdict. A buyer can therefore require "conformance to Wallet 2" and know what they are asking for.
+One consequence is worth stating plainly, because procurement depends on it: **within a major version, the set of REQUIRED obligations does not change.** Conformance to Example 2.0.0 and conformance to Example 2.7.3 are the same pass or fail result; the minor versions differ only in RECOMMENDED content, which affects the coverage GovMarket reports and not the conformance verdict. A buyer can therefore require "conformance to Example 2" and know what they are asking for.
 
 # Deciding the release type
 
@@ -78,11 +78,12 @@ A change is **breaking** if it adds an obligation that a conformant software sol
 - **Promoting a requirement from RECOMMENDED to REQUIRED.** Software solutions that did not implement it no longer conform
 - **Demoting a requirement from REQUIRED to RECOMMENDED.** Software solutions still conform, but a dependent that relied on every conformant software solution offering the behaviour can no longer rely on it
 - **Retiring a REQUIRED requirement** (`PUBLISHED` to `DEPRECATED`). For the same reason as demotion
-- **Changing the intent of a REQUIRED requirement**, whether it narrows what a software solution may do (implementers break) or broadens it (dependents break). "The software solution returns credentials in JSON" changed to "in JSON or CBOR" is breaking: an integrator that only reads JSON stops working with some conformant software solutions
+- **Changing the intent of a REQUIRED requirement**, whether it narrows what a software solution may do (implementers break) or broadens it (dependents break). "The software solution returns items in JSON" changed to "in JSON or CBOR" is breaking: an integrator that only reads JSON stops working with some conformant software solutions
 - **Changing an interface a REQUIRED requirement refers to** in a way listed as breaking in [Interface changes](#interface-changes)
 - **Restricting the mutability of a requirement**, such as `REPLACEABLE` to `EXTENSIBLE` or `EXTENSIBLE` to `IMMUTABLE`. Extending specifications that replaced or switched off the rule are no longer valid
 - **Changing the intent of an `IMMUTABLE` requirement**, at any level. `chapters/requirements.md` already forbids this within a major version
 - **Moving to a new major version of an extended specification**, such as a Building Block specification adopting a new major version of the cross-functional requirements
+- **Deprecating a published option of a `REQUIRED` variation point, or changing its `select`.** Software solutions that met only that option, or exactly the old number of options, may no longer conform; dependents that relied on `min` lose a guarantee
 - **Reusing, renumbering or removing a requirement number.** The *Unique Identifier* rules forbid this outright, in any release type; it is listed here only because a specification that did it would break every citation of the number
 
 ## Non-breaking changes
@@ -97,6 +98,7 @@ A change is **non-breaking** if it changes normative content but keeps both prom
 - **Changing how a requirement is verified** (`OBSERVABLE` to `AUDITABLE` or back) without changing what it demands. GovMarket re-verifies the requirement for software solutions already listed, and the changelog says so. See question 4 at the end
 - **Announcing a deprecation.** A requirement that will be retired in the next major version is marked as such in the changelog while it remains in force. See [Deprecate first, retire later](#deprecate-first-retire-later)
 - **Changing an interface** in a way listed as non-breaking in [Interface changes](#interface-changes)
+- **Publishing a new option of a variation point.** No software solution loses conformance: each still meets the options it declared. A variation point is an open set, like a value set declared open: a dependent relies on the options a software solution declares, which GovMarket shows and a procurement cites, never on the options listed today. This is unlike broadening a single `REQUIRED` requirement ("JSON" to "JSON or CBOR"), where the dependent has no declaration to rely on
 - **Moving to a new minor version of an extended specification**, since it brings in new RECOMMENDED requirements
 
 ## Patch changes
@@ -130,6 +132,10 @@ A **patch** change corrects the specification without changing what any software
 | `mutability` | towards less restrictive (`IMMUTABLE` → `EXTENSIBLE` → `REPLACEABLE`) | MINOR |
 | `observability` | `OBSERVABLE` ↔ `AUDITABLE`, demand unchanged | MINOR |
 | `interaction` | corrected, statement unchanged | PATCH |
+| `status` | → `PUBLISHED` (a new option released), with `level: OPTION` | MINOR |
+| `status` | `PUBLISHED` → `DEPRECATED`, with `level: OPTION`, of a `REQUIRED` variation point | MAJOR |
+| `select` | any change to `min` of a `REQUIRED` variation point | MAJOR |
+| `select`, or an option's `status` | on a `RECOMMENDED` variation point | MINOR |
 
 A requirement with no explicit classifier takes the default given in `chapters/requirements.md`. Writing the default explicitly is not a change.
 
@@ -175,11 +181,13 @@ Every Building Block specification extends the cross-functional requirements, an
 | a minor | releases at least a minor |
 | a major | releases a major |
 
+An extending specification that narrows a variation point lists the options it **accepts**. A new option published by the extended specification therefore does not enter the extending specification until it adopts the release and lists the option, which it does in a minor release of its own.
+
 An extending specification is not forced to adopt a new release of what it extends. It keeps extending the version it names until it chooses to move, and its own version number tells its readers when it does. A new major version of the cross-functional requirements therefore does not break any Building Block specification on the day it is released; it breaks each one on the day that Building Block adopts it.
 
 # Managing breaking changes
 
-Under these rules, any change to a REQUIRED obligation is a major release. That is deliberate: it is what lets a buyer cite "Wallet 2" and know what they get. It also means Working Groups need a way to evolve a specification without releasing a new major version for every improvement. Three practices provide it.
+Under these rules, any change to a REQUIRED obligation is a major release. That is deliberate: it is what lets a buyer cite "Example 2" and know what they get. It also means Working Groups need a way to evolve a specification without releasing a new major version for every improvement. Three practices provide it.
 
 ## Recommend first, require later
 
@@ -232,7 +240,7 @@ Each entry:
 
 Changes to informative content can be summarised in one entry, such as "Rewrote the technical overview". Changes to unpublished requirements are not listed until they are published.
 
-An illustrative example, for a fictitious release of the Wallet specification:
+An illustrative example, for a release of the abstract Example Building Block specification (`resources/abstract_example.md`):
 
 ```markdown
 ## [Unreleased]
@@ -240,11 +248,11 @@ An illustrative example, for a fictitious release of the Wallet specification:
 ## [2.1.0] - 2026-11-30
 
 ### Added
-- req-23 (RECOMMENDED): the software solution exports a holder's credentials in a portable format. Will be proposed as REQUIRED in 3.0.0. (#142)
+- req-23 (RECOMMENDED): the software solution exports the items it holds in a portable format. Will be proposed as REQUIRED in 3.0.0. (#142)
 
 ### Changed
 - req-15 (RECOMMENDED): the backup must now be encrypted at rest. Software solutions with unencrypted backups lose coverage for req-15 on GovMarket. (#139)
-- `listCredentials` operation: added the optional response field `expiresAt`. Clients ignore fields they do not know. (#140)
+- `listItems` operation: added the optional response field `expiresAt`. Clients ignore fields they do not know. (#140)
 
 ### Deprecated
 - req-7 (REQUIRED): the proprietary export endpoint. Will be retired in 3.0.0 and replaced by req-23. (#142)
@@ -294,9 +302,9 @@ This proposal departs from `requirements/use_semantic_versioning.md` in these pl
 
 # Questions for the Architecture Working Group
 
-1. **Two-sided compatibility.** This proposal treats a change as breaking if it hurts implementers *or* dependents, so relaxing a REQUIRED obligation is a major change. The alternative is to protect implementers only: a software solution that conformed keeps conforming, and relaxations become minor. That gives fewer major releases, but conformance to "Wallet 2" would then mean different things in different minor versions. Which does the Working Group want?
+1. **Two-sided compatibility.** This proposal treats a change as breaking if it hurts implementers *or* dependents, so relaxing a REQUIRED obligation is a major change. The alternative is to protect implementers only: a software solution that conformed keeps conforming, and relaxations become minor. That gives fewer major releases, but conformance to "Example 2" would then mean different things in different minor versions. Which does the Working Group want?
 2. **New REQUIRED requirements.** Is the Working Group prepared to treat every new REQUIRED requirement as a major release, relying on *recommend first, require later* to keep major releases rare?
-3. **Tolerant clients and open value sets.** Should the cross-functional requirements oblige every client to ignore response fields it does not recognise, and should value sets be open by default? Either would turn several breaking interface changes into minor ones, across every Building Block.
+3. **Tolerant clients and open value sets.** Should the cross-functional requirements oblige every client to ignore response fields it does not recognise, and should value sets be open by default? Either would turn several breaking interface changes into minor ones, across every Building Block. Variation points are always open sets (ARCH-ADR-6).
 4. **Observability changes.** Moving a requirement from `OBSERVABLE` to `AUDITABLE` does not change what a software solution must do, but it changes the evidence a vendor must produce. Is that minor, as proposed, or major?
 5. **Release cadence.** Should there be a minimum interval between major releases of a specification, or a minimum number of minor releases between a deprecation announcement and the retirement?
 6. **Unpublished requirements in releases.** Under ARCH-ADR-5, a release may contain `DRAFT` or `CANDIDATE` requirements to invite experimentation. This proposal treats changes to them as patch changes. Should introducing a significant body of draft requirements be signalled with a minor release instead?

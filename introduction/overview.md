@@ -12,7 +12,7 @@ GovStack Specifications are publications that identify in a complete, precise an
 
 This publication sits at `govstack:spec` and holds the rules every GovStack specification follows, together with the machine-readable requirements and conformance artifacts that verify them. Rules particular to one specification type are chapters of this publication rather than separate publications.
 
-More information can be found at the chapters of [GovStack Interoperability](/ra/architecture/chapters/govstack-interoperability), at [Building Block Approach](/ra/architecture/chapters/building-block-approach) of the core GovStack Architecture.  
+More information can be found at the chapters of [GovStack Interoperability](govstack:ra:architecture#govstack-interoperability), at [Building Block Approach](govstack:ra:architecture#building-block-approach) of the core GovStack Architecture.  
 
 What separates GovStack Specifications from other types of publications is that every specification contains requirements that can be tested against, which makes them evaluation instruments.
 
