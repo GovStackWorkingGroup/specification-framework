@@ -2,6 +2,9 @@
 title: Model conditional requirements
 status: proposed
 date: 2026-11-25
+updated:
+  - date: 2026-12-22
+    message: "Aligned with ARCH-ADR-6, ARCH-ADR-7 and ARCH-ADR-8 as decided: `modules/` folders and `software solution`. Adds the question ARCH-ADR-6 delegates here, on options met by claiming an extension."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -17,15 +20,15 @@ informed:
 
 ## Context and Problem Statement
 
-Some requirements bind only some conformant solutions: those that made a given choice, or that claim a given extension. "The Wallet verifies the manifest hashes of a pass before storing it" binds a wallet that accepts passes, and means nothing for one that does not. Such a requirement is neither `REQUIRED` of every solution nor `RECOMMENDED`: where it applies it binds, and where it does not apply it is neither met nor failed.
+Some requirements bind only some conformant software solutions: those that made a given choice, or that claim a given extension. "The Wallet verifies the manifest hashes of a pass before storing it" binds a wallet that accepts passes, and means nothing for one that does not. Such a requirement is neither `REQUIRED` of every software solution nor `RECOMMENDED`: where it applies it binds, and where it does not apply it is neither met nor failed.
 
-*Requirements* (`chapters/requirements.md`) cannot say this. Its classifiers describe one requirement at a time, and nothing says that a requirement applies only to some solutions. Authors write the condition into the statement ("When the Wallet accepts passes, it verifies…"), where no tool can read it.
+*Requirements* (`chapters/requirements.md`) cannot say this. Its classifiers describe one requirement at a time, and nothing says that a requirement applies only to some software solutions. Authors write the condition into the statement ("When the Wallet accepts passes, it verifies…"), where no tool can read it.
 
 ISO/IEC 14143-2:2011, 3.6 names the concept:
 
 > **optional requirement.** requirement… fulfilled in order to comply with a particular option permitted by that document. *Note: An optional requirement is either: a) one of two or more alternative requirements, or b) an additional requirement that is fulfilled only if applicable and can otherwise be disregarded.*
 
-Case (a), a choice among options, is proposed in ARCH-ADR-6. This ADR decides case (b): a requirement whose applicability follows from what a solution declares. It was first part of ARCH-ADR-6, and was separated so that the two can be decided on their own. The conditions here can name the extensions of ARCH-ADR-7 without ARCH-ADR-6, and can also name options if ARCH-ADR-6 is accepted.
+Case (a), a choice among options, is decided in ARCH-ADR-6. This ADR decides case (b): a requirement whose applicability follows from what a software solution declares. It was first part of ARCH-ADR-6, and was separated so that the two could be decided on their own. The conditions here name the options of ARCH-ADR-6 and the extensions of ARCH-ADR-7. ARCH-ADR-6 also delegates one of its rules to this ADR: whether options met by claiming an extension count towards `min` in a core functionality (question 6).
 
 ### Worked example: the Wallet
 
@@ -53,12 +56,12 @@ Extensions meet the same pattern. The Wallet's request-based presentation requir
 
 ## Decision Drivers
 
-* A requirement that binds only some solutions is machine-readable as such, so that tests and GovMarket report it as not applicable rather than failed
+* A requirement that binds only some software solutions is machine-readable as such, so that tests and GovMarket report it as not applicable rather than failed
 * A requirement sits in the functionality it belongs to by meaning, whatever condition makes it apply
 * Requirements shared by several extensions are written once
 * A condition reads as what it means, and does not change when a `DRAFT` option or requirement is numbered
 * Conditions use the same conformance declaration as extensions (ARCH-ADR-7) and options (ARCH-ADR-6), and add nothing new to it
-* The model works with ARCH-ADR-7 alone, and also with ARCH-ADR-6 if it is accepted
+* The model fits options (ARCH-ADR-6) and extensions (ARCH-ADR-7) as decided
 * Conditions stay simple enough for a Working Group to review: no expression language
 * Version changes are classified by the same two promises as everything else in *Versioning and Change Documentation*
 
@@ -77,9 +80,9 @@ The Wallet Working Group recommends **Approach 3**. It keeps each requirement in
 
 ### Vocabulary
 
-* **Condition**: a list of option keys (ARCH-ADR-6) or extension ids (ARCH-ADR-7) that a solution may declare. It holds for a solution when the solution declares any of them (`applies_when`), or all of them (`applies_when_all`).
+* **Condition**: a list of option keys (ARCH-ADR-6) or extension ids (ARCH-ADR-7) that a software solution may declare. It holds for a software solution when the software solution declares any of them (`applies_when`), or all of them (`applies_when_all`).
 * **Conditional requirement**: a requirement with a condition. It has a `level`, which binds only when the condition holds. When the condition does not hold, the requirement is **not applicable**. A conditional requirement is ISO/IEC 14143-2, 3.6, note b.
-* **Conformance declaration**: the options and extensions a solution claims, as ARCH-ADR-7 and ARCH-ADR-6 define it. This ADR adds nothing to it; a condition is evaluated against it.
+* **Conformance declaration**: the options and extensions a software solution claims, as ARCH-ADR-7 and ARCH-ADR-6 define it. This ADR adds nothing to it; a condition is evaluated against it.
 
 A conditional requirement is not an option. An option is one of several ways of meeting a variation point, and counts towards it. A conditional requirement is a requirement in its own right, which binds when its condition holds.
 
@@ -87,17 +90,17 @@ A conditional requirement is not an option. An option is one of several ways of 
 
 | Field | On | Content |
 |---|---|---|
-| `applies_when` | any requirement; a functionality | Keys of options, or ids of extensions. The requirement applies if the solution declares **any** of them |
-| `applies_when_all` | any requirement; a functionality | As `applies_when`, but the requirement applies only if the solution declares **all** of them |
+| `applies_when` | any requirement; a functionality | Keys of options, or ids of extensions. The requirement applies if the software solution declares **any** of them |
+| `applies_when_all` | any requirement; a functionality | As `applies_when`, but the requirement applies only if the software solution declares **all** of them |
 
 `applies_when` set in a functionality's front matter applies to every requirement in the file. A requirement in that file may add a condition of its own; both must hold. A requirement may carry `applies_when` and `applies_when_all` together; both must hold.
 
-A condition names an option by its **key** (ARCH-ADR-6, *Writing a variation point*), never by its id, so that it reads as what it means and does not change when a `DRAFT` option is numbered. Without ARCH-ADR-6, a condition names only extension ids.
+A condition names an option by its **key** (ARCH-ADR-6, *Writing a variation point*), never by its id, so that it reads as what it means and does not change when a `DRAFT` option is numbered.
 
 A conditional requirement names the options that make it apply. It sits in the functionality it belongs to by meaning, which may not be the one where the choice is made:
 
 ```yaml
-# requirements/credential-acquisition.md
+# modules/core/functionalities/credential-acquisition.md
   - id: '31'
     status: ACCEPTED
     level: REQUIRED
@@ -108,7 +111,7 @@ A conditional requirement names the options that make it apply. It sits in the f
     statement: The Wallet verifies the signature and the manifest hashes of a pass before storing it.
     test: resources/tests/credential-acquisition/31-pass-manifest.feature
 
-# requirements/identifying-revoked-credentials.md
+# modules/core/functionalities/identifying-revoked-credentials.md
   - id: '36'
     status: ACCEPTED
     level: REQUIRED
@@ -119,7 +122,7 @@ A conditional requirement names the options that make it apply. It sits in the f
     statement: The Wallet shows the Holder which passes have been voided.
     test: resources/tests/identifying-revoked-credentials/36-voided-pass.feature
 
-# requirements/portability.md
+# modules/core/functionalities/portability.md
   - id: '38'
     status: ACCEPTED
     level: RECOMMENDED
@@ -134,7 +137,7 @@ A conditional requirement names the options that make it apply. It sits in the f
 A requirement in an extension may name another extension, so that requirements several extensions share are written once, in the extension they all require:
 
 ```yaml
-# requirements/answering-a-verifiers-request.md
+# modules/extensions/verifiable-credentials/functionalities/answering-a-verifiers-request.md
 conformance: EXTENSION
 extension: verifiable-credentials
 applies_when: [remote-presentation, proximity-presentation]
@@ -179,10 +182,10 @@ For every key, the compiler renders the requirements whose `applies_when` or `ap
 
 1. A condition never appears in prose. A statement that begins "When the Wallet supports…" or "If…" is rewritten without the condition, and the condition goes into `applies_when` or `applies_when_all`.
 2. A conditional requirement sits in the functionality it belongs to by meaning, which need not be the one where the option is chosen or the extension defined.
-3. A requirement that applies to every solution, whatever it chose, carries no condition. The Wallet verifies the issuer's signature of every credential before storing it, whichever types it accepts.
-4. `applies_when` may name an extension id, so that a requirement in a core functionality applies only to solutions that claim the extension (ARCH-ADR-7, rule 6). It may also do so in another extension, for requirements several extensions share. This keeps shared requirements in one place without an extension of their own that no product would claim.
-5. A requirement in an extension functionality already applies only to solutions that claim the extension. Its condition does not name its own extension.
-6. A condition names only keys and ids the solution can declare. It does not negate: "applies unless the solution declares `vc`" is written as `applies_when` naming the other options.
+3. A requirement that applies to every software solution, whatever it chose, carries no condition. The Wallet verifies the issuer's signature of every credential before storing it, whichever types it accepts.
+4. `applies_when` may name an extension id, so that a requirement in a core functionality applies only to software solutions that claim the extension (ARCH-ADR-7, rule 6). It may also do so in another extension, for requirements several extensions share. This keeps shared requirements in one place without an extension of their own that no product would claim.
+5. A requirement in an extension functionality already applies only to software solutions that claim the extension. Its condition does not name its own extension.
+6. A condition names only keys and ids the software solution can declare. It does not negate: "applies unless the software solution declares `vc`" is written as `applies_when` naming the other options.
 
 ### In the overview and scope
 
@@ -193,35 +196,35 @@ For every key, the compiler renders the requirements whose `applies_when` or `ap
 
 * A conditional requirement whose condition holds is assessed like any requirement of its level.
 * A conditional requirement whose condition does not hold is reported as **not applicable**, neither passed nor failed. A `RECOMMENDED` one is left out of the share GovMarket reports.
-* A condition is evaluated against the conformance declaration, and against `PUBLISHED` options and extensions only. A `DRAFT` option that a solution declares does not make a requirement apply.
+* A condition is evaluated against the conformance declaration, and against `PUBLISHED` options and extensions only. A `DRAFT` option that a software solution declares does not make a requirement apply.
 * A conditional variation point that does not apply is not applicable as a whole, and its options are not assessed.
 
 ### Mutability and extending specifications
 
-*Mutability* in *Requirements* already lets an extending specification switch off an inherited `EXTENSIBLE` or `REPLACEABLE` requirement with `INAPPLICABLE`, recording why. Adding a condition switches the requirement off for some solutions only, so it is treated as a scoped `INAPPLICABLE`, on the same terms:
+*Mutability* in *Requirements* already lets an extending specification switch off an inherited `EXTENSIBLE` or `REPLACEABLE` requirement with `INAPPLICABLE`, recording why. Adding a condition switches the requirement off for some software solutions only, so it is treated as a scoped `INAPPLICABLE`, on the same terms:
 
-* An extending specification may add a condition to an inherited `EXTENSIBLE` or `REPLACEABLE` requirement. It cites the requirement, as for any extending requirement, and records why the requirement does not apply to solutions outside the condition: "requirement 31 applies in this profile only to wallets that declare `vc`, because passes here are signed under a national scheme specified in requirement 12".
+* An extending specification may add a condition to an inherited `EXTENSIBLE` or `REPLACEABLE` requirement. It cites the requirement, as for any extending requirement, and records why the requirement does not apply to software solutions outside the condition: "requirement 31 applies in this profile only to wallets that declare `vc`, because passes here are signed under a national scheme specified in requirement 12".
 * It may not add a condition to an `IMMUTABLE` requirement, just as it may not switch one off.
-* It may remove a condition from an inherited `EXTENSIBLE` requirement, or narrow the keys a condition names. Either one binds more solutions, so it only tightens the base.
+* It may remove a condition from an inherited `EXTENSIBLE` requirement, or narrow the keys a condition names. Either one binds more software solutions, so it only tightens the base.
 * A condition it adds names only keys and ids that the base specification or the extending specification declares, under rule 6.
-* An extending specification that narrows a variation point to some of its options (ARCH-ADR-6) makes the requirements conditional on the other options not applicable to every solution under it. The compiler marks them so in the extending specification's views.
+* An extending specification that narrows a variation point to some of its options (ARCH-ADR-6) makes the requirements conditional on the other options not applicable to every software solution under it. The compiler marks them so in the extending specification's views.
 
 ### Versioning
 
-Changes are classified by the two promises of *Versioning and Change Documentation*: a solution that conformed keeps conforming (implementers), and what every conformant solution was guaranteed to do stays guaranteed (dependents).
+Changes are classified by the two promises of *Versioning and Change Documentation*: a software solution that conformed keeps conforming (implementers), and what every conformant software solution was guaranteed to do stays guaranteed (dependents).
 
 | Change | Release | Why |
 |---|---|---|
 | Add a condition to a published `REQUIRED` requirement | MAJOR | Solutions that do not meet the condition lose an obligation that dependents relied on |
 | Remove a condition from a published `REQUIRED` requirement | MAJOR | Solutions that did not meet the condition gain an obligation |
-| Change the keys or ids in a condition of a published `REQUIRED` requirement | MAJOR | Some solutions gain an obligation, others lose one |
-| Publish a new `REQUIRED` requirement with a condition | MAJOR | As for any new `REQUIRED` requirement: solutions that meet the condition gain an obligation |
+| Change the keys or ids in a condition of a published `REQUIRED` requirement | MAJOR | Some software solutions gain an obligation, others lose one |
+| Publish a new `REQUIRED` requirement with a condition | MAJOR | As for any new `REQUIRED` requirement: software solutions that meet the condition gain an obligation |
 | Any of the above on a `RECOMMENDED` requirement | MINOR | Conformance is unaffected |
 | Any change to a requirement that is not yet published | PATCH | It takes no part in conformance |
 
 ### Compiler checks
 
-* Every key in `applies_when` and `applies_when_all` is the key of an option or the id of a declared extension.
+* Every key in `applies_when` and `applies_when_all` is the key of an option or the id of an extension.
 * A requirement in an extension functionality does not name its own extension in its condition.
 * A condition added in an extending specification is on an inherited `EXTENSIBLE` or `REPLACEABLE` requirement, cites it, and records a reason.
 * No cycles: a requirement is not conditional on itself or on an option of itself, directly or through nested conditions.
@@ -267,8 +270,8 @@ A functionality file may carry a condition in its front matter, and every requir
 * Good, because the same fields serve options and extensions, and shared requirements are written once
 * Good, because a functionality-level condition covers Approach 2's case without forcing it on every requirement
 * Good, because the key of an option gathers what follows from it, and the compiler can show that as one view without the specification storing it twice
-* Good, because it works with ARCH-ADR-7 alone, naming extension ids, and with ARCH-ADR-6 if accepted
-* Neutral, because a solution must supply a conformance declaration, which ARCH-ADR-7 already requires
+* Good, because it uses the option keys of ARCH-ADR-6 and the extension ids of ARCH-ADR-7 as they are
+* Neutral, because a software solution must supply a conformance declaration, which ARCH-ADR-7 already requires
 * Bad, because a reader of a requirement must check both the requirement and its file's front matter to see its full condition; the compiler renders the combined condition to help
 * Bad, because conditions and conditional variation points can be misused to build complex dependency graphs. The compiler catches cycles but not poor design; Working Group review has to
 
@@ -276,7 +279,7 @@ A functionality file may carry a condition in its front matter, and every requir
 
 * Good, because any condition can be written, including negation and nesting
 * Bad, because it is a small language the compiler, the harness, GovMarket and every reviewer must parse
-* Bad, because negation lets a requirement depend on what a solution does not declare, which changes meaning when a new option is published in a minor release
+* Bad, because negation lets a requirement depend on what a software solution does not declare, which changes meaning when a new option is published in a minor release
 * Bad, because the Wallet, the most varied specification so far, needs no more than "any of" and "all of"
 
 ## Questions for the Architecture Working Group
@@ -286,13 +289,14 @@ A functionality file may carry a condition in its front matter, and every requir
 3. **Conditions on core requirements naming extensions.** ARCH-ADR-7, rule 6 allows a core requirement to apply only when an extension is claimed. Is that a requirement of the core or of the extension, for citation and for the extension's tests?
 4. **Implied conditions.** A requirement conditional on `mdoc` also depends on `vc`, since `mdoc` is an option of a variation point that applies only to `vc` wallets. Should the compiler require the condition to name `vc` too, or infer it?
 5. **Conditions added by extending specifications.** This ADR treats a condition added by an extending specification as a scoped `INAPPLICABLE`: allowed on `EXTENSIBLE` and `REPLACEABLE` requirements, with a recorded reason, and never on `IMMUTABLE` ones. Does the Architecture Working Group accept this, or should a partial switch-off need more than a full one, such as review by the Working Group that owns the base specification?
+6. **Options met by claiming an extension.** ARCH-ADR-6, rule 5 says that at least `min` options of each variation point in a core functionality have no `extension`, so that the core stands alone, and delegates the decision to this ADR. Is the rule confirmed, given that the core never depends on an extension (ARCH-ADR-7, rule 5)? Or may a software solution meet `min` in the core only by claiming an extension?
 
 ## More information
 
 * `chapters/requirements.md`, *Common mistakes*, *Classifiers* and *Conditional requirements*
 * `chapters/functionalities_and_extensions.md`, *Rules*, *Other mechanisms, and when to use them instead* and *Warning signs*
 * `chapters/versioning_and_change_documentation.md`, *What the version promises* and *Classifier changes*
-* ARCH-ADR-6 (proposed), *Model options*
-* ARCH-ADR-7 (proposed), *Organise a specification's functionalities into a core and extensions*
+* ARCH-ADR-6, *Model options*
+* ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 * `bb-wallet/research/2.0-requirements-reorganization-proposal.md`, sections *Options* and *Credential types*
 * ISO/IEC 14143-2:2011, 3.6 *optional requirement*, note b
