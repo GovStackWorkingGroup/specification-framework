@@ -36,7 +36,7 @@ The Wallet Building Block performs the Credential Holder role in the Issuer-Hold
 * **Autonomous:** testable on the wallet alone. For example, keys in a secure environment, holder authentication, consent, removal of a credential, transaction logs.
 * **Bound to the reference architecture:** they need an Issuer or a Verifier that follows a given protocol. For example, requesting credentials over OpenID4VCI, presenting over OpenID4VP, checking a status list or a trust list.
 
-Both kinds belong in the Wallet specification. But if every functionality binds every product, the specification must either make every wallet implement every exchange of the reference architecture, or let a protocol choice decide whether a product is a wallet at all. The Wallet Working Group met the second case directly. Read against its autonomous requirements only, a crypto hardware wallet that holds no issued credential passes almost all of them, and is excluded only by a requirement whose single published alternative is OpenID4VCI (`bb-wallet/ADR/WALLET-TDR-2026-10-3.md` and the proposal above).
+Both kinds belong in the Wallet specification. But if every functionality binds every product, the specification must either make every wallet implement every exchange of the reference architecture, or let a protocol choice decide whether a product is a wallet at all. The Wallet Working Group met the second case directly. Read against its autonomous requirements only, a crypto hardware wallet that holds no issued credential passes almost all of them, and is excluded only by a requirement whose single published option is OpenID4VCI (`bb-wallet/ADR/WALLET-TDR-2026-10-3.md` and the proposal above).
 
 ### Document Management: testing the model on a draft
 
@@ -56,7 +56,7 @@ The test kept one core with extensions that add to it, and showed that each conf
 |---|---|---|
 | `extends`, and profiles (`chapters/versioning_and_change_documentation.md`, *Extended specifications*) | A whole specification inherits another, and may tighten it | Too coarse. Each part would be a separate publication, owned by the same Working Group, with its own version and release, and a buyer would cite several documents for one product |
 | `RECOMMENDED` | One requirement | Says the requirement may be skipped, and turns a whole capability into a quality score. A product that claims a capability must meet all of it, which `RECOMMENDED` cannot express |
-| Variation points and conditional requirements (ARCH-ADR-6, proposed) | One requirement and the requirements that depend on it | Expresses "at least one of" inside a functionality. It has no unit for "these functionalities, as a whole, are claimed or not", and a variation point has `min` of at least 1, so it cannot be skipped |
+| Variation points (ARCH-ADR-6) and conditional requirements (ARCH-ADR-9, proposed) | One requirement and the requirements that depend on it | Expresses "at least one of" inside a functionality. It has no unit for "these functionalities, as a whole, are claimed or not", and a variation point has `min` of at least 1, so it cannot be skipped |
 
 What is missing is the middle: **a named set of functionalities inside one specification that a software solution claims or does not claim, and must meet in full when it claims it.**
 
@@ -80,7 +80,7 @@ What is missing is the middle: **a named set of functionalities inside one speci
 * **Option 1:** No new mechanism: mark non-core functionalities `RECOMMENDED`
 * **Option 2:** Separate specifications: each non-core part is its own publication that `extends` the core specification
 * **Option 3:** Core and extension classifiers: a `conformance` and `extension` field on each functionality, with extensions declared in `metadata.yml`
-* **Option 4:** Reuse ARCH-ADR-6: model each extension as an alternative of a specification-level variation point with `min: 0`
+* **Option 4:** Reuse ARCH-ADR-6: model each extension as an option of a specification-level variation point with `min: 0`
 * **Option 5:** Overlapping conformance profiles, each listing every functionality it requires
 * **Option 6:** Conformance profiles declared in `metadata.yml`, with a page per profile and the functionality files in `requirements/`
 * **Option 7:** Conformance profile folders: one folder per profile, holding its introduction and its functionality files, with a core profile and extension profiles
@@ -104,7 +104,7 @@ The Working Group amended the proposal in four ways:
 * **Extension**: a named set of one or more functionalities that a software solution may claim in addition to the core. A software solution that claims an extension meets it in full. An extension holds only what it adds to the core.
 * **Core functionality** and **extension functionality**: a functionality that belongs to the core, or to one extension.
 * **Module**: the core, or one extension, as laid out in a folder under `modules/`.
-* **Conformance declaration**: the list of extensions (and, under ARCH-ADR-6, alternatives) a software solution claims. It is supplied with the software solution when it is assessed.
+* **Conformance declaration**: the list of extensions (and, under ARCH-ADR-6, options) a software solution claims. It is supplied with the software solution when it is assessed.
 
 This is the structure of OGC 08-131r3, *The Specification Model — A Standard for Modular Specifications*, which organises a standard into a core and extensions, each a requirements class with a matching conformance class, and defines a profile separately.
 
@@ -222,7 +222,7 @@ The Technical Overview no longer lists the functionalities, draws the whole func
 3. The core must stand alone: a software solution that meets only the core is a useful, conformant instance of the Building Block.
 4. An extension holds only what it adds, and does not repeat the core. It may add to the behaviour of a core functionality, for example by requiring more of it when the extension is claimed. It may not weaken or replace a core requirement.
 5. An extension may require other extensions (`requires`). The core never depends on an extension.
-6. Under ARCH-ADR-6, `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only when the extension is claimed. Without ARCH-ADR-6, such a requirement is written in a functionality of the extension.
+6. Under ARCH-ADR-9 (proposed), `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only when the extension is claimed. Without ARCH-ADR-9, such a requirement is written in a functionality of the extension.
 7. A variation point may sit in an extension. It then binds only software solutions that claim the extension.
 
 ### Conformance
@@ -256,7 +256,7 @@ Errors, which fail compilation:
 * `conformance` is `CORE` or `EXTENSION`. `extension` is set if and only if `conformance` is `EXTENSION`, and names the `id` of an extension.
 * The folders disagree with the fields: a file in `modules/core/functionalities/` whose `conformance` is `EXTENSION`; a file in `modules/extensions/<id>/functionalities/` whose `conformance` is not `EXTENSION`, or whose `extension` is not `<id>`; or a functionality file outside a `functionalities/` folder.
 * Every id in `requires` is an extension, and there are no cycles. A `PUBLISHED` extension requires only `PUBLISHED` extensions.
-* Every id in `applies_when` is an alternative or an extension (with ARCH-ADR-6).
+* Every entry in `applies_when` is the key of an option or the id of an extension (with ARCH-ADR-9).
 * A requirement is `PUBLISHED` only in an extension that is `PUBLISHED` or `DEPRECATED`, unless it was already `PUBLISHED` in the last released version.
 * Against the last released version: an extension that was `PUBLISHED` or `DEPRECATED` is still present, with the same id, and is `PUBLISHED` or `DEPRECATED`.
 * Against the default branch: an extension that was `ACCEPTED` or later is still present, with the same id, and has not returned to `DRAFT` or `CANDIDATE`.
@@ -318,11 +318,11 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * Bad, because an extension has no page of its own for a buyer or an assessor
 * Bad, because every functionality carries two more fields, and `metadata.yml` one more block
 
-### Option 4: Extensions as alternatives of a variation point with `min: 0`
+### Option 4: Extensions as options of a variation point with `min: 0`
 
 * Good, because it adds no new concept beyond ARCH-ADR-6
 * Bad, because it needs ARCH-ADR-6 to allow `min: 0`, which turns a variation point into something a software solution can skip, against its definition
-* Bad, because it uses a requirement as a switch: the variation point and its alternatives state no behaviour, so they have no test
+* Bad, because it uses a requirement as a switch: the variation point and its options state no behaviour, so they have no test
 * Bad, because it has no place for the role an extension serves or for dependencies between extensions
 * Bad, because it depends on ARCH-ADR-6 being accepted
 
@@ -365,5 +365,5 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 * `bb-wallet/research/2.0-requirements-reorganization-proposal.md`, *Autonomous and Reference Architecture bound requirements* and *What a conformance claim looks like*
 * `bb-file-management`, drafts v0.3 to v0.6, `CHANGELOG.md`
 * ARCH-ADR-5, *Separate a requirement's obligation level from its lifecycle status*
-* ARCH-ADR-6 (proposed), *Model alternative and conditional requirements*, `bb-wallet/research/adr-alternative-requirements.md`
+* ARCH-ADR-6, *Model options*, `ADR/ARCH-ADR-6.md`
 * OGC 08-131r3, *The Specification Model — A Standard for Modular Specifications*, Open Geospatial Consortium, 2009

@@ -119,7 +119,7 @@ extension: # id of the extension; only when conformance is EXTENSION
 requirements:
   - id: '1'
     status: DRAFT # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
-    level: RECOMMENDED # RECOMMENDED, REQUIRED
+    level: RECOMMENDED # RECOMMENDED, REQUIRED; OPTION only for an option, under options
     observability: # OBSERVABLE, AUDITABLE
     mutability: # IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE
     interaction: # SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
@@ -128,8 +128,29 @@ requirements:
     documentation: # conditions, constraints and, for AUDITABLE requirements, the evidence a vendor produces
     api_operation_id:
     test:
+  - id: '2' # a variation point: no interaction, api_operation_id or test
+    level: REQUIRED
+    statement: <the choice, and how many options a software solution meets>
+    select:
+      min: 1
+    options:
+      - id: '2.1'
+        key: # only if the option is named elsewhere, such as in a conformance declaration
+        status: DRAFT
+        level: OPTION
+        observability:
+        interaction:
+        statement: <one sentence>
+        test:
+      - id: '2.2'
+        status: DRAFT
+        level: OPTION
+        extension: # id of an extension, when the option is met by claiming it; then no interaction or test
+        statement: <one sentence>
 ---
 ```
+
+Options are explained in `chapters/requirements.md`, *Options*.
 
 `realises` lists the capabilities the functionality realises. Every functionality realises at least one, and every capability declared in metadata.yml is realised by at least one functionality.
 

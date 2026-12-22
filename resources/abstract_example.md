@@ -52,3 +52,13 @@ modules/
 | Extension Y | Extension | Functionality Y | Extension X | An obligation towards Role Q that depends on Registry R, which not every deployment operates |
 
 Real extension ids name the extension, as `records-management`. `extension-x` and `extension-y` are placeholders only. The core has no id.
+
+## Options
+
+Functionality A holds a variation point, requirement 30: the Example Building Block accepts items of at least one kind (`chapters/requirements.md`, *Options*).
+
+| Requirement | Key | Option | Met by |
+|---|---|---|---|
+| 30.1 | `kind-a` | Items of Kind A, from an imported file | The core alone |
+| 30.2 | `kind-b` | Items of Kind B, from an imported file | The core alone |
+| 30.3 | `kind-p` | Items of Kind P, supplied by System P | Claiming Extension X |

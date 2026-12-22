@@ -176,6 +176,8 @@ One entry per functionality, with the aspect of it that this document treats. Ad
 - Functionality Y: the Building Block's side of Protocol Q, defined in govstack:ra:example
 ```
 
+Name each variation point with its options in the entry of its functionality, so that a reader sees what kinds of software solution conform: "Functionality A: accepting items of at least one of Kind A (`kind-a`), Kind B (`kind-b`) or Kind P (`kind-p`, through Extension X)".
+
 An obligation towards a role that sits in an extension is **Covered**, under that extension. Only the counterpart's behaviour is **Not covered**.
 
 ## Not covered
@@ -247,6 +249,12 @@ Guidance:
 - Explain the **core** first, and why it stands alone: what a software solution that meets only the core can do, and why that is enough to make it an instance of the Building Block
 - Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, or it depends on infrastructure that not every deployment has. When an extension serves a role, name the role and the Domain Reference Architecture that describes it
 - A specification with only a core says so in one sentence, and skips the rest of this section
+
+When a core functionality has a **variation point** (`chapters/requirements.md`, *Options*), say what the choice is, list its options, and mark the options that are met by claiming an extension. A reader should see that the core stands alone: at least `min` options of every core variation point are met without an extension.
+
+| Functionality | Choice | Options | Met through an extension |
+|---|---|---|---|
+| Functionality A | Kinds of item accepted, at least 1 | `kind-a`, `kind-b`, `kind-p` | `kind-p`: Extension X |
 
 Add a small diagram of the extensions and how they depend on each other, when there are more than two. The functionality maps are in the modules' introductions.
 

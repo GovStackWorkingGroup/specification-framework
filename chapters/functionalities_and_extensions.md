@@ -3,7 +3,7 @@ title: Functionalities and Extensions
 ---
 
 {% hint style="info" %}
-This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`), which has not yet been decided.
+This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), the options adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`), which has not yet been decided.
 {% endhint %}
 
 A Building Block specification is organised by functionalities, and each functionality realises one or more capabilities. Functionalities are sorted into a **core**, which every conformant software solution meets, and **extensions**, which a software solution may claim in addition to the core. This chapter says what a capability, a functionality, the core and an extension are, how they are linked, and how a Working Group decides what goes where.
@@ -128,7 +128,9 @@ The folder of a functionality file and its `conformance` and `extension` fields 
 
 The core is what makes a software solution an instance of the Building Block. A software solution that meets the core is a useful, conformant product on its own, even if it claims no extension.
 
-The core of a specification is never empty, and never depends on an extension. The core is not declared: `modules/core/introduction.md` has a `title` and a `description` in its front matter, and no id and no status. It is what the specification is, and it is released with every version.
+The core of a specification is never empty, and never depends on an extension. A core variation point may offer an option that is met by claiming an extension (see *Options met through an extension*). That is not a dependency: the variation point is still met without the extension, through its other options.
+
+The core is not declared: `modules/core/introduction.md` has a `title` and a `description` in its front matter, and no id and no status. It is what the specification is, and it is released with every version.
 
 ## Extensions
 
@@ -164,9 +166,9 @@ Rules:
 
 1. A functionality is either core or in exactly one extension, and its file sits in the `functionalities/` folder of that module. Its requirements are not split between modules.
 2. An extension may add to the behaviour of a core functionality when it is claimed. It may not weaken or replace a core requirement.
-3. An extension may require other extensions. The core never depends on an extension, and there are no cycles.
+3. An extension may require other extensions. The core never depends on an extension, and there are no cycles. An option met by claiming an extension is not a dependency, as long as the core meets `min` of that variation point's options without one. ARCH-ADR-9 decides this rule.
 4. A variation point (ARCH-ADR-6) may sit in an extension. It then binds only the software solutions that claim the extension.
-5. With ARCH-ADR-6, `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only to software solutions that claim the extension. Use it when the requirement belongs in the core functionality by meaning, for example a requirement that core Functionality B records the identity of System Q for each exchange, which only a software solution that claims Extension Y has. Without ARCH-ADR-6, write such a requirement in a functionality of the extension.
+5. With ARCH-ADR-9 (proposed), `applies_when` may name the id of an extension, so that a requirement in a core functionality applies only to software solutions that claim the extension. Use it when the requirement belongs in the core functionality by meaning, for example a requirement that core Functionality B records the identity of System Q for each exchange, which only a software solution that claims Extension Y has. Without ARCH-ADR-9, write such a requirement in a functionality of the extension.
 
 ### Status of an extension
 
@@ -253,6 +255,7 @@ Guidance:
 - Use the role names of the Domain Reference Architecture where one exists, so that readers can move between the two publications without translating
 - Every actor outside the boundary reappears in **Not covered** in `scope.md`, with its owner
 - An actor that appears only in an extension's table is one a software solution that claims only the core never deals with
+- When an actor reaches the Building Block only through an option, name the option's key: "System P (`kind-p`)". A software solution that does not declare the option never deals with that actor. The same applies to *Interfaces*
 
 ### Interfaces (optional)
 
@@ -301,11 +304,20 @@ An extension names the role it serves and the reference architecture that descri
 
 Group the extension functionalities into extensions by the reason a buyer would require them. Functionalities that a buyer always requires together belong in one extension; functionalities a buyer may require separately belong in separate ones.
 
+## Options met through an extension
+
+Every software solution may have to do something that some do through a domain's protocol and others do alone. In the abstract example, Functionality A accepts items of at least one kind: Kind A and Kind B, which a software solution handles alone, and Kind P, which only System P supplies, through Protocol P. Making every kind an extension splits small, autonomous sets of requirements into extensions every product would claim. Making every kind a plain option pulls a whole protocol into the core.
+
+The answer is a core variation point whose options are mostly plain, with an option met by claiming an extension where the option needs one (`chapters/requirements.md`, *Options*). The extension holds what needs the counterpart. Requirements specific to a plain option stay in the core functionalities they belong to.
+
+Use an extension for an option when one of the reasons in the table above holds for that option. Otherwise use a plain option.
+
 ## Other mechanisms, and when to use them instead
 
 | The need | Use | Not an extension because |
 |---|---|---|
-| Every software solution does something, but may do it in one of several ways | A variation point with alternatives (ARCH-ADR-6) | The software solution cannot skip it |
+| Every software solution does something, but may do it in one of several ways | A variation point with options (ARCH-ADR-6) | The software solution cannot skip it |
+| As above, but one of the ways needs a domain's protocol or infrastructure | A variation point with an option met by claiming an extension | The choice cannot be skipped; only the protocol-bound way is an extension |
 | A behaviour improves quality and a software solution may skip it | A `RECOMMENDED` requirement | Nothing is claimed; GovMarket reports the share met |
 | A whole specification is narrowed for one context, such as a country | A profile: a separate specification that extends this one | The narrowing is decided by someone other than the Working Group, for one context |
 | The part can be assessed as a software component on its own | A separate Building Block specification | It does not need this Building Block's core |
@@ -316,15 +328,16 @@ Group the extension functionalities into extensions by the reason a buyer would 
 - **The extension has no `REQUIRED` requirement.** Claiming it guarantees nothing. Write its requirements as `RECOMMENDED` requirements in the core instead.
 - **The core cannot stand alone.** A software solution that meets only the core would not be useful. A functionality the core needs has been placed in an extension.
 - **The extension can be assessed without the core.** It may be a separate Building Block.
-- **Extensions multiply with each combination.** Two extensions that differ only in how they do the same thing are a variation point inside one extension.
+- **Extensions multiply with each combination.** Two extensions that differ only in how they do the same thing are usually a variation point. If each way needs its own protocol, keep them as extensions and make them options of one variation point; otherwise make them plain options inside one functionality or extension.
+- **Every option of a core variation point is an extension.** The core cannot stand alone. Move a way that needs no counterpart into the core as a plain option.
 - **An extension's introduction repeats the core.** The extension holds only what it adds. Refer to the core's introduction instead.
 
 # Conformance
 
 - Every conformant software solution meets the core.
-- A software solution declares the extensions it claims, in its conformance declaration. For each claimed extension, and each extension it requires, the software solution meets every `REQUIRED` requirement.
+- A software solution declares the extensions it claims and the options it meets, in its conformance declaration. For each claimed extension, and each extension it requires, the software solution meets every `REQUIRED` requirement. Declaring an option met by an extension also claims the extension.
 - The requirements of an extension that is not claimed are **not applicable**, neither passed nor failed. A `RECOMMENDED` requirement in an unclaimed extension is left out of the share GovMarket reports.
-- GovMarket shows the claimed extensions as facts about the software solution, not as a score: "Example 1.0: core, Extension X, Extension Y". A buyer can filter on them, and cite them in a procurement.
+- GovMarket shows the claimed extensions and declared options as facts about the software solution, not as a score: "Example 1.0: core (kind-a, kind-b)" or "Example 1.0: core (kind-p), Extension X". A buyer can filter on them, and cite them in a procurement.
 - A software solution can claim only a `PUBLISHED` extension, and is judged on the extension's `PUBLISHED` requirements (ARCH-ADR-5). An extension can be released before it is published, so that implementations can experiment with it before it binds anything.
 - A `DEPRECATED` extension is not accepted in a new conformance declaration. GovMarket keeps the claims made while it was published, marked as deprecated.
 
@@ -354,9 +367,10 @@ Capabilities are informative. Adding, rewording or removing a capability, or cha
 | **extends** | One specification inherits another, and may tighten it. Every Building Block specification extends the cross-functional requirements | A whole specification |
 | **Profile** | A separate specification that extends a Building Block specification and narrows it for one context, such as a national profile | A whole specification |
 | **Extension** | A named set of functionalities inside one Building Block specification, which a software solution may claim in addition to the core | Functionalities |
-| **Variation point** | A requirement a software solution meets by meeting some of its alternatives (ARCH-ADR-6) | A requirement |
+| **Variation point** | A requirement a software solution meets by meeting at least `min` of its options (ARCH-ADR-6) | A requirement |
+| **Option** | One of the choices a variation point permits, with level `OPTION` and an id such as 30.2. A software solution must meet at least `min` options, unlike an extension, which it may leave unclaimed. An option may be met by claiming an extension (ARCH-ADR-6) | A requirement |
 
-Do not use "optional" for an extension. In GovStack usage, "optional" already means `RECOMMENDED`.
+Do not use "optional" for an extension or for an option. In GovStack usage, "optional" already means `RECOMMENDED`.
 
 # Example
 
@@ -376,7 +390,7 @@ The abstract example in `resources/abstract_example.md` shows every rule of this
 # References
 
 - ARCH-ADR-5, *Separate a requirement's obligation level from its lifecycle status*
-- ARCH-ADR-6 (proposed), *Model alternative and conditional requirements*
+- ARCH-ADR-6, *Model options*
 - ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 - ARCH-TDR-1 (proposed), *Declare capabilities and link functionalities to them*
 - ISO/IEC/IEEE 29148:2018, *Systems and software engineering — Life cycle processes — Requirements engineering*

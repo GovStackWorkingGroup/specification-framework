@@ -8,7 +8,7 @@ references:
 ---
 
 {% hint style="info" %}
-This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group.
+This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
 {% endhint %}
 
 The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to tell what kind of interaction a requirement asks of the system under test.
@@ -93,7 +93,9 @@ A requirement receives its number when it is accepted (see *Requirement status*)
 
 The GovStack compiler checks rules 1 to 4 on every pull request and every release. A release that removes, reuses or renumbers a requirement fails to compile. For rule 5 the compiler reports every change of wording to an `IMMUTABLE` requirement, and the reviewers judge whether the intent changed.
 
-Until the Architecture Working Group decides otherwise, a specification uses one sequence of numbers for all its requirements.
+An **option** of a variation point (see *Options*) is numbered from its variation point: the variation point's number, a full stop, and the option's own number. The options of requirement 30 are 30.1, 30.2 and 30.3, cited as `govstack:spec:bb:example#req-30.2`. Rules 2 to 5 apply to option numbers within their variation point: an option number is never removed, reused or renumbered.
+
+Until the Architecture Working Group decides otherwise, a specification uses one sequence of numbers for all its requirements, and options do not take numbers from it.
 
 # Classifiers
 
@@ -101,9 +103,9 @@ Every requirement carries the following fields in the front matter of its functi
 
 | Field | Values | Default | Answers |
 |---|---|---|---|
-| `id` | A number | none until accepted | Which requirement, see *Unique identifier* |
+| `id` | A number, or `n.m` for an option | none until accepted | Which requirement, see *Unique identifier* |
 | `status` | DRAFT, CANDIDATE, ACCEPTED, WITHDRAWN, PUBLISHED, DEPRECATED | DRAFT | Where it stands in its life cycle |
-| `level` | REQUIRED, RECOMMENDED | RECOMMENDED | Whether a software solution fails without it |
+| `level` | REQUIRED, RECOMMENDED, OPTION | RECOMMENDED | Whether a software solution fails without it, or, for an option, that its variation point decides |
 | `observability` | OBSERVABLE, AUDITABLE | AUDITABLE | Whether it is verified from outside the running system, or by inspecting evidence |
 | `mutability` | IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE | REPLACEABLE | What an extending specification may do with it |
 | `interaction` | SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL | none | Where it is exercised: across which boundary, or at none |
@@ -116,7 +118,9 @@ The level says how strongly a conformant software solution is bound.
 
 **REQUIRED** - every conformant software solution meets the requirement exactly as written. A software solution that fails a single published REQUIRED requirement is not GovStack compliant.
 
-**RECOMMENDED** - the requirement improves a software solution but is optional. GovMarket reports the share of published RECOMMENDED requirements a software solution meets, as an additional signal for buyers.
+**RECOMMENDED** - the requirement improves a software solution, and a software solution may skip it. GovMarket reports the share of published RECOMMENDED requirements a software solution meets, as an additional signal for buyers.
+
+**OPTION** - the requirement is one of the options of a variation point. It does not bind on its own: a software solution meets at least `min` of the options, and the variation point fails if it does not. An option that a software solution declares is assessed and reported like any requirement. Only options use this level, and every option uses it (see *Options*).
 
 ## Requirement status
 
@@ -208,7 +212,7 @@ Ask in order, and stop at the first yes:
 
 Rules:
 
-1. Every requirement has exactly one interaction type. A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
+1. Every requirement has exactly one interaction type, except a variation point, and an option met by claiming an extension, which have none (see *Options*). A requirement that seems to need two usually holds two requirements: one for the exchange, and one for what the Building Block software does with its result.
 2. A requirement of type `SERVICE_API` names its operation in `api_operation_id`, and that operation exists in `resources/api.yml`.
 3. A requirement of type `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` whose contract is defined elsewhere names that contract in `contract`: a publication identifier with the operation, role or section, or a document listed in `references.md`.
 4. When the introduction of a module has an *Interfaces* table, every interface in it is realised by at least one requirement of the module of the matching type, and every requirement of the module that is not `INTERNAL` realises an interface listed in it.
@@ -245,6 +249,84 @@ Requirements for the abstract Example Building Block (`resources/abstract_exampl
 | Compliance tests | The type tells the test author which harness the requirement needs: client, stand-in, simulator, reference hardware, sample files or evidence |
 | Versioning | The rules in *Interface changes* (`chapters/versioning_and_change_documentation.md`) apply to `SERVICE_API` requirements. Changes to the contract of a `CONSUMED_API`, `PROTOCOL` or `FILE` requirement are judged by the same question: does an existing software solution or counterpart break? |
 | Extensions | A software solution that claims only the core never needs a harness for the types used only in extensions |
+
+# Options
+
+{% hint style="info" %}
+This section describes the mechanism adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`, Approach 1).
+{% endhint %}
+
+Some requirements let a software solution choose how to meet them: "the Example Building Block accepts items of at least one of these kinds". The software solution cannot skip the requirement, but it chooses which kinds.
+
+| Term | Means | `level` | `interaction` and `test` |
+|---|---|---|---|
+| **Variation point** | A requirement a software solution meets by meeting at least `min` of its options. Its options are listed beneath it | `REQUIRED` or `RECOMMENDED` | None. It is verified by counting the options that pass |
+| **Option** | One of the choices a variation point permits. A software solution chooses among the options, but cannot decline them all | `OPTION` | Its own, unless it is met by claiming an extension |
+
+## Writing a variation point
+
+A variation point has a `select` and an `options` list. Its options are indented beneath it, each with `level: OPTION` and an id made of the variation point's id and its own number (see *Unique identifier*). An option that is named elsewhere, in a conformance declaration or an extending specification, has a `key`.
+
+```yaml
+  - id: '30'
+    status: ACCEPTED
+    level: REQUIRED
+    observability: OBSERVABLE
+    mutability: EXTENSIBLE
+    statement: The Example Building Block accepts items of at least one of the kinds in requirements 30.1 to 30.3.
+    select:
+      min: 1
+    options:
+      - id: '30.1'
+        key: kind-a
+        status: ACCEPTED
+        level: OPTION
+        observability: OBSERVABLE
+        interaction: FILE
+        statement: The Example Building Block accepts an item of Kind A from an imported file.
+        test: resources/tests/functionality-a/30.1-kind-a.feature
+      - id: '30.2'
+        key: kind-b
+        status: ACCEPTED
+        level: OPTION
+        observability: OBSERVABLE
+        interaction: FILE
+        statement: The Example Building Block accepts an item of Kind B from an imported file.
+        test: resources/tests/functionality-a/30.2-kind-b.feature
+      - id: '30.3'
+        key: kind-p
+        status: ACCEPTED
+        level: OPTION
+        observability: OBSERVABLE
+        extension: extension-x
+        statement: The Example Building Block obtains items of Kind P from System P as Extension X specifies.
+```
+
+| Field | On | Content |
+|---|---|---|
+| `select` | a variation point | `min`, the number of options a software solution meets, default 1 |
+| `options` | a variation point | Its options, indented beneath it |
+| `key` | an option that is named elsewhere | A short lowercase identifier, unique across the options and extensions of the specification, never reused or changed once published |
+| `extension` | an option | The id of an extension. The option is met by claiming the extension and passing its tests |
+
+## Options met by claiming an extension
+
+An option with `extension` is met when the software solution claims that extension and passes its `PUBLISHED` requirements. It has no `interaction` or `test` of its own, but its statement still says in one sentence what the software solution does, so that the variation point reads in full without opening the extension. Only a `PUBLISHED` extension can be claimed, so the option cannot be met before its extension is published.
+
+Use an extension for an option when the option needs counterparts that follow a given protocol or trust infrastructure, or brings workflows, data structures and APIs of its own. Otherwise use a plain option: nothing has to be declared, documented or assessed separately. See `chapters/functionalities_and_extensions.md`.
+
+## Rules
+
+1. A variation point has at least two options, and `select.min` is at least 1. A choice a software solution may skip entirely is a set of `RECOMMENDED` requirements, or an extension.
+2. A variation point states the choice and nothing else. It has no `interaction`, `api_operation_id` or `test`.
+3. An option has `level: OPTION`, sits in the `options` list of its variation point, and follows every rule of *Writing the statement*. It has no `select` and no `options` of its own: a choice that follows from an option is a separate variation point, placed where it applies.
+4. In a core functionality, at least `min` options of each variation point are met without an extension. Otherwise the core could not stand alone. ARCH-ADR-9 decides this rule.
+5. A software solution declares the options it meets in the same conformance declaration as its extensions. Only `PUBLISHED` options count towards `min`.
+6. A variation point is an open set. A minor release may publish a new option, so a dependent relies on the options a software solution declares, not on the options listed today (`chapters/versioning_and_change_documentation.md`).
+
+"Option" is a noun here, never the adjective "optional": an option is not something a software solution may skip, and it is not an extension, though it may be met by claiming one.
+
+ARCH-ADR-6 gives the full rules, including narrowing a variation point in an extending specification, compiler checks, and how changes are versioned.
 
 # In the front matter
 
