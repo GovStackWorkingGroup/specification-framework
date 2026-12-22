@@ -78,6 +78,7 @@ The requirements of a specification are also checked as a set. Together with the
 - **A goal instead of a requirement.** "The Example Building Block is secure" has no pass or fail. Either state what makes it so, or leave it to the cross-functional requirements
 - **Restating an inherited requirement.** A cross-functional requirement is inherited through `extends`. Restate it only to tighten an `EXTENSIBLE` one, and cite it when you do
 - **Naming a product.** "The Example Building Block uses <product name>" binds every software solution to a vendor. Name the contract the product implements
+- **A condition in the statement.** "When the Example Building Block accepts items of Kind B, it checks…" hides from the compiler and the test harness that the requirement binds only some software solutions. Write the requirement in an extension (`chapters/functionalities_and_extensions.md`, *Requirements that look conditional*)
 
 # Unique identifier
 
@@ -321,14 +322,14 @@ A variation point has a `select` and an `options` list. Its options are indented
 
 An option with `extension` is met when the software solution claims that extension and passes its `PUBLISHED` requirements. It has no `interaction` or `test` of its own, but its statement still says in one sentence what the software solution does, so that the variation point reads in full without opening the extension. Only a `PUBLISHED` extension can be claimed, so the option cannot be met before its extension is published.
 
-Use an extension for an option when the option needs counterparts that follow a given protocol or trust infrastructure, or brings workflows, data structures and APIs of its own. Otherwise use a plain option: nothing has to be declared, documented or assessed separately. See `chapters/functionalities_and_extensions.md`.
+Use an extension for an option when the option needs counterparts that follow a given protocol or trust infrastructure, or brings requirements, workflows, data structures or APIs of its own. Otherwise use a plain option: nothing has to be declared, documented or assessed separately. See `chapters/functionalities_and_extensions.md`.
 
 ## Rules
 
 1. A variation point has at least two options, and `select.min` is at least 1. A choice a software solution may skip entirely is a set of `RECOMMENDED` requirements, or an extension.
 2. A variation point states the choice and nothing else. It has no `interaction`, `api_operation_id` or `test`.
 3. An option has `level: OPTION`, sits in the `options` list of its variation point, and follows every rule of *Writing the statement*. It has no `select` and no `options` of its own: a choice that follows from an option is a separate variation point, placed where it applies.
-4. In a core functionality, at least `min` options of each variation point are met without an extension. Otherwise the core could not stand alone. ARCH-ADR-9 decides this rule.
+4. Every option of a variation point in a core functionality may be met by claiming an extension. A software solution then claims at least `min` of those extensions to conform, and the specification says why (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*).
 5. A software solution declares the options it meets in the same conformance declaration as its extensions. Only `PUBLISHED` options count towards `min`.
 6. A variation point is an open set. A minor release may publish a new option, so a dependent relies on the options a software solution declares, not on the options listed today (`chapters/versioning_and_change_documentation.md`).
 

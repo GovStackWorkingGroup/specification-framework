@@ -11,6 +11,8 @@ updated:
     message: "Shortened. Unreleased explorations (file-level cardinality, flat options, max, presented_by, options in requires) move to the end. Options are numbered when accepted, as in ARCH-ADR-5. Six questions become two."
   - date: 2026-12-22
     message: "The question on options met by claiming an extension, and rule 5, is delegated to ARCH-ADR-9. Every variation point is an open set; there is no closed kind. No questions remain open, and Approach 1 is chosen. Aligned with ARCH-ADR-7 as decided: `modules/` folders, extensions declared in their introduction, and `software solution`."
+  - date: 2026-12-22
+    message: "Rule 5 follows the Architecture Working Group's discussion of ARCH-ADR-9 on 2026-12-16: every option of a core variation point may be met by claiming an extension. An option that brings requirements of its own is met by an extension."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -28,7 +30,7 @@ informed:
 
 Some requirements say "every conformant software solution does at least one of X, Y or Z". The software solution cannot skip the requirement, but it chooses how to meet it. *Requirements* (`chapters/requirements.md`) cannot express this: `level` says whether a software solution fails without a requirement, and nothing says that a requirement is one of several ways of meeting another.
 
-ISO/IEC 14143-2:2011, 3.6 calls this an *optional requirement* of the first kind: "one of two or more alternative requirements". Its second kind, a requirement that applies only if a choice was made, is ARCH-ADR-9.
+ISO/IEC 14143-2:2011, 3.6 calls this an *optional requirement* of the first kind: "one of two or more alternative requirements". Its second kind, a requirement that applies only if a choice was made, is the subject of ARCH-ADR-9, which prefers extensions for it.
 
 ### Worked example: the Wallet
 
@@ -68,7 +70,7 @@ The same pattern appears wherever a Building Block admits several formats, chann
 
 ## Decision Outcome
 
-Chosen approach: **Approach 1**, nested options, as recommended by the Wallet Working Group. Rule 5 below, on options met by claiming an extension, is delegated to ARCH-ADR-9.
+Chosen approach: **Approach 1**, nested options, as recommended by the Wallet Working Group. Rule 5 below, on options met by claiming an extension, was settled in the discussion of ARCH-ADR-9.
 
 ### Vocabulary
 
@@ -118,8 +120,10 @@ requirements:
 | `select.min` | a variation point | How many options a software solution meets, default 1 |
 | `options` | a variation point | Its options, indented beneath it |
 | `level: OPTION` | an option | Every option has it, and nothing else does |
-| `key` | an option | A short lowercase name, used in a conformance declaration, GovMarket, an extending specification, or a condition (ARCH-ADR-9). Unique across options and extensions, never reused or changed once published |
+| `key` | an option | A short lowercase name, used in a conformance declaration, GovMarket or an extending specification. Unique across options and extensions, never reused or changed once published |
 | `extension` | an option | The id of an extension. The option is met by claiming it |
+
+The example shows both kinds of option. In the Wallet specification itself, bearer credentials and passes bring requirements of their own, so they too become options met by claiming an extension (ARCH-ADR-9).
 
 An option's id is its variation point's id, a full stop and its own number. It is assigned when the option is accepted, like any requirement's (ARCH-ADR-5), and is never reused or changed.
 
@@ -127,9 +131,9 @@ An option's id is its variation point's id, a full stop and its own number. It i
 
 An option with `extension` is met when the software solution claims the extension and passes its `PUBLISHED` requirements. It has no `interaction` or `test`: the extension's tests are its tests. Only a `PUBLISHED` extension can be claimed (ARCH-ADR-7, *Extension status*), so the option cannot be met before its extension is published. Its statement still says in one sentence what the software solution does.
 
-Use an extension for an option only when the option needs counterparts that follow a given protocol, or brings workflows, data structures and APIs of its own. Otherwise use a plain option.
+Use an extension for an option only when the option needs counterparts that follow a given protocol, or brings requirements, workflows, data structures or APIs of its own. Otherwise use a plain option.
 
-This does not break ARCH-ADR-7, rule 5 ("the core never depends on an extension"), because the core still meets the variation point through its plain options (rule 5 below).
+This fits ARCH-ADR-7, rule 5: the core may need at least one extension out of a choice, but never one particular extension.
 
 ### Rules
 
@@ -137,7 +141,7 @@ This does not break ARCH-ADR-7, rule 5 ("the core never depends on an extension"
 2. A variation point states the choice and nothing else. It has no `interaction`, `api_operation_id` or `test`: it is verified by counting the options that pass.
 3. An option has level `OPTION` and an id of the form `n.m`, and sits in the `options` list of its variation point. It has its own `status`, `interaction` and `test`, unless it is met by claiming an extension, and no `select` or `options` of its own.
 4. An option with `extension` names an extension of the specification: the `id` in the front matter of its `introduction.md` (ARCH-ADR-7).
-5. In a core functionality, at least `min` options of each variation point have no `extension`, so that the core stands alone. ARCH-ADR-9 decides this rule, and prevails where it differs.
+5. Every option of a variation point in a core functionality may have an `extension`. A software solution then claims at least `min` of those extensions to conform. The specification says so, and why, in its introduction or scope.
 6. A variation point may sit in an extension, and then binds only software solutions that claim it. This is how choices nest: the choice of credential format sits in the `verifiable-credentials` extension, never as options inside option 30.3.
 
 The compiler enforces these rules, and warns when a `REQUIRED` variation point has fewer than `min` published options.
@@ -188,7 +192,7 @@ Confirmed by the Architecture Committee following Architecture Working Group dis
 
 * Good, because the choice is a requirement: non-discardable, citable and testable
 * Good, because each option sits beneath its variation point, and its id shows it: 30.2 is an option of 30
-* Good, because an option can be met through an extension, so a choice can mix options a software solution meets alone with options that need an ecosystem, and the core still stands alone
+* Good, because an option can be met through an extension, so a choice can mix options that need nothing more with options that need an ecosystem or bring requirements of their own
 * Good, because extending specifications get a precise way to narrow a choice
 * Good, because it follows ISO/IEC 14143-2 and ISO/IEC 26550
 * Neutral, because a software solution supplies a conformance declaration, which ARCH-ADR-7 already requires
@@ -211,7 +215,7 @@ The specification defines named profiles, each listing the requirements it inclu
 
 ## Questions for the Architecture Working Group
 
-None remain open in this ADR. Whether options met by claiming an extension fit ARCH-ADR-7, rule 5, and so rule 5 above, is decided in ARCH-ADR-9 and is not a question for this ADR.
+None remain open in this ADR. Whether options met by claiming an extension are enough for a core variation point was settled in the discussion of ARCH-ADR-9: they are (rule 5).
 
 ## More information
 

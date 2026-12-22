@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Chapter *Versioning and Change Documentation*: semantic versioning for specifications, how to decide the release type, how to manage breaking changes, and the changelog, migration notes, decision records and release metadata that document a release. (#1)
 - Layout of functionalities in `modules/core/` and `modules/extensions/<id>/`, each with an `introduction.md` and a `functionalities/` folder. An extension is declared in the front matter of its `introduction.md`, with a kebab-case `id` equal to its folder name and a lifecycle `status`; only a `PUBLISHED` extension can be claimed. The chapters also define how extension and requirement statuses combine and which release type publishing, deprecating or reinstating an extension takes. (#12, [ARCH-ADR-7](ADR/ARCH-ADR-7.md))
 - Terminology in `introduction/terminology.yml`, including software, core, extension, core functionality, extension functionality, module and conformance declaration. (#1, #12)
-- Options: a variation point is a requirement a software solution meets by meeting at least `min` of its options, which are nested beneath it with level `OPTION` and ids such as 30.1. An option may be met by claiming an extension. *Requirements* describes how to write them, and *Versioning and Change Documentation* how changes to them are released. (#2, [ARCH-ADR-6](ADR/ARCH-ADR-6.md))
+- Options: a variation point is a requirement a software solution meets by meeting at least `min` of its options, which are nested beneath it with level `OPTION` and ids such as 30.1. An option may be met by claiming an extension, and a core may need at least one extension this way. *Requirements* describes how to write them, and *Versioning and Change Documentation* how changes to them are released. (#2, [ARCH-ADR-6](ADR/ARCH-ADR-6.md))
 - `resources/abstract_example.md`: an abstract Example Building Block that every example in the chapters, resources and ADRs now uses. (#12)
 - `resources/preparatory_work.md`: a reworked guide to the work to do before drafting a specification.
 - Architecture decision records:
@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [ARCH-ADR-6](ADR/ARCH-ADR-6.md) (closed): model options. (#2)
   - [ARCH-ADR-7](ADR/ARCH-ADR-7.md) (closed): organise a specification's functionalities into a core and extensions. (#1, #12)
   - [ARCH-ADR-8](ADR/ARCH-ADR-8.md) (closed): keep observability mandatory, with `OBSERVABLE` as the default, and make interaction optional. (#13)
+  - [ARCH-ADR-9](ADR/ARCH-ADR-9.md) (proposed, not adopted for now): model conditional requirements. Extensions are preferred. (#14)
   - [ARCH-TDR-1](ADR/ARCH-TDR-1.md) (proposed): declare capabilities and link functionalities to them. (#1)
 - `.github/CODEOWNERS` and the list of contributing authors in `authors.yml`.
 - `.github/workflows/compile.yml`, which runs the GovStack publications compiler on every pull request and published release.
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Autonomous now means that a Building Block needs no other Building Block to work, not that its core conforms without extensions. A core may need at least one extension, and the specification says why. Requirements that look conditional go into an extension, or to the Architecture Working Group. (#14, [ARCH-ADR-9](ADR/ARCH-ADR-9.md))
 - The framework now says "software solution" everywhere it said "solution", and "Building Block software" where it said "system under test", so that readers who are not technical are not left guessing. (#5)
 - References are formatted in the Chicago Manual of Style. (#6)
 - The terminology moved from `introduction/terminology.md` to `introduction/terminology.yml`. (#6)

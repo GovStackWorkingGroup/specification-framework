@@ -62,3 +62,5 @@ Functionality A holds a variation point, requirement 30: the Example Building Bl
 | 30.1 | `kind-a` | Items of Kind A, from an imported file | The core alone |
 | 30.2 | `kind-b` | Items of Kind B, from an imported file | The core alone |
 | 30.3 | `kind-p` | Items of Kind P, supplied by System P | Claiming Extension X |
+
+Kind A and Kind B are plain options because their statements say everything about them. If each brought requirements of its own, such as checking the signature of an item of Kind B, each would be an extension too. The core would then need at least one extension, and the Example Building Block would still be autonomous (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*).
