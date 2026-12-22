@@ -1,7 +1,10 @@
 ---
 title: Separate a requirement's obligation level from its lifecycle status
-status: proposed
+status: closed
 date: 2026-10-12
+updated:
+  - date: 2026-12-22
+    message: "Option 2 approved by the Architecture Working Group, as proposed."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -67,7 +70,7 @@ This appears in `chapters/structure_of_specifications.md`, `requirements/*.md`, 
 * A requirement number is permanent, so it should be issued only to a rule the Working Group has agreed, and kept as a retired rule only if it was ever in force
 * GovMarket and compliance tooling read classifiers, not prose, so each classifier must carry one meaning
 * The normative text and the template, parser and published requirement files must agree
-* Requirements are not individually versioned (`chapters/specification_versioning.md`); whatever carries status must work within a single specification version
+* Requirements are not individually versioned (`chapters/versioning_and_change_documentation.md`); whatever carries status must work within a single specification version
 
 ## Considered Options
 
@@ -77,13 +80,13 @@ This appears in `chapters/structure_of_specifications.md`, `requirements/*.md`, 
 
 ## Decision Outcome
 
-*To be completed by the Architecture Committee.*
+Chosen option: **Option 2**, two classifiers, with numbers issued on acceptance. Approved by the Architecture Working Group as proposed.
 
-The work that produced this ADR recommends **Option 2**. It is the only option in which a draft requirement can carry its intended obligation and approval leaves `level` untouched. It also stops abandoned proposals, and accepted requirements abandoned before release, from filling the record of retired rules, and it matches what the template and parser already do, so adopting it brings the normative text into line with existing practice.
+It is the only option in which a draft requirement can carry its intended obligation and approval leaves `level` untouched. It also stops abandoned proposals, and accepted requirements abandoned before release, from filling the record of retired rules, and it matches what the template and parser already do, so adopting it brings the normative text into line with existing practice.
 
 ### Requirement status
 
-Under Option 2 every requirement carries exactly one `status`. Two events divide the lifecycle. **Acceptance** issues the requirement a number, so that no two pull requests take the same one. **Publication** makes the record permanent: from the first release that contains a requirement, *Unique Identifier* forbids removing, reusing or renumbering it. This follows that section's own wording, which binds a number to its requirement "once a requirement has been released".
+Every requirement carries exactly one `status`. Two events divide the lifecycle. **Acceptance** issues the requirement a number, so that no two pull requests take the same one. **Publication** makes the record permanent: from the first release that contains a requirement, *Unique Identifier* forbids removing, reusing or renumbering it. This follows that section's own wording, which binds a number to its requirement "once a requirement has been released".
 
 **Unnumbered statuses** hold no number. The `id` field is empty. The requirement can be discussed, reviewed and experimented with, but it cannot be cited from outside the specification and it never takes part in compliance.
 
@@ -127,9 +130,7 @@ No other transition is permitted. In particular, a numbered requirement never re
 
 ### Consequences
 
-*To be completed once the option is chosen.* Under Option 2:
-
-* *Requirement Level Classifiers* becomes obligation only, with `REQUIRED` and `RECOMMENDED`. A new section, *Requirement Status*, carries the definitions and transitions above
+* *Requirement Level Classifiers* becomes obligation only, with `REQUIRED` and `RECOMMENDED`. ARCH-ADR-6 later adds a third level, `OPTION`, for the options of a variation point; they follow the same statuses. A new section, *Requirement Status*, carries the definitions and transitions above
 * The statement in *Requirement Level Classifiers* that a `DRAFT` requirement reserves an identifier is removed. A draft reserves nothing
 * *Unique Identifier* is restated around the two events. Rule 1 issues the number at acceptance and counts numbers held by withdrawn requirements. Rules 2 to 4 apply from publication. Rule 2 ("never removed") also covers a withdrawn requirement that holds a number, since its entry is what keeps the number from being issued again
 * A released specification may contain unnumbered requirements, so that implementations can experiment with them. They are marked as not normative and have no compliance test. An external document can cite only a numbered requirement, and should cite only a published one

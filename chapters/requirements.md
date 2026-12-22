@@ -8,7 +8,7 @@ references:
 ---
 
 {% hint style="info" %}
-This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
+This chapter is a draft. *Requirement status* describes the model adopted in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`). The interaction classifier in *Interaction types* is new and has not been discussed by the Architecture Working Group. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`).
 {% endhint %}
 
 The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to tell what kind of interaction a requirement asks of the system under test.

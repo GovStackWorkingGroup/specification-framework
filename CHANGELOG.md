@@ -19,10 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `resources/abstract_example.md`: an abstract Example Building Block that every example in the chapters, resources and ADRs now uses. (#12)
 - `resources/preparatory_work.md`: a reworked guide to the work to do before drafting a specification.
 - Architecture decision records:
-  - [ARCH-ADR-5](ADR/ARCH-ADR-5.md) (proposed): separate a requirement's obligation level from its lifecycle status.
+  - [ARCH-ADR-5](ADR/ARCH-ADR-5.md) (closed): separate a requirement's obligation level from its lifecycle status.
   - [ARCH-ADR-6](ADR/ARCH-ADR-6.md) (closed): model options. (#2)
   - [ARCH-ADR-7](ADR/ARCH-ADR-7.md) (closed): organise a specification's functionalities into a core and extensions. (#1, #12)
-  - [ARCH-TDR-1](ADR/ARCH-TDR-1.md) (proposed): declare capabilities and link functionalities to them. (#1)
+  - [ARCH-TDR-1](ADR/ARCH-TDR-1.md) (closed): declare capabilities and link functionalities to them. (#1)
 - `.github/CODEOWNERS` and the list of contributing authors in `authors.yml`.
 - `.github/workflows/compile.yml`, which runs the GovStack publications compiler on every pull request and published release.
 - The preparatory work, the requirements template and the abstract example are listed under `resources` in `toc.yml`.
