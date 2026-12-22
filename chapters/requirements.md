@@ -8,7 +8,7 @@ references:
 ---
 
 {% hint style="info" %}
-This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. *Observability* and *Interaction types* follow ARCH-ADR-8 (`ADR/ARCH-ADR-8.md`), which has been decided. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided. *Conditional requirements* follows ARCH-ADR-9 (`ADR/ARCH-ADR-9.md`), which has not yet been decided.
+This chapter is a draft. *Requirement status* describes the model proposed in ARCH-ADR-5 (`ADR/ARCH-ADR-5.md`), which has not yet been decided by the Architecture Committee. *Observability* and *Interaction types* follow ARCH-ADR-8 (`ADR/ARCH-ADR-8.md`), which has been decided. *Options*, the `OPTION` level and option ids follow ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), which has been decided.
 {% endhint %}
 
 The requirements are the normative content of a Building Block specification. A software solution is assessed against them, and nothing else in the specification makes a software solution conformant or not. This chapter says what a requirement is, how its statement is written, how it is identified, which classifiers it carries, and how to record, optionally, what kind of interaction it asks of the Building Block software.
@@ -78,7 +78,7 @@ The requirements of a specification are also checked as a set. Together with the
 - **A goal instead of a requirement.** "The Example Building Block is secure" has no pass or fail. Either state what makes it so, or leave it to the cross-functional requirements
 - **Restating an inherited requirement.** A cross-functional requirement is inherited through `extends`. Restate it only to tighten an `EXTENSIBLE` one, and cite it when you do
 - **Naming a product.** "The Example Building Block uses <product name>" binds every software solution to a vendor. Name the contract the product implements
-- **A condition in the statement.** "When the Example Building Block accepts items of Kind B, it checks…" hides the condition from the compiler and the test harness. Put it in `applies_when` (see *Conditional requirements*)
+- **A condition in the statement.** "When the Example Building Block accepts items of Kind B, it checks…" hides from the compiler and the test harness that the requirement binds only some software solutions. Write the requirement in an extension (`chapters/functionalities_and_extensions.md`, *Requirements that look conditional*)
 
 # Unique identifier
 
@@ -181,7 +181,7 @@ Every Building Block specification extends the cross-functional requirements, an
 
 **REPLACEABLE** - an extending specification may replace how the requirement is met, as long as its external contract, its inputs, outputs and behaviour, stays the same. This allows a technology to be substituted where policy or the local ecosystem demands it.
 
-**INAPPLICABLE** - used only in an extending specification. It switches off an inherited `EXTENSIBLE` or `REPLACEABLE` requirement for that specification, without altering the parent text, and records why. Adding a condition to such a requirement switches it off for some software solutions only, and follows the same terms (see *Conditional requirements*).
+**INAPPLICABLE** - used only in an extending specification. It switches off an inherited `EXTENSIBLE` or `REPLACEABLE` requirement for that specification, without altering the parent text, and records why.
 
 An extending requirement cites the requirement it extends, replaces or switches off, for example `govstack:spec:bb:example#req-1 extends govstack:spec:cfr:data#req-3`.
 
@@ -322,70 +322,20 @@ A variation point has a `select` and an `options` list. Its options are indented
 
 An option with `extension` is met when the software solution claims that extension and passes its `PUBLISHED` requirements. It has no `interaction` or `test` of its own, but its statement still says in one sentence what the software solution does, so that the variation point reads in full without opening the extension. Only a `PUBLISHED` extension can be claimed, so the option cannot be met before its extension is published.
 
-Use an extension for an option when the option needs counterparts that follow a given protocol or trust infrastructure, or brings workflows, data structures and APIs of its own. Otherwise use a plain option: nothing has to be declared, documented or assessed separately. See `chapters/functionalities_and_extensions.md`.
+Use an extension for an option when the option needs counterparts that follow a given protocol or trust infrastructure, or brings requirements, workflows, data structures or APIs of its own. Otherwise use a plain option: nothing has to be declared, documented or assessed separately. See `chapters/functionalities_and_extensions.md`.
 
 ## Rules
 
 1. A variation point has at least two options, and `select.min` is at least 1. A choice a software solution may skip entirely is a set of `RECOMMENDED` requirements, or an extension.
 2. A variation point states the choice and nothing else. It has no `interaction`, `api_operation_id` or `test`.
-3. An option has `level: OPTION`, sits in the `options` list of its variation point, and follows every rule of *Writing the statement*. It has no `select` and no `options` of its own: a choice that follows from an option is a separate variation point, placed where it applies, or made conditional on the option (see *Conditional requirements*).
-4. In a core functionality, at least `min` options of each variation point are met without an extension. Otherwise the core could not stand alone. ARCH-ADR-9 decides this rule.
+3. An option has `level: OPTION`, sits in the `options` list of its variation point, and follows every rule of *Writing the statement*. It has no `select` and no `options` of its own: a choice that follows from an option is a separate variation point, placed where it applies.
+4. Every option of a variation point in a core functionality may be met by claiming an extension. A software solution then claims at least `min` of those extensions to conform, and the specification says why (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*).
 5. A software solution declares the options it meets in the same conformance declaration as its extensions. Only `PUBLISHED` options count towards `min`.
 6. A variation point is an open set. A minor release may publish a new option, so a dependent relies on the options a software solution declares, not on the options listed today (`chapters/versioning_and_change_documentation.md`).
 
 "Option" is a noun here, never the adjective "optional": an option is not something a software solution may skip, and it is not an extension, though it may be met by claiming one.
 
 ARCH-ADR-6 gives the full rules, including narrowing a variation point in an extending specification, compiler checks, and how changes are versioned.
-
-# Conditional requirements
-
-{% hint style="info" %}
-This section describes the mechanism proposed in ARCH-ADR-9 (`ADR/ARCH-ADR-9.md`, Approach 3), which has not yet been decided by the Architecture Committee.
-{% endhint %}
-
-Some requirements bind only some software solutions: those that meet a given option (see *Options*), or claim a given extension (`chapters/functionalities_and_extensions.md`). "The Example Building Block checks the signature of an item of Kind B before storing it" binds a software solution that accepts items of Kind B, and means nothing for one that does not.
-
-| Term | Means | `level` |
-|---|---|---|
-| **Condition** | Option keys or extension ids, in `applies_when` (any of them) or `applies_when_all` (all of them) | |
-| **Conditional requirement** | A requirement with a condition. When the condition does not hold, it is **not applicable**, neither passed nor failed | `REQUIRED` or `RECOMMENDED`, binding only when the condition holds |
-
-## Writing a conditional requirement
-
-```yaml
-  - id: '31'
-    status: ACCEPTED
-    level: REQUIRED
-    observability: OBSERVABLE
-    mutability: EXTENSIBLE
-    applies_when: [kind-b]
-    interaction: FILE
-    statement: The Example Building Block checks the signature of an item of Kind B before storing it.
-    test: resources/tests/functionality-a/31-kind-b-signature.feature
-```
-
-| Field | On | Content |
-|---|---|---|
-| `applies_when` | any requirement; a functionality | Keys of options, or ids of extensions. The requirement applies if the software solution declares **any** of them |
-| `applies_when_all` | any requirement; a functionality | As `applies_when`, but the requirement applies only if the software solution declares **all** of them |
-
-`applies_when` in a functionality's front matter applies to every requirement in the file. A condition names an option by its `key`, never by its id.
-
-## Rules
-
-1. A condition goes into `applies_when`, never into the statement. A statement that begins "When the Example Building Block accepts…" or "If…" is rewritten without the condition.
-2. A conditional requirement sits in the functionality it belongs to by meaning, which need not be the one where the option is chosen. It may sit in an extension and name another extension, so that requirements several extensions share are written once.
-3. A requirement that applies to every software solution, whatever it chose, carries no condition.
-4. A requirement in an extension functionality does not name its own extension in its condition: it already applies only to software solutions that claim it.
-5. A condition names only what a software solution can declare. It does not negate.
-6. A requirement whose condition does not hold is **not applicable**, neither passed nor failed, and a `RECOMMENDED` one is left out of the share GovMarket reports.
-7. An extending specification may add a condition to an inherited `EXTENSIBLE` or `REPLACEABLE` requirement, as a scoped `INAPPLICABLE` (see *Mutability*): it cites the requirement and records why. It may not add one to an `IMMUTABLE` requirement. Removing a condition only tightens the requirement, and is always allowed on an `EXTENSIBLE` one.
-
-## Views by key
-
-The compiler renders, for each key, every requirement whose condition names it, grouped by functionality, under the option or extension that defines the key. For `kind-b`, this one page shows everything that follows from accepting items of Kind B, across every functionality. The view is generated and informative: it never disagrees with the functionality files, and conformance is still assessed per requirement.
-
-ARCH-ADR-9 gives the full rules, including compiler checks and how changes are versioned.
 
 # In the front matter
 

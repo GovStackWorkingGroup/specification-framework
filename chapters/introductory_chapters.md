@@ -141,6 +141,17 @@ extensions, and meets every requirement of each extension it claims:
 - <Extension>: <what it adds>. Requires <other extension>, if any.
 ```
 
+When the core needs at least one extension (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*), say so here instead, with the reason, and link to each extension:
+
+```markdown
+A conformant software solution meets the core of this document, and claims at least one of these extensions:
+
+- <Extension>: <what it adds>.
+- <Extension>: <what it adds>.
+
+They are extensions, and not part of the core, because <reason>.
+```
+
 ## Relationships
 
 State what the specification extends, and the reference architectures in which it performs a role.
@@ -246,11 +257,12 @@ Guidance:
 - **Conformance** says whether the module is the core or an extension. **Requires** matches the `requires` field of each extension's front matter. **Functionalities** lists the files in its `functionalities/` folder, by title
 - Mark every extension that is not `PUBLISHED` with its status after its title, for example "Extension X (`DRAFT`)". A buyer cannot require it yet. Leave out `WITHDRAWN` extensions
 - **Suited to** says which software solutions the module is for. Write it for a buyer deciding whether to require the extension
-- Explain the **core** first, and why it stands alone: what a software solution that meets only the core can do, and why that is enough to make it an instance of the Building Block
-- Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, or it depends on infrastructure that not every deployment has. When an extension serves a role, name the role and the Domain Reference Architecture that describes it
+- Explain the **core** first: what every conformant software solution can do, and whether the core is enough to conform or needs at least one extension
+- When the core **needs at least one extension**, explain why what those extensions hold is not in the core, although a reader may see it as a natural part of the Building Block, and link to each of them
+- Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, it depends on infrastructure that not every deployment has, or it follows from a choice and brings requirements of its own. When an extension serves a role, name the role and the Domain Reference Architecture that describes it
 - A specification with only a core says so in one sentence, and skips the rest of this section
 
-When a core functionality has a **variation point** (`chapters/requirements.md`, *Options*), say what the choice is, list its options, and mark the options that are met by claiming an extension. A reader should see that the core stands alone: at least `min` options of every core variation point are met without an extension.
+When a core functionality has a **variation point** (`chapters/requirements.md`, *Options*), say what the choice is, list its options, and mark the options that are met by claiming an extension. A reader should see whether a software solution can meet the choice within the core, or has to claim an extension for it.
 
 | Functionality | Choice | Options | Met through an extension |
 |---|---|---|---|
@@ -293,7 +305,7 @@ Then, where a capability spans several modules, say in a sentence what a softwar
 - [ ] The Market assessment says what was surveyed and why it led to the core and extensions listed
 - [ ] Every module in the Technical Overview has a folder in `modules/`, with the same title in the front matter of its `introduction.md`, and the same requirements
 - [ ] Every functionality listed in a module's introduction has a file in that module's `functionalities/` folder, with the same name, and every file there is listed
-- [ ] A software solution that meets only the core is a useful instance of the Building Block, and the Technical Overview says why
+- [ ] The Technical Overview says what the core provides. If the core needs at least one extension, the Technical Overview or the scope says so and why, with links to the extensions
 - [ ] Every extension has at least one `REQUIRED` requirement, and appears in the conformance statement and in **Covered** in `scope.md`
 - [ ] When a module's introduction has actor and interface tables, every actor in its functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table
 - [ ] When an interface table is present, every interface is realised by at least one requirement of the module

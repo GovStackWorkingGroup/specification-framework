@@ -4,7 +4,7 @@ status: proposed
 date: 2026-11-25
 updated:
   - date: 2026-12-22
-    message: "Aligned with ARCH-ADR-6, ARCH-ADR-7 and ARCH-ADR-8 as decided: `modules/` folders and `software solution`. Adds the question ARCH-ADR-6 delegates here, on options met by claiming an extension."
+    message: "Aligned with ARCH-ADR-6, ARCH-ADR-7 and ARCH-ADR-8 as decided: `modules/` folders and `software solution`. Records the discussion of the Architecture Working Group on 2026-12-16: extensions are preferred to conditional requirements, conditions are not adopted for now, and the ADR stays open. Settles the question ARCH-ADR-6 delegates here: a core may need at least one extension."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -28,7 +28,7 @@ ISO/IEC 14143-2:2011, 3.6 names the concept:
 
 > **optional requirement.** requirement… fulfilled in order to comply with a particular option permitted by that document. *Note: An optional requirement is either: a) one of two or more alternative requirements, or b) an additional requirement that is fulfilled only if applicable and can otherwise be disregarded.*
 
-Case (a), a choice among options, is decided in ARCH-ADR-6. This ADR decides case (b): a requirement whose applicability follows from what a software solution declares. It was first part of ARCH-ADR-6, and was separated so that the two could be decided on their own. The conditions here name the options of ARCH-ADR-6 and the extensions of ARCH-ADR-7. ARCH-ADR-6 also delegates one of its rules to this ADR: whether options met by claiming an extension count towards `min` in a core functionality (question 6).
+Case (a), a choice among options, is decided in ARCH-ADR-6. This ADR decides case (b): a requirement whose applicability follows from what a software solution declares. It was first part of ARCH-ADR-6, and was separated so that the two could be decided on their own. The conditions here name the options of ARCH-ADR-6 and the extensions of ARCH-ADR-7. ARCH-ADR-6 also delegates one of its rules to this ADR: whether options met by claiming an extension are enough to meet `min` in a core functionality.
 
 ### Worked example: the Wallet
 
@@ -51,8 +51,7 @@ Extensions meet the same pattern. The Wallet's request-based presentation requir
 | A condition in the statement: "When the Wallet accepts passes, it verifies…" | The condition is prose. The compiler cannot see it, GovMarket cannot tell "not applicable" from "failed", and a test harness would have to parse English |
 | `RECOMMENDED` | A wallet that accepts passes may then skip the manifest check, and GovMarket scores it as quality |
 | `REQUIRED` with no condition | Fails every wallet that does not accept passes |
-| Moving the requirement into an extension (ARCH-ADR-7) | Works only where the condition is an extension. A plain option has no extension to hold its requirements, and an extension made only to hold them is one no product would claim. It also moves the requirement out of the functionality it belongs to |
-| ARCH-ADR-7, rule 6 | Already anticipates `applies_when` naming an extension, but leaves it undefined |
+| Moving the requirement into an extension (ARCH-ADR-7) | Works only when the choice is an extension: a plain option has to become one. It also moves the requirement out of the functionality it belongs to by meaning. The Architecture Working Group accepts both |
 
 ## Decision Drivers
 
@@ -67,16 +66,37 @@ Extensions meet the same pattern. The Wallet's request-based presentation requir
 
 ## Considered Approaches
 
-* **Approach 1:** No new mechanism: conditions in prose, and conditional requirements moved into extensions where possible
+* **Approach 1:** No new mechanism: requirements that depend on a choice are moved into extensions
 * **Approach 2:** Conditions on functionalities only: a conditional requirement goes into a functionality file whose front matter carries the condition
 * **Approach 3:** `applies_when` and `applies_when_all` on any requirement or functionality, naming option keys and extension ids
 * **Approach 4:** A boolean expression in one field: `applies_when: "pass or (vc and not mdoc)"`
+* **Approach 5:** Generic requirements, such as "the Wallet presents every type of credential it supports", with the conditions left to the tests
 
 ## Decision Outcome
 
-*To be completed by the Architecture Committee.*
+**Not adopted for now; this ADR stays open.** The Architecture Working Group discussed it on 16 December 2026 and chose **Approach 1**: prefer extensions to conditional requirements. The fields `applies_when` and `applies_when_all` are not part of the framework, and are not to be used in specifications, templates or tools.
 
-The Wallet Working Group recommends **Approach 3**. It keeps each requirement in the functionality it belongs to, makes every condition visible to the compiler, the harness and GovMarket, and covers both the Wallet's credential types and its shared presentation requirements with two fields that hold lists, not expressions.
+* **Requirements that follow from a choice go into an extension.** When an option brings requirements of its own, those requirements form an extension, and the option is met by claiming it (ARCH-ADR-6, *Options met by claiming an extension*).
+* **A core may need at least one extension.** Every option of a core variation point may be met by claiming an extension. A software solution then conforms by meeting the core and claiming at least `min` of those extensions. This settles the question ARCH-ADR-6, rule 5 left to this ADR. Payments has the same shape: a payment system connects to at least one payment rail, whichever it is.
+* **The specification explains it.** When something that feels like a natural part of the Building Block sits in an extension, the introduction or the scope says why, and links to the extensions.
+* **Cases that do not fit come to the Architecture Working Group.** Not every requirement that depends on a choice can become an extension. A Working Group that has one brings it to the Architecture Working Group, which judges whether conditions are needed. Such cases are what would reopen the decision.
+
+### Autonomous does not mean "core without extensions"
+
+ARCH-ADR-6 and ARCH-ADR-7 assumed that an autonomous Building Block needs a core that conforms without any extension. The Architecture Working Group corrected this. A Building Block is **autonomous** when it needs no other Building Block to work. It is an attribute of the Building Block as a whole, with its extensions, and says nothing about how its requirements are divided between the core and extensions.
+
+The Wallet shows the difference. Its core covers what every wallet does, such as storing and removing credentials, and a wallet claims at least one extension for the credentials it holds. A wallet that claims the extension for bearer credentials, or the one for passes, works without any other Building Block. The Wallet is therefore autonomous, although its core alone is not enough to conform.
+
+### Why conditions were not adopted
+
+* Nested conditions are normal in test cases, but make a specification hard to read, and the keywords are hard to explain to Working Groups.
+* The requirements a software solution is tested against end up the same, whether they are conditional or sit in an extension.
+* Extensions leave room for new choices, such as new types of credential, and can be shown on GovMarket as something a software solution conforms to.
+* Automated testing will rely increasingly on AI, for which open-ended conditions are a risk. If conditions are adopted later, every branch of a condition must be defined explicitly.
+
+## The mechanism proposed, not adopted
+
+This section keeps Approach 3 as the Wallet Working Group proposed it, so that the discussion can resume from it. Nothing in it is in force.
 
 ### Vocabulary
 
@@ -183,7 +203,7 @@ For every key, the compiler renders the requirements whose `applies_when` or `ap
 1. A condition never appears in prose. A statement that begins "When the Wallet supports…" or "If…" is rewritten without the condition, and the condition goes into `applies_when` or `applies_when_all`.
 2. A conditional requirement sits in the functionality it belongs to by meaning, which need not be the one where the option is chosen or the extension defined.
 3. A requirement that applies to every software solution, whatever it chose, carries no condition. The Wallet verifies the issuer's signature of every credential before storing it, whichever types it accepts.
-4. `applies_when` may name an extension id, so that a requirement in a core functionality applies only to software solutions that claim the extension (ARCH-ADR-7, rule 6). It may also do so in another extension, for requirements several extensions share. This keeps shared requirements in one place without an extension of their own that no product would claim.
+4. `applies_when` may name an extension id, so that a requirement in a core functionality applies only to software solutions that claim the extension. It may also do so in another extension, for requirements several extensions share. This keeps shared requirements in one place without an extension of their own that no product would claim.
 5. A requirement in an extension functionality already applies only to software solutions that claim the extension. Its condition does not name its own extension.
 6. A condition names only keys and ids the software solution can declare. It does not negate: "applies unless the software solution declares `vc`" is written as `applies_when` naming the other options.
 
@@ -205,7 +225,7 @@ For every key, the compiler renders the requirements whose `applies_when` or `ap
 
 * An extending specification may add a condition to an inherited `EXTENSIBLE` or `REPLACEABLE` requirement. It cites the requirement, as for any extending requirement, and records why the requirement does not apply to software solutions outside the condition: "requirement 31 applies in this profile only to wallets that declare `vc`, because passes here are signed under a national scheme specified in requirement 12".
 * It may not add a condition to an `IMMUTABLE` requirement, just as it may not switch one off.
-* It may remove a condition from an inherited `EXTENSIBLE` requirement, or narrow the keys a condition names. Either one binds more software solutions, so it only tightens the base.
+* It may remove a condition from an inherited `EXTENSIBLE` requirement, add keys to `applies_when`, or take keys out of `applies_when_all`. Each of these binds more software solutions, so it only tightens the base.
 * A condition it adds names only keys and ids that the base specification or the extending specification declares, under rule 6.
 * An extending specification that narrows a variation point to some of its options (ARCH-ADR-6) makes the requirements conditional on the other options not applicable to every software solution under it. The compiler marks them so in the extending specification's views.
 
@@ -215,8 +235,8 @@ Changes are classified by the two promises of *Versioning and Change Documentati
 
 | Change | Release | Why |
 |---|---|---|
-| Add a condition to a published `REQUIRED` requirement | MAJOR | Solutions that do not meet the condition lose an obligation that dependents relied on |
-| Remove a condition from a published `REQUIRED` requirement | MAJOR | Solutions that did not meet the condition gain an obligation |
+| Add a condition to a published `REQUIRED` requirement | MAJOR | Software solutions that do not meet the condition lose an obligation that dependents relied on |
+| Remove a condition from a published `REQUIRED` requirement | MAJOR | Software solutions that did not meet the condition gain an obligation |
 | Change the keys or ids in a condition of a published `REQUIRED` requirement | MAJOR | Some software solutions gain an obligation, others lose one |
 | Publish a new `REQUIRED` requirement with a condition | MAJOR | As for any new `REQUIRED` requirement: software solutions that meet the condition gain an obligation |
 | Any of the above on a `RECOMMENDED` requirement | MINOR | Conformance is unaffected |
@@ -232,27 +252,25 @@ Changes are classified by the two promises of *Versioning and Change Documentati
 * Warn when an option has a key and nothing names it, in a condition or elsewhere.
 * Warn when a condition names an option of a conditional variation point without the condition of that variation point, as the requirement then also depends on it.
 
-### Consequences
+## Consequences of the decision
 
-* *Requirements* (`chapters/requirements.md`) gains a section *Conditional requirements* with the vocabulary, fields and rules above, and its *Common mistakes* adds conditions written in the statement. Its *Mutability* section notes that adding a condition in an extending specification is a scoped `INAPPLICABLE`.
-* *Functionalities and Extensions* (`chapters/functionalities_and_extensions.md`) and ARCH-ADR-7 point to this ADR for `applies_when`, in rule 5 and rule 6 respectively. *Other mechanisms, and when to use them instead* adds requirements shared by several extensions, and *Warning signs* adds an extension no product would claim on its own.
-* The requirement file template in *Structure of Specifications* and `bb-template`, and the publications compiler's requirements parser, gain `applies_when` and `applies_when_all`.
-* The compiler renders the condition next to each conditional requirement, and a view for each key.
-* *Versioning and Change Documentation* gains the table above under *Classifier changes*, and lists adding or removing a condition among the breaking changes.
-* The test harness and GovMarket evaluate conditions against the conformance declaration. Tests carry the requirement id and the condition, so that the harness can report a requirement as not applicable.
-
-### Confirmation
-
-Confirmed by the Architecture Committee following Architecture Working Group discussion. Implemented in `chapters/requirements.md`, in the template in `chapters/structure_of_specifications.md` and `bb-template`, and in the publications compiler's requirements parser. The Wallet Building Block 2.0 is the first specification to use it (`bb-wallet/research/2.0-requirements-reorganization-proposal.md`).
+* *Functionalities and Extensions* (`chapters/functionalities_and_extensions.md`) defines autonomous, allows a core that needs at least one extension, and says what to do with requirements that look conditional.
+* *Requirements* (`chapters/requirements.md`) lists a condition in the statement among the *Common mistakes*, and its rules for options follow the decision.
+* *Introductory Chapters* (`chapters/introductory_chapters.md`) asks for the explanation in the Technical Overview and the scope when a core needs an extension.
+* ARCH-ADR-6, rule 5 and ARCH-ADR-7, rules 3, 5 and 6 are amended.
+* The Wallet Building Block 2.0 is a core with extensions, of which a wallet claims at least one.
+* `bb-template` and the publications compiler do not gain `applies_when` or `applies_when_all`.
 
 ## Pros and Cons of the Approaches
 
 ### Approach 1: No new mechanism
 
-* Good, because nothing changes
-* Bad, because conditions remain prose that no tool can read, and GovMarket cannot tell "not applicable" from "failed"
-* Bad, because requirements that follow from a plain option have nowhere to go but `RECOMMENDED` or prose
-* Bad, because shared requirements are either duplicated across extensions or put in an extension no product would claim
+* Good, because nothing is added to the framework, and a specification stays easy to read
+* Good, because an unclaimed extension is already reported as not applicable, neither passed nor failed
+* Good, because each choice has a page of its own, for a buyer and an assessor
+* Bad, because a specification may be split into many extensions
+* Bad, because requirements that follow from one choice leave the functionality they would belong to by meaning
+* Bad, because some requirements that depend on a choice may not fit an extension; the Architecture Working Group judges these case by case
 
 ### Approach 2: Conditions on functionalities only
 
@@ -282,19 +300,27 @@ A functionality file may carry a condition in its front matter, and every requir
 * Bad, because negation lets a requirement depend on what a software solution does not declare, which changes meaning when a new option is published in a minor release
 * Bad, because the Wallet, the most varied specification so far, needs no more than "any of" and "all of"
 
+### Approach 5: Generic requirements
+
+* Good, because the specification has fewer requirements, and no conditions
+* Bad, because the conditions move into the tests, where a reader of the specification does not see them
+* Bad, because the requirement does not say what applies to each choice, so two assessors may test it differently
+
 ## Questions for the Architecture Working Group
 
-1. **`applies_when_all`.** The Wallet needs only "any of" so far. Is there a case for "all of", or should it be left out until a specification needs it?
-2. **Functionality-level conditions.** Should `applies_when` be allowed in a functionality's front matter, or only on requirements, so that every condition is read in one place?
-3. **Conditions on core requirements naming extensions.** ARCH-ADR-7, rule 6 allows a core requirement to apply only when an extension is claimed. Is that a requirement of the core or of the extension, for citation and for the extension's tests?
-4. **Implied conditions.** A requirement conditional on `mdoc` also depends on `vc`, since `mdoc` is an option of a variation point that applies only to `vc` wallets. Should the compiler require the condition to name `vc` too, or infer it?
-5. **Conditions added by extending specifications.** This ADR treats a condition added by an extending specification as a scoped `INAPPLICABLE`: allowed on `EXTENSIBLE` and `REPLACEABLE` requirements, with a recorded reason, and never on `IMMUTABLE` ones. Does the Architecture Working Group accept this, or should a partial switch-off need more than a full one, such as review by the Working Group that owns the base specification?
-6. **Options met by claiming an extension.** ARCH-ADR-6, rule 5 says that at least `min` options of each variation point in a core functionality have no `extension`, so that the core stands alone, and delegates the decision to this ADR. Is the rule confirmed, given that the core never depends on an extension (ARCH-ADR-7, rule 5)? Or may a software solution meet `min` in the core only by claiming an extension?
+Whether a core may need an extension is settled above. The first question below decides whether the others need an answer; they concern the mechanism only.
+
+1. **Need.** Is there a requirement that depends on a choice and cannot be written in an extension? Working Groups bring such cases to the Architecture Working Group.
+2. **`applies_when_all`.** The Wallet needs only "any of" so far. Is there a case for "all of", or should it be left out until a specification needs it?
+3. **Functionality-level conditions.** Should `applies_when` be allowed in a functionality's front matter, or only on requirements, so that every condition is read in one place?
+4. **Conditions on core requirements naming extensions.** Under rule 4 of the mechanism, a core requirement may apply only when an extension is claimed. Is that a requirement of the core or of the extension, for citation and for the extension's tests?
+5. **Implied conditions.** A requirement conditional on `mdoc` also depends on `vc`, since `mdoc` is an option of a variation point that applies only to `vc` wallets. Should the compiler require the condition to name `vc` too, or infer it?
+6. **Conditions added by extending specifications.** This ADR treats a condition added by an extending specification as a scoped `INAPPLICABLE`: allowed on `EXTENSIBLE` and `REPLACEABLE` requirements, with a recorded reason, and never on `IMMUTABLE` ones. Does the Architecture Working Group accept this, or should a partial switch-off need more than a full one, such as review by the Working Group that owns the base specification?
 
 ## More information
 
-* `chapters/requirements.md`, *Common mistakes*, *Classifiers* and *Conditional requirements*
-* `chapters/functionalities_and_extensions.md`, *Rules*, *Other mechanisms, and when to use them instead* and *Warning signs*
+* `chapters/requirements.md`, *Common mistakes*, *Classifiers* and *Options*
+* `chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*, *Options met through an extension* and *Requirements that look conditional*
 * `chapters/versioning_and_change_documentation.md`, *What the version promises* and *Classifier changes*
 * ARCH-ADR-6, *Model options*
 * ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*

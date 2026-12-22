@@ -63,4 +63,4 @@ Functionality A holds a variation point, requirement 30: the Example Building Bl
 | 30.2 | `kind-b` | Items of Kind B, from an imported file | The core alone |
 | 30.3 | `kind-p` | Items of Kind P, supplied by System P | Claiming Extension X |
 
-Requirement 31, also in Functionality A, applies only to software solutions that declare `kind-b`: the Example Building Block checks the signature of an item of Kind B before storing it (`chapters/requirements.md`, *Conditional requirements*; ARCH-ADR-9, proposed).
+Kind A and Kind B are plain options because their statements say everything about them. If each brought requirements of its own, such as checking the signature of an item of Kind B, each would be an extension too. The core would then need at least one extension, and the Example Building Block would still be autonomous (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*).

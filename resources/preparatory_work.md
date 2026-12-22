@@ -120,7 +120,7 @@ Turn the marked steps into the shape of the specification.
 | Functionality A | <Step 1> | `capability-a` | core |
 | | | | |
 
-Then sort the functionalities into the **core** and **extensions**: the core, which every conformant software solution needs, and extensions, which some legitimately lack (`chapters/functionalities_and_extensions.md`, *Deciding what is core and what is an extension*). The core becomes `modules/core/`, and each extension a folder in `modules/extensions/`, named after its id in kebab-case.
+Then sort the functionalities into the **core** and **extensions**: the core, which every conformant software solution needs, and extensions, which some legitimately lack (`chapters/functionalities_and_extensions.md`, *Deciding what is core and what is an extension*). The core becomes `modules/core/`, and each extension a folder in `modules/extensions/`, named after its id in kebab-case. Steps that apply only to software solutions that made a certain choice go into an extension as well (*Requirements that look conditional* in the same chapter).
 
 Check the result:
 
