@@ -3,7 +3,7 @@ title: Functionalities and Extensions
 ---
 
 {% hint style="info" %}
-This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), the options adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), and the capabilities proposed in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`), which has not yet been decided.
+This chapter describes the core and extensions adopted by the Architecture Working Group in ARCH-ADR-7 (`ADR/ARCH-ADR-7.md`), the options adopted in ARCH-ADR-6 (`ADR/ARCH-ADR-6.md`), and the capabilities adopted in ARCH-TDR-1 (`ADR/ARCH-TDR-1.md`).
 {% endhint %}
 
 A Building Block specification is organised by functionalities, and each functionality realises one or more capabilities. Functionalities are sorted into a **core**, which every conformant software solution meets, and **extensions**, which a software solution may claim in addition to the core. This chapter says what a capability, a functionality, the core and an extension are, how they are linked, and how a Working Group decides what goes where.
@@ -409,6 +409,6 @@ The abstract example in `resources/abstract_example.md` shows every rule of this
 - ARCH-ADR-6, *Model options*
 - ARCH-ADR-7, *Organise a specification's functionalities into a core and extensions*
 - ARCH-ADR-9 (proposed, not adopted for now), *Model conditional requirements*
-- ARCH-TDR-1 (proposed), *Declare capabilities and link functionalities to them*
+- ARCH-TDR-1, *Declare capabilities and link functionalities to them*
 - ISO/IEC/IEEE 29148:2018, *Systems and software engineering — Life cycle processes — Requirements engineering*
 - OGC 08-131r3, *The Specification Model — A Standard for Modular Specifications*, Open Geospatial Consortium, 2009

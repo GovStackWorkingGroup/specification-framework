@@ -8,7 +8,7 @@ references:
   - Keep a Changelog 1.1.0, Lacan, O. <https://keepachangelog.com/en/1.1.0/>
 ---
 
-> **Proposal for discussion with the Architecture Working Group.** This chapter sets out how a Working Group decides whether a release of its specification is a major, minor or patch release, and how it documents what changed. It builds on `requirements/use_semantic_versioning.md`, and departs from it in a few places, listed in [Departures from the current text](#departures-from-the-current-text). Where it depends on the requirement status model, it assumes Option 2 of ARCH-ADR-5. The questions the Working Group needs to settle are listed at the end.
+> **Proposal for discussion with the Architecture Working Group.** This chapter sets out how a Working Group decides whether a release of its specification is a major, minor or patch release, and how it documents what changed. It builds on `requirements/use_semantic_versioning.md`, and departs from it in a few places, listed in [Departures from the current text](#departures-from-the-current-text). Where it depends on the requirement status model, it follows ARCH-ADR-5. The questions the Working Group needs to settle are listed at the end.
 
 GovStack versions its specifications with [Semantic Versioning](https://semver.org/). A version number has three parts, `MAJOR.MINOR.PATCH`, and each part tells a reader something different about what changed since the last release. The number is only useful if every Working Group reads a change the same way. Two Working Groups that make the same change to their specifications should arrive at the same kind of release. This chapter gives the rules that make that possible.
 

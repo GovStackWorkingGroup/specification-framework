@@ -117,7 +117,7 @@ realises: [] # ids of capabilities declared in metadata.yml
 conformance: CORE # CORE, EXTENSION; must agree with the folder of the file
 extension: # id of the extension; only when conformance is EXTENSION
 requirements:
-  - id: '1'
+  - id: # the next free number, issued when the requirement is ACCEPTED; empty while DRAFT or CANDIDATE
     status: DRAFT # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
     level: RECOMMENDED # RECOMMENDED, REQUIRED; OPTION only for an option, under options
     observability: # OBSERVABLE, AUDITABLE
@@ -128,22 +128,23 @@ requirements:
     documentation: # conditions, constraints and, for AUDITABLE requirements, the evidence a vendor produces
     api_operation_id:
     test:
-  - id: '2' # a variation point: no interaction, api_operation_id or test
+  - id: '1' # a variation point: no interaction, api_operation_id or test
+    status: ACCEPTED
     level: REQUIRED
     statement: <the choice, and how many options a software solution meets>
     select:
       min: 1
     options:
-      - id: '2.1'
+      - id: '1.1'
         key: # only if the option is named elsewhere, such as in a conformance declaration
-        status: DRAFT
+        status: ACCEPTED
         level: OPTION
         observability:
         interaction: # optional
         statement: <one sentence>
         test:
-      - id: '2.2'
-        status: DRAFT
+      - id: '1.2'
+        status: ACCEPTED
         level: OPTION
         extension: # id of an extension, when the option is met by claiming it; then no interaction or test
         statement: <one sentence>

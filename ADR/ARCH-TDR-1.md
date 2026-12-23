@@ -1,7 +1,10 @@
 ---
 title: Declare capabilities and link functionalities to them
-status: proposed
+status: closed
 date: 2026-11-22
+updated:
+  - date: 2026-12-22
+    message: "Option 4 approved by the Architecture Working Group, as proposed."
 decision-makers:
   - Architecture Committee
 consulted:
@@ -38,7 +41,7 @@ An abstract Building Block (`resources/abstract_example.md`) shows the shape of 
 | Capability B | Functionality B, Functionality C | Functionality Y (Extension Y) |
 | Capability C | | Functionality X (Extension X) |
 
-The link is many-to-many. One capability needs several functionalities, and Functionality B serves two capabilities. A capability also crosses the line between the core and an extension, which ARCH-ADR-7 (proposed) draws per functionality.
+The link is many-to-many. One capability needs several functionalities, and Functionality B serves two capabilities. A capability also crosses the line between the core and an extension, which ARCH-ADR-7 draws per functionality.
 
 The *Description* is built on functionalities: the functionality map, the actor table ("reaches the Building Block through") and the interface table ("realised by") all assume a unit that an actor reaches through an interface. A capability, stated as an outcome, is not such a unit.
 
@@ -61,9 +64,9 @@ The *Description* is built on functionalities: the functionality map, the actor 
 
 ## Decision Outcome
 
-*To be completed by the Architecture Committee.*
+Chosen option: **Option 4**, declared capabilities, linked many-to-many. Approved by the Architecture Working Group as proposed.
 
-The author recommends **Option 4**. It is the only option that makes the link checkable without changing the unit of conformance, and without forcing capabilities into a shape decided by testing rather than by value. Option 2 was the starting point of this record; its costs are set out under *Pros and Cons of the Options*.
+It is the only option that makes the link checkable without changing the unit of conformance, and without forcing capabilities into a shape decided by testing rather than by value. Option 2 was the starting point of this record; its costs are set out under *Pros and Cons of the Options*.
 
 ### Vocabulary
 
