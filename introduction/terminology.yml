@@ -54,6 +54,16 @@ terms:
       - >-
         Not to be confused with `extends`, by which one specification inherits another.
 
+  - term: autonomous
+    definition: >-
+      said of a Building Block that needs no other Building Block to work
+    urn:
+    source: govstack:spec
+    notes:
+      - >-
+        An attribute of the Building Block as a whole, with its extensions. The core of an
+        autonomous Building Block may need at least one extension.
+
   - term: core functionality
     definition: >-
       a functionality whose `conformance` is `CORE`, and whose file sits in

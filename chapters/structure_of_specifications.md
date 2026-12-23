@@ -122,7 +122,7 @@ requirements:
     level: RECOMMENDED # RECOMMENDED, REQUIRED; OPTION only for an option, under options
     observability: # OBSERVABLE, AUDITABLE
     mutability: # IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE
-    interaction: # SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
+    interaction: # optional, left empty when not known: SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
     contract: # where the contract is defined, when it is defined elsewhere
     statement: <one sentence>
     documentation: # conditions, constraints and, for AUDITABLE requirements, the evidence a vendor produces
@@ -140,7 +140,7 @@ requirements:
         status: ACCEPTED
         level: OPTION
         observability:
-        interaction:
+        interaction: # optional
         statement: <one sentence>
         test:
       - id: '1.2'
