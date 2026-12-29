@@ -55,7 +55,7 @@ Maturity 1 is the baseline. Every specification reaches it before it is publishe
 | `introduction/references.md` | — |
 | `modules/core/introduction.md` | *What the core guarantees*, *Example use cases*, *Functionalities* with the functionality map |
 | `modules/extensions/<id>/introduction.md` (for each extension) | *Why choose this extension?*, *Example use cases*, *Functionalities* with the functionality map |
-| One functionality file per functionality, in the `functionalities/` folder of its module | Body: a description of the functionality and its workflows |
+| One functionality file per functionality, in the `functionalities/` folder of its module | Body: a description of the functionality |
 
 ## Fields and classifiers
 
@@ -169,7 +169,7 @@ A specification may contain the following at any maturity. They never decide its
 | `ADR/` | Decision records |
 | `assets/` | Images and other assets |
 | `introduction/scope.md` | *Relationships* |
-| Functionality file | Body: data structures. From maturity 2, the contract carries the schemas of the Service API |
+| Functionality file | Body: workflows and data structures. From maturity 2, the contract carries the schemas of the Service API |
 | `resources/tests/` | Test scenarios for `RECOMMENDED` requirements |
 | `resources/skills.md` | — |
 
