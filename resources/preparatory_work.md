@@ -25,7 +25,7 @@ Fill in the tables as the conversations happen, and keep this document with the 
 
 ## Reading order and writing order
 
-Readers meet the introductory chapters (`chapters/introductory_chapters.md`) in the order Purpose, Scope, Technical Overview. Purpose and Scope are for the wider public, and a non-technical reader can stop before the Technical Overview without missing anything they need.
+Readers meet the introductory chapters ([Purpose, Scope and Technical Overview](../modules/extensions/normative/functionalities/purpose-scope-and-technical-overview.md)) in the order Purpose, Scope, Technical Overview. Purpose and Scope are for the wider public, and a non-technical reader can stop before the Technical Overview without missing anything they need.
 
 Authors write in a different order. Write the Purpose first, then the Technical Overview, and the Scope last, because almost every statement in the scope is derived from one of the other two:
 
@@ -120,7 +120,7 @@ Turn the marked steps into the shape of the specification.
 | Functionality A | <Step 1> | `capability-a` | core |
 | | | | |
 
-Then sort the functionalities into the **core** and **extensions**: the core, which every conformant software solution needs, and extensions, which some legitimately lack (`chapters/functionalities_and_extensions.md`, *Deciding what is core and what is an extension*). The core becomes `modules/core/`, and each extension a folder in `modules/extensions/`, named after its id in kebab-case. Steps that apply only to software solutions that made a certain choice go into an extension as well (*Requirements that look conditional* in the same chapter).
+Then sort the functionalities into the **core** and **extensions**: the core, which every conformant software solution needs, and extensions, which some legitimately lack ([Modules and Functionalities, *Deciding what is core and what is an extension*](../modules/extensions/normative/functionalities/modules-and-functionalities.md#deciding-what-is-core-and-what-is-an-extension)). The core becomes `modules/core/`, and each extension a folder in `modules/extensions/`, named after its id in kebab-case. Steps that apply only to software solutions that made a certain choice go into an extension as well (*Requirements that look conditional* in the same chapter).
 
 Check the result:
 
@@ -130,7 +130,7 @@ Check the result:
 
 Then answer the question the Purpose must answer: **what would go wrong if every government and vendor built this component to their own design?** If the answer is weak, revisit whether this needs to be a GovStack specification at all.
 
-**Answer:** <!-- Interoperability, replaceability, choice or assurance; see chapters/introductory_chapters.md. -->
+**Answer:** <!-- Interoperability, replaceability, choice or assurance; see the page Building Block Purpose, section Value. -->
 
 # 5. Actors and interfaces
 
@@ -164,7 +164,7 @@ Building Block specifications are technical. Legal and organisational matters be
 
 # 7. Scope statement
 
-Draft the scope from sections 4 to 6, using the skeleton in `chapters/introductory_chapters.md` and the table in *Reading order and writing order*. It should answer "what does this document cover, and what does it leave to others", and a reader should be able to settle a scope question by reading it.
+Draft the scope from sections 4 to 6, using the skeleton in [Purpose, Scope and Technical Overview, *Scope*](../modules/extensions/normative/functionalities/purpose-scope-and-technical-overview.md#scope) and the table in *Reading order and writing order*. It should answer "what does this document cover, and what does it leave to others", and a reader should be able to settle a scope question by reading it.
 
 <!-- Draft here. -->
 

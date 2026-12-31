@@ -2,23 +2,22 @@
 
 All notable changes to the GovStack Specification Framework are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), as the chapter *Versioning and Change Documentation* requires of every GovStack specification. No version has been released yet: `metadata.yml` lists `1.0-draft`, so every change merged so far is collected under `Unreleased`.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), as the page *Versions and Changes* requires of every GovStack specification. No version has been released yet: `metadata.yml` lists `1.0-draft`, so every change merged so far is collected under `Unreleased`.
 
 ## [Unreleased]
 
 ### Added
 
-- The rules of GovStack publications as requirements, in `modules/`: a core that every publication follows, and one extension per type of publication. The GovStack compiler reads its rules from them. They are all `DRAFT`, so a failure is a warning until they are published. ([ARCH-ADR-10](ADR/ARCH-ADR-10.md), proposed)
-- Chapter *Compiling Publications*, moved from the GovStack Process. It has a new section, *Rulesets*, in place of the compilation profiles and the common checks, and describes `modules/` in place of `requirements/`.
-- Chapter *Structure of Specifications*: the repository outline of a specification, with its compilation, introduction, module and functionality files and the table of contents.
-- Chapter *Introductory Chapters*: guidance for writing the Purpose, Scope, Technical Overview, Terminology and References of a specification, ordered for non-technical readers, with checks before publication. (#6)
-- Chapter *Functionalities and Extensions*: how a specification declares capabilities, groups its functionalities into a core and extensions, and how a software solution states a conformance claim. (#1, #12)
-- Chapter *Requirements*: what a requirement is, how to write its statement, its unique identifier, its classifiers (level, status, observability, mutability), its optional interaction type and its front matter. (#1, #13)
-- Chapter *Versioning and Change Documentation*: semantic versioning for specifications, how to decide the release type, how to manage breaking changes, and the changelog, migration notes, decision records and release metadata that document a release. (#1)
-- Layout of functionalities in `modules/core/` and `modules/extensions/<id>/`, each with an `introduction.md` and a `functionalities/` folder. An extension is declared in the front matter of its `introduction.md`, with a kebab-case `id` equal to its folder name and a lifecycle `status`; only a `PUBLISHED` extension can be claimed. The chapters also define how extension and requirement statuses combine and which release type publishing, deprecating or reinstating an extension takes. (#12, [ARCH-ADR-7](ADR/ARCH-ADR-7.md))
+- The rules of GovStack publications as requirements, in `modules/`: a core that every publication follows, the extension `publication` for those that state no requirements, and the extension `normative` for specifications. The types of publication are options, which follow from the `urn`. The GovStack compiler reads its rules from them. They are all `DRAFT`, so a failure is a warning until they are published. ([ARCH-ADR-10](ADR/ARCH-ADR-10.md), proposed)
+- The explanation of each rule, on the page that states it. The framework has no chapters.
+  - In the core: what a publication repository contains, its metadata, authors and table of contents, and how a version is compiled and released. This was the chapter *Compiling Publications* of the GovStack Process.
+  - In `normative`: how to write the Purpose, Scope and Technical Overview; modules, extensions, capabilities and functionalities; requirements, their classifiers and identifiers, options and interaction types; versions and changes. (#1, #6, #12, #13)
+- `introduction/purpose.md`, `scope.md` and `technical_overview.md`, in place of `overview.md`. The Technical Overview says which rules apply to a publication and where to find them.
+- `resources/open_questions.md`: the questions on requirements and versioning that the Architecture Working Group has yet to settle.
+- Layout of functionalities in `modules/core/` and `modules/extensions/<id>/`, each with an `introduction.md` and a `functionalities/` folder. An extension is declared in the front matter of its `introduction.md`, with a kebab-case `id` equal to its folder name and a lifecycle `status`; only a `PUBLISHED` extension can be claimed. The framework also defines how extension and requirement statuses combine and which release type publishing, deprecating or reinstating an extension takes. (#12, [ARCH-ADR-7](ADR/ARCH-ADR-7.md))
 - Terminology in `introduction/terminology.yml`, including software, core, extension, core functionality, extension functionality, module and conformance declaration. (#1, #12)
-- Options: a variation point is a requirement a software solution meets by meeting at least `min` of its options, which are nested beneath it with level `OPTION` and ids such as 30.1. An option may be met by claiming an extension, and a core may need at least one extension this way. *Requirements* describes how to write them, and *Versioning and Change Documentation* how changes to them are released. (#2, [ARCH-ADR-6](ADR/ARCH-ADR-6.md))
-- `resources/abstract_example.md`: an abstract Example Building Block that every example in the chapters, resources and ADRs now uses. (#12)
+- Options: a variation point is a requirement a software solution meets by meeting at least `min` of its options, which are nested beneath it with level `OPTION` and ids such as 30.1. An option may be met by claiming an extension, and a core may need at least one extension this way. *Requirements* describes how to write them, and *Versions and Changes* how changes to them are released. (#2, [ARCH-ADR-6](ADR/ARCH-ADR-6.md))
+- `resources/abstract_example.md`: an abstract Example Building Block that every example in the modules, resources and ADRs now uses. (#12)
 - `resources/preparatory_work.md`: a reworked guide to the work to do before drafting a specification.
 - Architecture decision records:
   - [ARCH-ADR-5](ADR/ARCH-ADR-5.md) (closed): separate a requirement's obligation level from its lifecycle status.

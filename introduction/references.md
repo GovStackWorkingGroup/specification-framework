@@ -31,6 +31,8 @@ title: References
 - International Organization for Standardization and International Electrotechnical Commission. *ISO/IEC Directives, Part 2: Principles and Rules for the Structure and Drafting of ISO and IEC Documents*. 9th ed. Geneva: ISO, 2021. <https://www.iso.org/sites/directives/current/part2/index.xhtml>.
 - International Organization for Standardization and International Electrotechnical Commission. *ISO/IEC Directives, Part 2: Rules for the Structure and Drafting of International Standards*. 6th ed. Geneva: ISO, 2011.
 - Lacan, Olivier. "Keep a Changelog." Version 1.1.0. <https://keepachangelog.com/en/1.1.0/>.
+- Open Geospatial Consortium. *The Specification Model — A Standard for Modular Specifications*. OGC 08-131r3. Open Geospatial Consortium, 2009.
+- Preston-Werner, Tom. "Semantic Versioning." Version 2.0.0. <https://semver.org/spec/v2.0.0.html>.
 
 ## Writing style
 
