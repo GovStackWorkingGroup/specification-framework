@@ -1,10 +1,20 @@
 ---
 name: GovStack Specification Framework
-abstract: GovStack Core Specification on writing specifications and requirements.
+abstract: The rules every GovStack publication follows, written as requirements that the GovStack compiler checks, and how to write specifications and requirements.
 url: https://specs.govstack.global/specification-framework
 repository: https://github.com/GovStackWorkingGroup/specification-framework
 urn: govstack:spec
 owner_group: govstack:team:technical-committee
+capabilities:
+  - id: publication-compilation
+    title: Publication Compilation
+    description: Every GovStack publication can be checked, rendered and cited by the same tools, whatever its type and whoever wrote it.
+  - id: requirement-verifiability
+    title: Requirement Verifiability
+    description: Everyone who reads a requirement reaches the same conclusion about whether it is met.
+  - id: reader-orientation
+    title: Reader Orientation
+    description: A reader finds what a publication is about, who wrote it and what it asks for, without reading all of it.
 versions:
   - version: 1.0-draft.1
     url_suffix: /specification-framework/1.0-draft

@@ -1,31 +1,94 @@
 ---
-title: Introductory Chapters
+title: "Purpose, Scope and Technical Overview"
+description: |
+  A reader finds out why a specification exists, what conforms to it and how it is divided, before reading any requirement.
+realises: [reader-orientation]
+conformance: EXTENSION
+extension: normative
+requirements:
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: OBSERVABLE
+    mutability: EXTENSIBLE
+    statement: "The specification introduces its subject in `purpose.md`, `scope.md` and `technical_overview.md`, in this order."
+    documentation:
+    test:
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: AUDITABLE
+    mutability: EXTENSIBLE
+    statement: "The specification states no requirement in its introduction."
+    documentation: "Evidence: the review of the Working Group."
+    test:
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: AUDITABLE
+    mutability: EXTENSIBLE
+    statement: "The specification names in its purpose the capabilities it declares, with the same titles."
+    documentation: "Evidence: the capabilities named in `purpose.md` and those declared in `metadata.yml`."
+    test:
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: AUDITABLE
+    mutability: EXTENSIBLE
+    statement: "The specification names in its scope the owner of every item it does not cover."
+    documentation: "Evidence: the section *Not covered* of `scope.md`."
+    test:
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: AUDITABLE
+    mutability: EXTENSIBLE
+    statement: "The specification lists every module in its technical overview, with the title of the module."
+    documentation: "Evidence: the table of modules in `technical_overview.md` and the introductions in `modules/`."
+    test:
 ---
 
-The `introduction/` directory of a Building Block specification opens the publication. It contains the following files:
+Every specification opens with the same three files. This page explains how to write them for a Building Block. The Cross-Functional Requirements and the Specification Framework use the same files for their own subject.
 
-| File | Answers |
+The `introduction/` directory opens the specification. It tells a reader why the Building Block exists, what this document covers, and what a conformant software solution is. Each kind of content has its own file, so that a reader looking for the scope of a specification always finds it in the same place.
+
+| File | Holds |
 |---|---|
-|`purpose.md`|Why the Building Block exists|
-| `scope.md` | What **this document** covers, and what it leaves to others |
-| `technical_overview.md` | Why the specification is divided into a core and these extensions, what each is suited to, and what a conformance claim looks like |
-|`terminology.yml`| A selection of terms that help explain key concepts on the Specification |
-| `references.md` | List of sources the Working Group used as reference material for the specification. |
+| `purpose.md` | The value the Building Block provides, the capabilities it offers, and its place in the Digital Service Systems and reference architectures it operates in |
+| `scope.md` | What this document specifies, where the boundary of the Building Block sits and what conforms to it, what it extends, what it covers, and what it does not cover, with the owner of each excluded item |
+| `technical_overview.md` | The market assessment that led to the core and extensions, one table of the modules, what a conformance claim looks like, and how the core and extensions divide the capabilities |
+| `terminology.yml` | Terms used in a non-obvious sense, and terms shared with adjacent specifications |
+| `references.md` | Every external document the specification depends on |
 
-The `purpose.md` and the `scope.md` files are directed at a non-technical audience, specially decision-makers aiming to understand what a Specification does for them. The `technical_overview.md` file is directed at technical audiences, specially teams building or implementing a solution that fits the specification scope, for them to understand the core and the extensions available and choose the ones to meet. The introduction of the core and of each extension, in `modules/`, then describes its functionalities, actors and interfaces.
+Readers meet the files in the order Purpose, Scope, Technical Overview. `purpose.md` and `scope.md` are written for a wide, non-technical audience such as decision-makers and buyers; `technical_overview.md` is written for teams that build, implement or assess a solution, and comes last so that other readers can stop before it. Authors usually write the Technical Overview before the Scope, because the scope is derived from it. The modules named in the Technical Overview are the folders in `modules/`, with the same titles.
 
-While the files are read in that order, the Working Groups often need to prepare them on a different one. For example, the scope is derived from the purpose and the technical overview, so it is written last. For this, see [Reading order and writing order](../resources/preparatory_work.md#reading-order-and-writing-order) in the Preparatory Work guide.
+While the files are read in that order, the Working Groups often need to prepare them on a different one. For example, the scope is derived from the purpose and the technical overview, so it is written last. For this, see [Reading order and writing order](../../../../resources/preparatory_work.md#reading-order-and-writing-order) in the Preparatory Work guide.
 
-Below you will find explanations for each file, with examples. The examples describe an abstract Building Block, the Example Building Block, whose capabilities, extensions, functionalities and roles are placeholders listed in `resources/abstract_example.md`. Replace them with the names of your own Building Block.
+The examples on this page describe an abstract Building Block, the Example Building Block, whose capabilities, extensions, functionalities and roles are placeholders listed in `resources/abstract_example.md`. Replace them with the names of your own Building Block.
 
+## Checks before publication
 
-# Purpose
+- [ ] The Purpose names at least one capability, and the capabilities it names are those declared in `metadata.yml`, with the same titles
+- [ ] Every capability is realised by at least one functionality, and every functionality realises at least one capability. The **Realises** column of each module's *Functionalities* table matches the `realises` field of each file
+- [ ] A capability realised only by extension functionalities is said to be so in the Purpose
+- [ ] The scope states what the Building Block is and where its boundary sits
+- [ ] The Market assessment says what was surveyed and why it led to the core and extensions listed
+- [ ] Every module in the Technical Overview has a folder in `modules/`, with the same title in the front matter of its `introduction.md`, and the same requirements
+- [ ] Every functionality listed in a module's introduction has a file in that module's `functionalities/` folder, with the same name, and every file there is listed
+- [ ] The Technical Overview says what the core provides. If the core needs at least one extension, the Technical Overview or the scope says so and why, with links to the extensions
+- [ ] Every extension has at least one `REQUIRED` requirement, and appears in the conformance statement and in **Covered** in `scope.md`
+- [ ] When a module's introduction has actor and interface tables, every actor in its functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table
+- [ ] When an interface table is present, every interface is realised by at least one requirement of the module
+- [ ] Every actor outside the boundary, and every functionality placed elsewhere, appears in **Not covered** with an owner
+- [ ] None of the three files contains a requirement, a product name or a vendor name
+
+## Purpose
 
 The `purpose.md` file is the first presentation of a Specification. It explains why this Building Block exists, the value it provides and the larger systems it interacts with.
 
 Authors should think of it as Building Block pitch for a general audience. A reader who finishes the Purpose should know whether the Building Block addresses their need. The suggested subsections are as follows:
 
-## Value
+### Value
 
 State the problem the Building Block solves, for whom, and what changes when it exists. Name the capabilities it provides as outcomes.
 
@@ -53,7 +116,7 @@ Guidance:
 
 - Name each capability with a **noun phrase**: "Document Findability", not "Finds documents"
 - A capability states **what**, never **how**. Name no product, vendor, protocol or technology
-- Declare each capability in `metadata.yml`, under `capabilities`, with the title used here (see `chapters/functionalities_and_extensions.md`, *Capabilities*)
+- Declare each capability in `metadata.yml`, under `capabilities`, with the title used here (see [Modules and Functionalities, *Capabilities*](modules-and-functionalities.md#capabilities))
 - Every capability must be realised by at least one functionality, through the functionality's `realises` field. A capability nothing realises is either aspirational or misplaced
 - When a capability is realised only by an extension, say so. A reader must not assume that every conformant software 
 provides it
@@ -74,7 +137,7 @@ A common specification matters here because <the interoperability, replaceabilit
 assurance argument>.
 ```
 
-## Place in larger systems
+### Place in larger systems
 
 A Building Block is never the whole system. It is a component of a **Digital Service System**, and its value appears only when it works with other components. This section places the Building Block in the systems it operates in.
 
@@ -110,11 +173,11 @@ flowchart LR
 
 When the Building Block performs a role in more than one Domain Reference Architecture, draw one diagram per reference architecture rather than merging them.
 
-# Scope
+## Scope
 
 The scope specifies the boundary of the specification: what this document specifies, what conforms to it, and what it leaves to other parts of the process, whether they are other Building Blocks or not.
 
-## Subject and applicability
+### Subject and applicability
 
 Say what the document specifies, where the boundary of the Building Block sits, and what conforms to it, in the present tense and as statements of fact.
 
@@ -141,7 +204,7 @@ extensions, and meets every requirement of each extension it claims:
 - <Extension>: <what it adds>. Requires <other extension>, if any.
 ```
 
-When the core needs at least one extension (`chapters/functionalities_and_extensions.md`, *Autonomous Building Blocks*), say so here instead, with the reason, and link to each extension:
+When the core needs at least one extension ([Modules and Functionalities, *Autonomous Building Blocks*](modules-and-functionalities.md#autonomous-building-blocks)), say so here instead, with the reason, and link to each extension:
 
 ```markdown
 A conformant software solution meets the core of this document, and claims at least one of these extensions:
@@ -152,7 +215,7 @@ A conformant software solution meets the core of this document, and claims at le
 They are extensions, and not part of the core, because <reason>.
 ```
 
-## Relationships
+### Relationships
 
 State what the specification extends, and the reference architectures in which it performs a role.
 
@@ -165,7 +228,7 @@ The <name> Building Block performs the <role> role in <Domain Reference Architec
 
 The extension of the cross-functional requirements applies whether or not it is stated, but stating it costs one line and saves every reader from wondering.
 
-## Covered
+### Covered
 
 One entry per functionality, with the aspect of it that this document treats. Add the interfaces whose contract this document defines, if the functionality list does not already make them obvious. Group the entries under the core and each extension, in the order of the *Core and extensions* table of the Technical Overview.
 
@@ -191,7 +254,7 @@ Name each variation point with its options in the entry of its functionality, so
 
 An obligation towards a role that sits in an extension is **Covered**, under that extension. Only the counterpart's behaviour is **Not covered**.
 
-## Not covered
+### Not covered
 
 Every excluded item names its owner. A bare list of exclusions describes gaps; an owner for each turns it into a boundary.
 
@@ -218,17 +281,17 @@ Record five kinds of item:
 
 Include an item only if a competent reader could plausibly have looked for it here. Listing things nobody expected reads as uncertainty. Do not list cross-functional concerns as excluded: they are inherited, and in force through the extension.
 
-## Ownership
+### Ownership
 
 Name the Working Group that owns the specification, and where change requests go.
 
-# Technical Overview
+## Technical Overview
 
 The `technical_overview.md` file identifies what a conformant software solution is, before the requirements say what it must do. It is written for teams building, implementing or assessing a software solution, and it assumes the reader has read the Purpose and the Scope.
 
-It explains the core and extensions as a whole. What belongs to one module, such as its functionalities, its functionality map, its actors and its interfaces, is in that module's `introduction.md` (`chapters/functionalities_and_extensions.md`, *The introduction of a module*), and is not repeated here. The file has two sections: *Market assessment* and *Core and extensions*.
+It explains the core and extensions as a whole. What belongs to one module, such as its functionalities, its functionality map, its actors and its interfaces, is in that module's `introduction.md` ([Modules and Functionalities, *The introduction of a module*](modules-and-functionalities.md#the-introduction-of-a-module)), and is not repeated here. The file has two sections: *Market assessment* and *Core and extensions*.
 
-## Market assessment
+### Market assessment
 
 Explain what the Working Group surveyed before choosing the functionalities, and how the survey led to the core and extensions. A reader who finishes this section knows why the specification asks for these functionalities and not others, and why they are grouped as they are.
 
@@ -242,7 +305,7 @@ The material comes from the *Groundwork reading* of the preparatory work (`resou
 
 Keep it short: one to four paragraphs, and a table of the kinds of system surveyed when there are more than a few. It sits directly before *Core and extensions*, which it justifies.
 
-## Core and extensions
+### Core and extensions
 
 List the core and the extensions in one table, the core first. The core has its folder in `modules/core/`, and each extension in `modules/extensions/<id>/`. The names here match the `title` in the front matter of each module's `introduction.md`. Link each module to its introduction.
 
@@ -262,7 +325,7 @@ Guidance:
 - Explain **why each extension is not core**: some conformant products legitimately lack it, it is an obligation towards a domain role that not every deployment has, it depends on infrastructure that not every deployment has, or it follows from a choice and brings requirements of its own. When an extension serves a role, name the role and the Domain Reference Architecture that describes it
 - A specification with only a core says so in one sentence, and skips the rest of this section
 
-When a core functionality has a **variation point** (`chapters/requirements.md`, *Options*), say what the choice is, list its options, and mark the options that are met by claiming an extension. A reader should see whether a software solution can meet the choice within the core, or has to claim an extension for it.
+When a core functionality has a **variation point** ([Requirements, *Options*](requirements.md#options)), say what the choice is, list its options, and mark the options that are met by claiming an extension. A reader should see whether a software solution can meet the choice within the core, or has to claim an extension for it.
 
 | Functionality | Choice | Options | Met through an extension |
 |---|---|---|---|
@@ -270,7 +333,7 @@ When a core functionality has a **variation point** (`chapters/requirements.md`,
 
 Add a small diagram of the extensions and how they depend on each other, when there are more than two. The functionality maps are in the modules' introductions.
 
-### What a conformance claim looks like
+#### What a conformance claim looks like
 
 Show, for the kinds of system from the *Market assessment*, which extensions each would claim, and which would fail the core and why. A buyer reads this to know what to ask for; a vendor reads it to know what to claim.
 
@@ -284,7 +347,7 @@ Show, for the kinds of system from the *Market assessment*, which extensions eac
 
 Name kinds of system, never products. Cite the requirement a system fails on when it fails the core because of one.
 
-### How the core and extensions divide the capabilities
+#### How the core and extensions divide the capabilities
 
 Show which functionalities of which module realise each capability from the *Value* section of the Purpose. The table follows from the `realises` field of every functionality file.
 
@@ -295,83 +358,3 @@ Show which functionalities of which module realise each capability from the *Val
 | Capability C | | Functionality X | |
 
 Then, where a capability spans several modules, say in a sentence what a software solution that claims the extension provides beyond the core. Name the capabilities that only extensions provide; the Purpose must say so too.
-
-# Checks before publication
-
-- [ ] The Purpose names at least one capability, and the capabilities it names are those declared in `metadata.yml`, with the same titles
-- [ ] Every capability is realised by at least one functionality, and every functionality realises at least one capability. The **Realises** column of each module's *Functionalities* table matches the `realises` field of each file
-- [ ] A capability realised only by extension functionalities is said to be so in the Purpose
-- [ ] The scope states what the Building Block is and where its boundary sits
-- [ ] The Market assessment says what was surveyed and why it led to the core and extensions listed
-- [ ] Every module in the Technical Overview has a folder in `modules/`, with the same title in the front matter of its `introduction.md`, and the same requirements
-- [ ] Every functionality listed in a module's introduction has a file in that module's `functionalities/` folder, with the same name, and every file there is listed
-- [ ] The Technical Overview says what the core provides. If the core needs at least one extension, the Technical Overview or the scope says so and why, with links to the extensions
-- [ ] Every extension has at least one `REQUIRED` requirement, and appears in the conformance statement and in **Covered** in `scope.md`
-- [ ] When a module's introduction has actor and interface tables, every actor in its functionality map appears in the actor table, and every arrow crossing the boundary appears in the interface table
-- [ ] When an interface table is present, every interface is realised by at least one requirement of the module
-- [ ] Every actor outside the boundary, and every functionality placed elsewhere, appears in **Not covered** with an owner
-- [ ] None of the three files contains a requirement, a product name or a vendor name
-
-# Terminology
-
-The `terminology.yml` file lists the terms this specification uses in a sense a reader might not assume, and the terms it shares with adjacent publications. It is not meant as a comprehensive glossary of the domain, but only as a reference for either key terms, or terms that a reader could misread due to competing definitions elsewhere.
-
-How to choose terms, write definitions, take a definition from another publication or propose a term to the GovStack common terminology is covered in GovStack Terminologies `govstack:terminology`. You can find guidance on how to collect the candidate terms during the preparatory work ([Terminology](../resources/preparatory_work.md#8-terminology)). This section only describes the file.
-
-The file holds one list, `terms`, with one entry for each term. The format is the one set in GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, so that every GovStack publication writes its terms the same way and the compiler reads them all:
-
-```yaml
-terms:
-  - term: role b
-    definition: >-
-      <definition, following the rules in GovStack Terminologies>
-    urn:
-    source: govstack:ra:example
-    notes:
-      - >-
-        <a clarification, such as a concept it is not to be confused with>
-```
-
-| Field | Required | Holds |
-|---|---|---|
-| `term` | Yes | The preferred term, written exactly as the specification uses it |
-| `abbreviation` | No | The abbreviated form, where the specification uses one |
-| `definition` | Yes | The definition, following the rules in GovStack Terminologies |
-| `urn` | Yes, may be empty | The identifier of the term. Leave it empty: the form of term identifiers is not yet defined |
-| `origin` | No | `adopted` if the definition is quoted unchanged from `source`, `adapted` if it is based on `source` and modified, `govstack` if GovStack wrote it. Omitted, it is `govstack` |
-| `source` | No; yes if `origin` is `adopted` or `adapted` | The identifier of the publication that defines the term, such as this specification or `govstack:ra:example`, or a citation of the document the definition is taken from |
-| `notes` | No | Notes to entry: clarifications about the term, never a continuation of the definition |
-| `related` | No | Other terms of the same file that a reader should look at too |
-
-A note clarifies how the term is used: a concept it is not to be confused with, a synonym to avoid, or how an adapted definition differs from its source. It does not complete the definition. If a definition needs a second sentence to be understood, the second sentence belongs in the definition, or the definition should be rewritten. GovStack Terminologies, *Structure of a Term entry*, *Note to entry*, gives the rule.
-
-Actor names, role names and functionality names are the terms most often shared with other publications. Where a Domain Reference Architecture or another specification already defines a term, point to it through `source` rather than defining it again.
-
-# References
-
-The `references.md` file lists every external document the specification depends on, and the documents it points readers to. Its content comes from the *Groundwork reading* of the preparatory work ([Groundwork reading](../resources/preparatory_work.md#2-groundwork-reading)): list the sources marked **Adopt** or **Reference** there. Sources marked **Contrast** informed the work without being used, and belong in the *Market assessment* rather than here.
-
-The file is plain Markdown: a `title` in the front matter, a second-level heading for each group of sources, and one bullet per source. Group the sources by topic when there are more than a few, and sort them alphabetically within each group. Write each entry as a bibliography entry in the style of the *Chicago Manual of Style*.
-
-```markdown
----
-title: References
----
-
-## <Topic of the domain>
-
-- GovStack. *<Title of a GovStack publication>*. Version <x.y>. govstack:<publication identifier>.
-- <Standards body>. *<Title of the standard>*. <Reference and edition>. <Place>: <Publisher>, <year>.
-- <Organisation>. *<Title of an online document>*. <Status>, <year>. <URL>.
-
-## Requirements engineering
-
-- International Organization for Standardization, International Electrotechnical Commission, and Institute of Electrical and Electronics Engineers. *Systems and Software Engineering — Life Cycle Processes — Requirements Engineering*. ISO/IEC/IEEE 29148:2018. Geneva: ISO, 2018.
-```
-
-Guidance:
-
-- Cite a GovStack publication by its publication identifier, such as `govstack:spec:bb:example`, so that the reference resolves however the publication is hosted
-- Give the version or edition of a document that changes over time. A requirement that depends on a standard depends on a particular edition of it
-- Give a URL when the document is freely available online
-- Do not list the cross-functional requirements or the GovStack Architecture only because every specification inherits them. List them when the text cites them

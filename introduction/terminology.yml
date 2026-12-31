@@ -78,6 +78,15 @@ terms:
     urn:
     source: govstack:spec
 
+  - term: ruleset
+    definition: >-
+      the requirements of the Specification Framework that one GovStack publication follows: those
+      of its core, of the extension for the type of the publication, and of every extension that
+      extension requires
+    urn:
+    source: govstack:spec
+    related: [module, extension]
+
   - term: module
     definition: >-
       the core, or one extension, of a GovStack specification, as laid out in a folder under

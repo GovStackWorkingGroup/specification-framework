@@ -2,17 +2,29 @@
 toc:
   introduction:
     - foreword.md
-    - overview.md
-    - scope.md # to update references to terminology as a document
+    - purpose.md
+    - scope.md
+    - technical_overview.md
     - terminology.yml # to complete table
     - references.md # to update format
-  chapters:
-    - structure_of_specifications.md
-    - introductory_chapters.md
-    - functionalities_and_extensions.md
-    - requirements.md
-    - versioning_and_change_documentation.md
+  modules:
+    - core:
+        - introduction.md
+        - functionalities/repository-and-compilation.md
+        - functionalities/metadata-and-authors.md
+        - functionalities/pages.md
+        - functionalities/terms-and-references.md
+    - extensions/publication:
+        - introduction.md
+        - functionalities/chapters.md
+    - extensions/normative:
+        - introduction.md
+        - functionalities/purpose-scope-and-technical-overview.md
+        - functionalities/modules-and-functionalities.md
+        - functionalities/requirements.md
+        - functionalities/versions-and-changes.md
   resources:
     - preparatory_work.md
     - requirements_template.md
     - abstract_example.md
+    - open_questions.md
