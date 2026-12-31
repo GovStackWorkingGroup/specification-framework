@@ -49,7 +49,7 @@ Proposed option: **Option 2**.
 6. The `test` field of a requirement lists the compiler checks that verify it. A requirement with no check is reported as not checked.
 7. A failed check is an error only if its requirement is `REQUIRED` and `PUBLISHED`. Every other failure is a warning.
 8. The compiler carries a copy of one version of the framework, and checks the framework with that copy.
-9. *Compiling Publications* moves from the GovStack Process to the framework. The GovStack Process keeps the types of publication, the namespaces, the publication tracks, *Writing Pages* and GovStack Records.
+9. *Compiling Publications* moves from the GovStack Process to the framework. The GovStack Process keeps the types of publication, the namespaces, the publication tracks, *Writing Pages* and the GovStack Index.
 
 ### Consequences
 
