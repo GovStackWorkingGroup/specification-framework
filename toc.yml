@@ -7,11 +7,54 @@ toc:
     - terminology.yml # to complete table
     - references.md # to update format
   chapters:
+    - compiling_publications.md
     - structure_of_specifications.md
     - introductory_chapters.md
     - functionalities_and_extensions.md
     - requirements.md
     - versioning_and_change_documentation.md
+  modules:
+    - core:
+        - introduction.md
+        - functionalities/repository-layout.md
+        - functionalities/publication-identifier.md
+        - functionalities/publication-metadata.md
+        - functionalities/publication-versions.md
+        - functionalities/authors.md
+        - functionalities/table-of-contents.md
+        - functionalities/pages.md
+        - functionalities/tags.md
+        - functionalities/terms.md
+    - extensions/specification:
+        - introduction.md
+        - functionalities/modules.md
+        - functionalities/extension-declarations.md
+        - functionalities/functionalities.md
+        - functionalities/requirements.md
+        - functionalities/options.md
+        - functionalities/requirement-identifiers.md
+    - extensions/specification-framework:
+        - introduction.md
+        - functionalities/rulesets.md
+    - extensions/cross-functional-requirements:
+        - introduction.md
+        - functionalities/shared-requirements.md
+    - extensions/building-block:
+        - introduction.md
+        - functionalities/building-block-introduction.md
+        - functionalities/building-block-requirements.md
+    - extensions/ra:
+        - introduction.md
+        - functionalities/informative-architecture.md
+    - extensions/guides:
+        - introduction.md
+        - functionalities/informative-guidance.md
+    - extensions/terminologies:
+        - introduction.md
+        - functionalities/term-collections.md
+    - extensions/process:
+        - introduction.md
+        - functionalities/governance-chapters.md
   resources:
     - preparatory_work.md
     - requirements_template.md

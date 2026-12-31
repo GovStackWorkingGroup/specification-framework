@@ -8,6 +8,10 @@ This chapter describes the core and extensions adopted by the Architecture Worki
 
 A Building Block specification is organised by functionalities, and each functionality realises one or more capabilities. Functionalities are sorted into a **core**, which every conformant software solution meets, and **extensions**, which a software solution may claim in addition to the core. This chapter says what a capability, a functionality, the core and an extension are, how they are linked, and how a Working Group decides what goes where.
 
+{% hint style="info" %}
+This publication uses the same structure for its own rules. Its extensions are the types of GovStack publication, and a publication does not choose which to claim: the extension of its type applies to it (`chapters/compiling_publications.md`, *Rulesets*).
+{% endhint %}
+
 # Capabilities
 
 A capability is an outcome the Building Block makes possible for its beneficiaries: "Document Findability", "Payment Settlement", "Long-term Preservation". Capabilities are named in the *Purpose*, for a reader deciding whether the Building Block is relevant to them (`chapters/introductory_chapters.md`, *Value*).

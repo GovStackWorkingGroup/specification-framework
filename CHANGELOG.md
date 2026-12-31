@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The rules of GovStack publications as requirements, in `modules/`: a core that every publication follows, and one extension per type of publication. The GovStack compiler reads its rules from them. They are all `DRAFT`, so a failure is a warning until they are published. ([ARCH-ADR-10](ADR/ARCH-ADR-10.md), proposed)
+- Chapter *Compiling Publications*, moved from the GovStack Process. It has a new section, *Rulesets*, in place of the compilation profiles and the common checks, and describes `modules/` in place of `requirements/`.
 - Chapter *Structure of Specifications*: the repository outline of a specification, with its compilation, introduction, module and functionality files and the table of contents.
 - Chapter *Introductory Chapters*: guidance for writing the Purpose, Scope, Technical Overview, Terminology and References of a specification, ordered for non-technical readers, with checks before publication. (#6)
 - Chapter *Functionalities and Extensions*: how a specification declares capabilities, groups its functionalities into a core and extensions, and how a software solution states a conformance claim. (#1, #12)
@@ -31,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The framework applies to every GovStack publication, not only to specifications. Reference architectures, guides, terminologies and the GovStack Process follow it in their form. ([ARCH-ADR-10](ADR/ARCH-ADR-10.md), proposed)
 - Autonomous now means that a Building Block needs no other Building Block to work, not that its core conforms without extensions. A core may need at least one extension, and the specification says why. Requirements that look conditional go into an extension, or to the Architecture Working Group. (#14, [ARCH-ADR-9](ADR/ARCH-ADR-9.md))
 - The framework now says "software solution" everywhere it said "solution", and "Building Block software" where it said "system under test", so that readers who are not technical are not left guessing. (#5)
 - References are formatted in the Chicago Manual of Style. (#6)

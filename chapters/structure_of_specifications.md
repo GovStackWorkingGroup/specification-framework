@@ -7,6 +7,8 @@ references:
   - ISO/IEC/IEEE 29148:2018(E) Systems and software engineering — Life cycle processes — Requirements engineering, International Organization for Standardization, International Electrotechnical Commission, 2018.
 ---
 
+This chapter describes publications that state requirements. What every GovStack publication has in common is described in `chapters/compiling_publications.md`.
+
 ## Repository outline
 
 The structure of GovStack Specifications is based off the Software Requirements Specification instrument outlined at ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering. It takes the sections as a starting point and discards everything related to specific implementations. The minimum structure is as follows:
@@ -44,7 +46,7 @@ treeView-beta
 
 ## Compilation files
 
-metadata.yml, authors.yml and toc.yml are files necessary for the compilation of a specification. Further explanation can be read at `govstack:process` on its Compiling Specifications chapter.
+metadata.yml, authors.yml and toc.yml are files necessary for the compilation of a specification. Every GovStack publication has them. They are described in `chapters/compiling_publications.md`.
 
 A specification declares its capabilities in metadata.yml, under `capabilities`. Its extensions are not declared in metadata.yml: each is declared in the front matter of its own `introduction.md` (see *Module files* below, and `chapters/functionalities_and_extensions.md`).
 

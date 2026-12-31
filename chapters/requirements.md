@@ -19,6 +19,8 @@ A requirement is a single, verifiable statement of something the Building Block 
 
 Each requirement belongs to exactly one functionality, and lives in that functionality's file in the `functionalities/` folder of its module, the core or an extension (`chapters/structure_of_specifications.md`, *Functionality files*). Requirements every Building Block shares, such as transport security or structured logging, are cross-functional requirements. They live in `govstack:spec:cfr` and are inherited, not restated.
 
+The requirements of this publication and of the Cross-Functional Requirements have other subjects. The subject of a requirement of the Specification Framework is a GovStack publication, which is submitted for assessment to the GovStack compiler and to its reviewers. The rest of this chapter applies to it in the same way (`chapters/compiling_publications.md`, *Rulesets*).
+
 # Writing the statement
 
 ## Structure
@@ -355,6 +357,8 @@ requirements:
     api_operation_id:
     test:
 ```
+
+`test` is the path of a test under `resources/`. In the Specification Framework it is a list of the compiler checks that verify the requirement, such as `[toc_parser#req-3]`, because the compiler is what assesses a publication.
 
 # Questions for the Architecture Working Group
 

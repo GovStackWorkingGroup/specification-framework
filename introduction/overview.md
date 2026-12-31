@@ -6,11 +6,11 @@ GovStack Specifications are publications that identify in a complete, precise an
 
 | Class | Asserts requirements about | Examples |
 |---|---|---|
-| `govstack:spec` | specifications | this publication |
+| `govstack:spec` | publications | this publication: the rules every GovStack publication follows, whatever its type |
 | `govstack:spec:cfr` | software | Cross-Functional Requirements: protocol interoperability and the minimum practices interoperability is built upon |
 | `govstack:spec:bb:*` | software | Building Block Specifications: cross-functional interoperability for common technology components, prioritising replaceability of the minimum and essential characteristics across compliant implementations |
 
-This publication sits at `govstack:spec` and holds the rules every GovStack specification follows, together with the machine-readable requirements and conformance artifacts that verify them. Rules particular to one specification type are chapters of this publication rather than separate publications.
+This publication sits at `govstack:spec` and holds the rules every GovStack publication follows, together with the machine-readable requirements and conformance artifacts that verify them. It is organised like the specifications it describes. Its core, in `modules/core/`, holds what every publication has in common. The rules particular to one type of publication are an extension, in `modules/extensions/`: Building Block specifications, the Cross-Functional Requirements, reference architectures, guides, terminologies and the GovStack Process each have one. The GovStack compiler reads its rules from these requirements (`chapters/compiling_publications.md`, *Rulesets*).
 
 More information can be found at the chapters of [GovStack Interoperability](govstack:ra:architecture#govstack-interoperability), at [Building Block Approach](govstack:ra:architecture#building-block-approach) of the core GovStack Architecture.  
 
@@ -20,7 +20,7 @@ Requirements are an essential part of GovStacks' value proposition. They allow a
 
 This publication describes how to build a GovStack Specification whose requirements are well formed: unambiguous enough that a reader can tell what conformance demands, and structured enough that a tool can check it. A requirement that cannot be verified against either a software solution or a specification document does not belong in a GovStack publication.
 
-Because this publication governs every GovStack specification, it governs itself. `govstack:spec` conforms to `govstack:spec`. ISO/IEC Directives Part 2 has the same property, for the same reason: a document setting out how normative documents are written is itself a normative document.
+Because this publication governs every GovStack publication, it governs itself. `govstack:spec` conforms to `govstack:spec`: to its core, and to the extension it has for itself. ISO/IEC Directives Part 2 has the same property, for the same reason: a document setting out how normative documents are written is itself a normative document.
 
 ## Footnotes
 [^spec-definition]: from ./terminology#specification and originally from ./references#SEVOCAB
