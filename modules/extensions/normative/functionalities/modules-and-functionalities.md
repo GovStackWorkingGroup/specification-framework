@@ -13,7 +13,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification keeps its requirements in `modules/`."
     documentation:
-    test: resources/tests/modules-and-functionalities/requirements_in_modules.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/requirements_in_modules.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -21,7 +21,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has `modules/` as its only body, and no `chapters/`."
     documentation:
-    test: resources/tests/modules-and-functionalities/modules_as_the_only_body.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/modules_as_the_only_body.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -29,7 +29,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification does not keep its requirements in the earlier folder `requirements/`."
     documentation:
-    test: resources/tests/modules-and-functionalities/earlier_requirements_folder.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/earlier_requirements_folder.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -37,7 +37,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has a core in `modules/core/`, and no other folder or file beside it than `extensions/`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/only_core_and_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -45,7 +45,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification keeps in `modules/extensions/` one folder per extension and nothing else."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/only_folders_of_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -53,7 +53,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names every extension folder in `kebab-case`, and none of them `core`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/names_of_extension_folders.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -61,7 +61,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has at least one functionality in every module."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/functionalities_in_every_module.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -69,7 +69,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification introduces every module in an `introduction.md`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/introduction_of_every_module.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -77,7 +77,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification keeps every functionality directly in the `functionalities/` folder of its module."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/functionalities_in_their_folder.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -85,7 +85,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names every functionality file in `kebab-case`."
     documentation:
-    test: resources/tests/modules-and-functionalities/names_of_functionality_files.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/names_of_functionality_files.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -93,7 +93,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists every module in `toc.yml` once, by its folder."
     documentation:
-    test: resources/tests/modules-and-functionalities/modules_listed_once.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/modules_listed_once.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -101,7 +101,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists the core first in `toc.yml`."
     documentation:
-    test: resources/tests/modules-and-functionalities/core_listed_first.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/core_listed_first.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -109,7 +109,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists the introduction of a module as its first page."
     documentation:
-    test: resources/tests/modules-and-functionalities/introduction_of_a_module_first.py
+    test: resources/tests/extensions/normative/modules-and-functionalities/introduction_of_a_module_first.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -117,7 +117,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every extension an `id`, a `title` and a `description`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/fields_of_an_extension.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -125,7 +125,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every extension an `id` that is the name of its folder."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/extension_ids.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -133,7 +133,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every extension a title of its own."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/titles_of_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -141,7 +141,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every extension a `status` from the lifecycle of an extension."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/status_of_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -149,7 +149,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names in `requires` only other extensions of its own, without cycles."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/required_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -157,7 +157,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has no published extension that requires an extension that is not published."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/published_extensions_require_published_ones.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -165,7 +165,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives the `role` of an extension, when it has one, as text, and its `reference_architecture` as a `govstack:ra:` identifier."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/role_and_reference_architecture.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -173,7 +173,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification declares its core with a `title` and a `description` only."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/fields_of_the_core.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -181,7 +181,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification declares extensions nowhere other than in their introductions."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/extensions_declared_in_introductions.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -189,7 +189,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has a published requirement in every published extension."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/published_extensions_have_requirements.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -197,7 +197,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification links every functionality to at least one capability it declares."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/capabilities_of_a_functionality.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -205,7 +205,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification realises every capability it declares in at least one functionality."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/realised_capabilities.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -213,7 +213,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every functionality a `title` and a list of `requirements`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/fields_of_a_functionality.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -221,7 +221,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every functionality a title of its own."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/titles_of_functionalities.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -229,7 +229,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification describes every functionality in its `description`."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/descriptions_of_functionalities.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -237,7 +237,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every functionality a `conformance` and an `extension` that agree with the folder of its file."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/modules-and-functionalities/module_of_a_functionality.py
   - id:
     status: DRAFT
     level: REQUIRED

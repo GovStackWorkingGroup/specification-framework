@@ -12,7 +12,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication writes every term entry in the machine-readable form set by Crafting GovStack Terminologies."
     documentation:
-    test:
+    test: resources/tests/core/terms-and-references/term_entries.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -20,7 +20,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication writes `references.yml` as a map from the names of groups to lists of references."
     documentation:
-    test: resources/tests/terms-and-references/references_file.py
+    test: resources/tests/core/terms-and-references/references_file.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -28,7 +28,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has no empty group in `references.yml`."
     documentation:
-    test: resources/tests/terms-and-references/groups_of_references.py
+    test: resources/tests/core/terms-and-references/groups_of_references.py
 ---
 
 This page describes two files of `introduction/`: `terminology.yml` and `references.md`.

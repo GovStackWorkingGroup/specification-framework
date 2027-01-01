@@ -1,7 +1,9 @@
 ---
 toc:
   introduction:
-    - overview.md
+    - purpose.md
+    - scope.md
+    - technical_overview.md
     - terminology.yml
     - references.yml
   modules:

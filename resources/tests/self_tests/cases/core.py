@@ -1,48 +1,26 @@
-"""What each test has to find, or not, when one thing changes in a valid publication.
+"""The cases of the tests in `core/`."""
 
-A case is a publication, its changes, and the result. A change names a file, and gives its new
-content, None to remove it, or a pair of texts to replace the first by the second. `tag` and `name`
-are given to the tests as options.
-"""
-
-BB, GUIDE, RA = "building-block", "guide", "reference-architecture"
-MET, NOT_MET, NOT_RUN = "met", "not met", "not run"
-LAST = "    - guide.md\n"  # the last entry of toc.yml
-
-
-def metadata(old, new):
-    return BB, {"metadata.yml": (old, new)}, NOT_MET
-
-
-def authors(old, new):
-    return BB, {"authors.yml": (old, new)}, NOT_MET
-
-
-def listed(entry):
-    """An entry added at the end of toc.yml."""
-    return BB, {"toc.yml": (LAST, f"{LAST}    - {entry}\n")}, NOT_MET
-
-
-def toc(introduction="[overview.md]", body="[first_chapter.md]", resources="[guide.md]"):
-    text = f"toc:\n  introduction: {introduction}\n  chapters: {body}\n  resources: {resources}\n"
-    return GUIDE, {"toc.yml": text}, NOT_MET
-
-
-def page(body, result=NOT_MET, **files):
-    return BB, {"introduction/overview.md": f"---\ntitle: Overview\n---\n{body}\n"} | files, result
-
-
-TAB = '{% tab title="A" %}\nx\n{% endtab %}\n'
-STEP = "{% step %}\nx\n{% endstep %}\n"
-HINT = "{% hint %}\nx\n{% endhint %}\n"
-CODEOWNERS, WORKFLOW = ".github/CODEOWNERS", ".github/workflows/compile.yml"
-A_FILE = "modules/core/functionalities/functionality-a.md"
-REFERENCES = "introduction/references.yml"
-MODULES = "  modules:\n    - core:\n"
-EXTENSION = "modules/extensions/extension-a/introduction.md"
+from .changes import (
+    BB,
+    CODEOWNERS,
+    HINT,
+    MET,
+    NOT_MET,
+    NOT_RUN,
+    REFERENCES,
+    STEP,
+    TAB,
+    TERMS,
+    WORKFLOW,
+    authors,
+    listed,
+    metadata,
+    page,
+    toc,
+)
 
 CASES = {
-    "repository-and-compilation": {
+    "core/repository-and-compilation": {
         "required_files": [
             (BB, {name: None}, NOT_MET) for name in ("metadata.yml", "authors.yml", "toc.yml")
         ],
@@ -96,7 +74,7 @@ CASES = {
         ],
         "release_tag": [(BB, {"tag": "v9.9.9"}, NOT_MET), (BB, {}, NOT_RUN)],
     },
-    "metadata-and-authors": {
+    "core/metadata-and-authors": {
         "metadata_file": [
             (BB, {"metadata.yml": "name: [\n"}, NOT_MET),
             (BB, {"metadata.yml": "- name\n"}, NOT_MET),
@@ -154,7 +132,7 @@ CASES = {
         "unknown_author_keys": [authors("url:\n", "email:\n")],
         "roles": [authors("[Author]", "[Boss]")],
     },
-    "pages": {
+    "core/pages": {
         "encoding": [(BB, {"resources/guide.md": b"# Gu\xefde\n"}, NOT_MET)],
         "front_matter": [
             (BB, {"resources/guide.md": "---\ntitle: G\n# Guide\n"}, NOT_MET),
@@ -201,74 +179,31 @@ CASES = {
         "embeds": [page('{% embed url="http://example.org" %}')],
         "includes": [
             page('{% include "/toc.yml" %}'),
-            page('{% include "/introduction/overview.md" %}'),
+            page('{% include "/introduction/purpose.md" %}'),
         ],
         "included_pages": [page('{% include "/resources/guide.md" %}')],
     },
-    "terms-and-references": {
+    "core/terms-and-references": {
         "references_file": [(BB, {REFERENCES: "- RFC 2119\n"}, NOT_MET)],
         "groups_of_references": [
             (BB, {REFERENCES: "Standards:\n"}, NOT_MET),
             (BB, {REFERENCES: "a: [\n"}, NOT_RUN),
         ],
-    },
-    "modules-and-functionalities": {
-        "requirements_in_modules": [(BB, {"requirements/a.md": "# A\n"}, NOT_MET)],
-        "modules_as_the_only_body": [
-            (
-                BB,
-                {"toc.yml": ("  modules:\n", "  chapters: [a.md]\n  modules:\n")}
-                | {"chapters/a.md": "# A\n"},
-                NOT_MET,
+        "term_entries": [
+            (BB, {TERMS: f"terms:\n  - {entry}\n"}, NOT_MET)
+            for entry in (
+                "{term: A}",
+                "{term: A, definition: B, origin: copied}",
+                "{term: A, definition: B, origin: adopted}",
+                "{term: A, definition: B, origin: adapted, source: C}",
+                "{term: A, definition: B, related: [C]}",
+                "{term: A (B), definition: C}",
             )
-        ],
-        "earlier_requirements_folder": [
-            (
-                BB,
-                {"modules/core/introduction.md": None, A_FILE: None, "requirements/a.md": "# A\n"},
-                NOT_MET,
-            )
-        ],
-        "names_of_functionality_files": [
-            (BB, {"modules/core/functionalities/Second_One.md": ""}, NOT_MET)
-        ],
-        "modules_listed_once": [
-            (BB, {EXTENSION: "# A\n"}, NOT_MET),
-            (BB, {"toc.yml": (MODULES, "  modules:\n    - loose.md\n    - core:\n")}, NOT_MET),
-            (BB, {"toc.yml": (MODULES, "  modules:\n    - other: [a.md]\n    - core:\n")}, NOT_MET),
-        ],
-        "core_listed_first": [
-            (
-                BB,
-                {
-                    EXTENSION: "# A\n",
-                    "toc.yml": (
-                        MODULES,
-                        "  modules:\n    - extensions/extension-a: [introduction.md]\n"
-                        "    - core:\n",
-                    ),
-                },
-                NOT_MET,
-            )
-        ],
-        "introduction_of_a_module_first": [
-            (BB, {"toc.yml": ("        - introduction.md\n", "")}, NOT_MET)
-        ],
-    },
-    "chapters": {
-        "body_in_chapters": [
-            (GUIDE, {"chapters/first_chapter.md": None, "chapters/last_chapter.md": None}, NOT_MET)
-        ],
-        "no_capabilities": [
-            (GUIDE, {"metadata.yml": ("versions:\n", "capabilities: []\nversions:\n")}, NOT_MET)
-        ],
-        "no_requirements": [
-            (GUIDE, {"resources/guide.md": "---\ntitle: G\nrequirements: []\n---\n"}, NOT_MET)
-        ],
-        "obligation_words": [
-            (RA, {"chapters/first_chapter.md": "# First\n\nIt MUST work.\n"}, NOT_MET),
-            (RA, {"chapters/first_chapter.md": "# First\n\nIt works.\n"}, MET),
-            (GUIDE, {}, NOT_RUN),
+        ]
+        + [
+            (BB, {TERMS: "- A\n"}, NOT_MET),
+            (BB, {TERMS: "terms:\n" + "  - {term: A, definition: B}\n" * 2}, NOT_MET),
+            (BB, {TERMS: "terms:\n  - {term: A, definition: B}\n"}, MET),
         ],
     },
 }

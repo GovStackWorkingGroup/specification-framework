@@ -16,7 +16,8 @@ The tests only read the publication. Add `--tag v1.0.0` to test a release, `--re
 
 | Path | Holds |
 |---|---|
-| `<functionality>/<name>.py` | The test of one requirement, which names this file in its `test` field |
+| `core/<functionality>/<name>.py` | The test of one requirement of the core, which names this file in its `test` field |
+| `extensions/<extension>/<functionality>/<name>.py` | The same, for a requirement of an extension |
 | `publication/` | The code that reads a publication, which the tests share. It makes no findings of its own, except on text that cannot be read |
 | `run.py` | Runs the tests that apply to the type of a publication |
 | `suite.yml` | How to run the tests, for a test harness |
@@ -38,7 +39,7 @@ def test(publication):
 
 - A test does not decide how serious a finding is. That follows from the `level` and `status` of the requirement.
 - A test that cannot tell raises `NotRun` with the reason, for example because `toc.yml` cannot be read.
-- Add a case to `self_tests/cases.py` that the test has to find. Run the cases with `uv run --no-project --with pytest --with ruamel.yaml --with markdown-it-py pytest resources/tests/self_tests`.
+- Add a case to `self_tests/cases/` that the test has to find. Run the cases with `uv run --no-project --with pytest --with ruamel.yaml --with markdown-it-py pytest resources/tests/self_tests`.
 
 ## Results
 

@@ -1,4 +1,4 @@
-"""Every test, on the cases in cases.py."""
+"""Every test, on the cases in cases/."""
 
 import shutil
 import sys
@@ -75,8 +75,8 @@ def test_the_examples_meet_every_requirement(name, tmp_path):
 def test_every_test_belongs_to_one_requirement():
     files = [
         str(path.relative_to(run.ROOT))
-        for page in CASES
-        for path in (HERE.parent / page).glob("*.py")
+        for folder in ("core", "extensions")
+        for path in (HERE.parent / folder).rglob("*.py")
     ]
     named = []
     for page in (run.ROOT / "modules").rglob("functionalities/*.md"):
@@ -89,4 +89,6 @@ def test_every_test_has_a_case_it_must_find():
     for page, tests in CASES.items():
         assert set(tests) == {path.stem for path in (HERE.parent / page).glob("*.py")}
         for name, cases in tests.items():
-            assert NOT_MET in [result for _, _, result in cases], name
+            # This one needs the last released version to find anything, and says so.
+            wanted = NOT_RUN if name == "published_requirements_of_extensions" else NOT_MET
+            assert wanted in [result for _, _, result in cases], name

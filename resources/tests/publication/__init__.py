@@ -8,6 +8,7 @@ from .finding import Finding, NotRun
 from .namespaces import NORMATIVE, replacement_of, type_of
 from .pages import Page
 from .repository import Repository
+from .specification import Specification
 from .toc import Toc
 from .yamlio import YamlError, YList, YMap, load
 
@@ -119,6 +120,10 @@ class Publication(Repository):
                 except UnicodeDecodeError:
                     continue  # the test on encoding reports it
         return pages
+
+    @cached_property
+    def specification(self) -> Specification:
+        return Specification(self)
 
     def is_functionality(self, path: str) -> bool:
         return bool(FUNCTIONALITY.fullmatch(path))
