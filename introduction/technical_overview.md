@@ -87,10 +87,14 @@ A requirement binds only when it is published, for a publication as for a softwa
 
 The compiler reads its rules from the requirements in `modules/`, so a rule is written once, and is the same for the people who write publications and for the tool that checks them.
 
-**How a rule is checked.** The `test` field of a requirement names the checks of the compiler that
-verify it, such as `toc_parser#req-3`. What each check does is described in the
-`publications-compiler` repository. The compiler reports a requirement that it cannot check yet, or
-that a person has to judge, as not checked. It never reports it as met.
+**How a rule is checked.** The `test` field of a requirement names its test, a file in
+`resources/tests/` that examines a publication and reports where it does not meet the requirement.
+The tests do not depend on the compiler or on a test harness, and `resources/tests/README.md` says
+how to run them. A requirement that has no test yet, or that a person has to judge, is reported as
+not run. It is never reported as met.
+
+So far only *Repository and Compilation* has tests. On the other pages, `test` still names checks of
+the compiler, such as `page_parser#req-3`, until they are moved here.
 
 **Which version of the rules.** Each release of the compiler carries a copy of one version of this
 publication. A change to a rule takes effect in a publication when the compiler that carries it is
