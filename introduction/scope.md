@@ -52,7 +52,7 @@ This document extends no other. Its rules on pages follow the GovStack Process, 
 | How a specification fits a systems architecture | `govstack:ra:architecture`, in [Interoperability Architecture](govstack:ra:architecture#interoperability-architecture) |
 | Requirements that every Building Block shares | `govstack:spec:cfr` |
 | The content of each specification | The Working Group that owns it |
-| How the compiler carries out its checks | The `publications-compiler` repository |
+| How the compiler runs the tests, and compiles and releases a publication | The `publications-compiler` repository |
 
 ## Ownership
 

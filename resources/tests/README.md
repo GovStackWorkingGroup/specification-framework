@@ -10,14 +10,14 @@ With [uv](https://docs.astral.sh/uv/) installed, from the root of this repositor
 uv run resources/tests/run.py ../bb-wallet
 ```
 
-The tests only read the publication. Add `--tag v1.0.0` to test a release, and `--format json` for results that a program can read.
+The tests only read the publication. Add `--tag v1.0.0` to test a release, `--repository <owner>/<name>` to compare the `repository` field with the repository it is in, and `--format json` for results that a program can read.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
 | `<functionality>/<name>.py` | The test of one requirement, which names this file in its `test` field |
-| `publication/` | The code that reads a publication, which the tests share |
+| `publication/` | The code that reads a publication, which the tests share. It makes no findings of its own, except on text that cannot be read |
 | `run.py` | Runs the tests that apply to the type of a publication |
 | `suite.yml` | How to run the tests, for a test harness |
 | `self_tests/` | Tests of the tests, on small example publications |
@@ -38,7 +38,7 @@ def test(publication):
 
 - A test does not decide how serious a finding is. That follows from the `level` and `status` of the requirement.
 - A test that cannot tell raises `NotRun` with the reason, for example because `toc.yml` cannot be read.
-- Add a case to `self_tests/` that the test has to find. Run them with `uv run --with pytest --with ruamel.yaml pytest resources/tests/self_tests`.
+- Add a case to `self_tests/cases.py` that the test has to find. Run the cases with `uv run --no-project --with pytest --with ruamel.yaml --with markdown-it-py pytest resources/tests/self_tests`.
 
 ## Results
 

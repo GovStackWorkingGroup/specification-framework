@@ -81,7 +81,7 @@ class Toc:
         title, pages = subsection.title, subsection.pages
         if section not in ("chapters", "modules") or not isinstance(pages, YList):
             return
-        if section == "modules" and not self._is_module(title):
+        if section == "modules" and not self.is_module(title):
             return
         folder = f"modules/{title}" if section == "modules" else section
         for page, at in zip(pages, pages.lines, strict=True):
@@ -90,7 +90,7 @@ class Toc:
             else:
                 self.entries.append(Entry(section, folder, page, at))
 
-    def _is_module(self, title: object) -> bool:
+    def is_module(self, title: object) -> bool:
         return title == "core" or (
             isinstance(title, str)
             and title.count("/") == 1
@@ -98,6 +98,16 @@ class Toc:
             and ".." not in title
             and f"modules/{title}" in self.repository.folders
         )
+
+    @property
+    def modules(self) -> list[Subsection]:
+        """The modules a specification lists."""
+        return [item for item in self.subsections if item.section == "modules" and item.keys == 1]
+
+    @property
+    def listed(self) -> set[str]:
+        """The files it lists by name."""
+        return {entry.path for entry in self.pages if not entry.is_folder}
 
     @property
     def pages(self) -> list[Entry]:

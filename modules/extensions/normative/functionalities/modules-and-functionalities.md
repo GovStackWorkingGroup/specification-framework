@@ -13,8 +13,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification keeps its requirements in `modules/`."
     documentation:
-    test:
-      - repository_layout#req-18
+    test: resources/tests/modules-and-functionalities/requirements_in_modules.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -22,8 +21,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification has `modules/` as its only body, and no `chapters/`."
     documentation:
-    test:
-      - repository_layout#req-5
+    test: resources/tests/modules-and-functionalities/modules_as_the_only_body.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -31,8 +29,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification does not keep its requirements in the earlier folder `requirements/`."
     documentation:
-    test:
-      - repository_layout#req-19
+    test: resources/tests/modules-and-functionalities/earlier_requirements_folder.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -41,7 +38,6 @@ requirements:
     statement: "The specification has a core in `modules/core/`, and no other folder or file beside it than `extensions/`."
     documentation:
     test:
-      - modules_parser#req-2
   - id:
     status: DRAFT
     level: REQUIRED
@@ -50,7 +46,6 @@ requirements:
     statement: "The specification keeps in `modules/extensions/` one folder per extension and nothing else."
     documentation:
     test:
-      - modules_parser#req-3
   - id:
     status: DRAFT
     level: REQUIRED
@@ -59,7 +54,6 @@ requirements:
     statement: "The specification names every extension folder in `kebab-case`, and none of them `core`."
     documentation:
     test:
-      - modules_parser#req-4
   - id:
     status: DRAFT
     level: REQUIRED
@@ -68,7 +62,6 @@ requirements:
     statement: "The specification has at least one functionality in every module."
     documentation:
     test:
-      - modules_parser#req-5
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -77,7 +70,6 @@ requirements:
     statement: "The specification introduces every module in an `introduction.md`."
     documentation:
     test:
-      - modules_parser#req-6
   - id:
     status: DRAFT
     level: REQUIRED
@@ -86,7 +78,6 @@ requirements:
     statement: "The specification keeps every functionality directly in the `functionalities/` folder of its module."
     documentation:
     test:
-      - modules_parser#req-7
   - id:
     status: DRAFT
     level: REQUIRED
@@ -94,8 +85,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names every functionality file in `kebab-case`."
     documentation:
-    test:
-      - repository_layout#req-20
+    test: resources/tests/modules-and-functionalities/names_of_functionality_files.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -103,10 +93,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists every module in `toc.yml` once, by its folder."
     documentation:
-    test:
-      - toc_parser#req-28
-      - toc_parser#req-29
-      - toc_parser#req-33
+    test: resources/tests/modules-and-functionalities/modules_listed_once.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -114,8 +101,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists the core first in `toc.yml`."
     documentation:
-    test:
-      - toc_parser#req-31
+    test: resources/tests/modules-and-functionalities/core_listed_first.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -123,8 +109,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists the introduction of a module as its first page."
     documentation:
-    test:
-      - toc_parser#req-32
+    test: resources/tests/modules-and-functionalities/introduction_of_a_module_first.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -133,7 +118,6 @@ requirements:
     statement: "The specification gives every extension an `id`, a `title` and a `description`."
     documentation:
     test:
-      - modules_parser#req-8
   - id:
     status: DRAFT
     level: REQUIRED
@@ -142,7 +126,6 @@ requirements:
     statement: "The specification gives every extension an `id` that is the name of its folder."
     documentation:
     test:
-      - modules_parser#req-19
   - id:
     status: DRAFT
     level: REQUIRED
@@ -151,7 +134,6 @@ requirements:
     statement: "The specification gives every extension a title of its own."
     documentation:
     test:
-      - modules_parser#req-10
   - id:
     status: DRAFT
     level: REQUIRED
@@ -160,7 +142,6 @@ requirements:
     statement: "The specification gives every extension a `status` from the lifecycle of an extension."
     documentation:
     test:
-      - modules_parser#req-20
   - id:
     status: DRAFT
     level: REQUIRED
@@ -169,7 +150,6 @@ requirements:
     statement: "The specification names in `requires` only other extensions of its own, without cycles."
     documentation:
     test:
-      - modules_parser#req-13
   - id:
     status: DRAFT
     level: REQUIRED
@@ -178,7 +158,6 @@ requirements:
     statement: "The specification has no published extension that requires an extension that is not published."
     documentation:
     test:
-      - modules_parser#req-22
   - id:
     status: DRAFT
     level: REQUIRED
@@ -187,8 +166,6 @@ requirements:
     statement: "The specification gives the `role` of an extension, when it has one, as text, and its `reference_architecture` as a `govstack:ra:` identifier."
     documentation:
     test:
-      - modules_parser#req-11
-      - modules_parser#req-12
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -197,7 +174,6 @@ requirements:
     statement: "The specification declares its core with a `title` and a `description` only."
     documentation:
     test:
-      - modules_parser#req-9
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -206,8 +182,6 @@ requirements:
     statement: "The specification declares extensions nowhere other than in their introductions."
     documentation:
     test:
-      - modules_parser#req-16
-      - modules_parser#req-17
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -216,7 +190,6 @@ requirements:
     statement: "The specification has a published requirement in every published extension."
     documentation:
     test:
-      - modules_parser#req-23
   - id:
     status: DRAFT
     level: REQUIRED
@@ -225,8 +198,6 @@ requirements:
     statement: "The specification links every functionality to at least one capability it declares."
     documentation:
     test:
-      - requirements_parser#req-23
-      - requirements_parser#req-24
   - id:
     status: DRAFT
     level: REQUIRED
@@ -235,7 +206,6 @@ requirements:
     statement: "The specification realises every capability it declares in at least one functionality."
     documentation:
     test:
-      - requirements_parser#req-25
   - id:
     status: DRAFT
     level: REQUIRED
@@ -244,7 +214,6 @@ requirements:
     statement: "The specification gives every functionality a `title` and a list of `requirements`."
     documentation:
     test:
-      - requirements_parser#req-1
   - id:
     status: DRAFT
     level: REQUIRED
@@ -253,7 +222,6 @@ requirements:
     statement: "The specification gives every functionality a title of its own."
     documentation:
     test:
-      - requirements_parser#req-4
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -262,7 +230,6 @@ requirements:
     statement: "The specification describes every functionality in its `description`."
     documentation:
     test:
-      - requirements_parser#req-22
   - id:
     status: DRAFT
     level: REQUIRED
@@ -271,11 +238,6 @@ requirements:
     statement: "The specification gives every functionality a `conformance` and an `extension` that agree with the folder of its file."
     documentation:
     test:
-      - requirements_parser#req-67
-      - requirements_parser#req-68
-      - requirements_parser#req-69
-      - modules_parser#req-14
-      - modules_parser#req-15
   - id:
     status: DRAFT
     level: REQUIRED

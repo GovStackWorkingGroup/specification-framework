@@ -13,8 +13,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication keeps its body in `chapters/`."
     documentation:
-    test:
-      - repository_layout#req-4
+    test: resources/tests/chapters/body_in_chapters.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -22,8 +21,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication declares no capabilities in `metadata.yml`."
     documentation:
-    test:
-      - metadata_parser#req-31
+    test: resources/tests/chapters/no_capabilities.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -31,17 +29,15 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has no `requirements` in the front matter of a page."
     documentation:
-    test:
-      - profiles#req-9
+    test: resources/tests/chapters/no_requirements.py
   - id:
     status: DRAFT
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The publication uses an obligation word in capitals only to bind GovStack bodies or the authors of publications."
-    documentation: "The compiler checks reference architectures, which bind neither."
-    test:
-      - profiles#req-11
+    documentation: "The test covers reference architectures, which bind neither. In other publications a reviewer judges it."
+    test: resources/tests/chapters/obligation_words.py
   - id:
     status: DRAFT
     level: REQUIRED

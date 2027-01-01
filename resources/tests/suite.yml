@@ -4,11 +4,13 @@ subject: publication  # what is tested: a folder with the files of a GovStack pu
 runtime:
   python: ">=3.12"
   packages:
+    - markdown-it-py>=4.0,<5
     - ruamel.yaml>=0.18
 run:
   command: [python3, resources/tests/run.py, "{publication}", --format, json]
-  # Only when a version is being released.
-  optional: [--tag, "{tag}"]
+  optional:
+    - [--tag, "{tag}"]  # only when a version is being released
+    - [--repository, "{owner}/{name}"]  # when the repository of the publication is known
 results:
   format: json  # one result for each requirement, described in README.md
   exit_codes:

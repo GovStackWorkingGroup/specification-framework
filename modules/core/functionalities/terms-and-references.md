@@ -13,14 +13,6 @@ requirements:
     statement: "The publication writes every term entry in the machine-readable form set by Crafting GovStack Terminologies."
     documentation:
     test:
-      - terminology_parser#req-1
-      - terminology_parser#req-2
-      - terminology_parser#req-3
-      - terminology_parser#req-4
-      - terminology_parser#req-5
-      - terminology_parser#req-6
-      - terminology_parser#req-7
-      - terminology_parser#req-11
   - id:
     status: DRAFT
     level: REQUIRED
@@ -28,8 +20,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication writes `references.yml` as a map from the names of groups to lists of references."
     documentation:
-    test:
-      - page_parser#req-15
+    test: resources/tests/terms-and-references/references_file.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -37,8 +28,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has no empty group in `references.yml`."
     documentation:
-    test:
-      - page_parser#req-15/empty
+    test: resources/tests/terms-and-references/groups_of_references.py
 ---
 
 This page describes two files of `introduction/`: `terminology.yml` and `references.md`.

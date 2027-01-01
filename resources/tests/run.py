@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["ruamel.yaml>=0.18"]
+# dependencies = ["markdown-it-py>=4.0,<5", "ruamel.yaml>=0.18"]
 # ///
 """Runs the tests of the Specification Framework on a publication.
 
-    uv run resources/tests/run.py <publication> [--tag v1.0.0] [--format json]
+    uv run resources/tests/run.py <publication> [--format json]
+
+Add `--tag v1.0.0` for a publication that is being released, and `--repository <owner>/<name>` when
+the GitHub repository it is in is known.
 
 Exit code: 0 when no test found a requirement that is not met, 1 when one did, 2 when a test failed
 to run because of a fault of its own.
@@ -64,7 +67,8 @@ def run(publication, requirement):
         spec = importlib.util.spec_from_file_location(Path(test).stem, ROOT / test)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        findings = list(module.test(publication))
+        # Text that several pages include would give the same finding once per page.
+        findings = list(dict.fromkeys(module.test(publication)))
     except NotRun as reason:
         return NOT_RUN, str(reason), []
     except Exception as error:  # one broken test must not hide the results of the others
@@ -87,11 +91,12 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("publication", type=Path, help="the folder of a publication")
     parser.add_argument("--tag", help="the tag, when the publication is being released")
+    parser.add_argument("--repository", help="the GitHub repository it is in, as <owner>/<name>")
     parser.add_argument("--format", choices=("text", "json"), default="text")
     options = parser.parse_args(arguments)
     if not options.publication.is_dir():
         parser.error(f"{options.publication} is not a folder")
-    found = list(results(Publication(options.publication, options.tag)))
+    found = list(results(Publication(options.publication, options.tag, options.repository)))
     sys.stdout.reconfigure(errors="backslashreplace")
     count = {
         name: sum(r["result"] == name for r in found) for name in (MET, NOT_MET, NOT_RUN, ERROR)

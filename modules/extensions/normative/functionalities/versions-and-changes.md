@@ -14,7 +14,6 @@ requirements:
     statement: "The specification is released with a version number at least as high as its changes require."
     documentation:
     test:
-      - requirement_id_checker#req-28
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -23,7 +22,6 @@ requirements:
     statement: "The specification changes the classifier of a requirement only in a release of the type that change needs."
     documentation:
     test:
-      - requirement_id_checker#req-38
   - id:
     status: DRAFT
     level: REQUIRED

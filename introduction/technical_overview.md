@@ -93,9 +93,6 @@ The tests do not depend on the compiler or on a test harness, and `resources/tes
 how to run them. A requirement that has no test yet, or that a person has to judge, is reported as
 not run. It is never reported as met.
 
-So far only *Repository and Compilation* has tests. On the other pages, `test` still names checks of
-the compiler, such as `page_parser#req-3`, until they are moved here.
-
 **Which version of the rules.** Each release of the compiler carries a copy of one version of this
 publication. A change to a rule takes effect in a publication when the compiler that carries it is
 released, not when the change is merged here.
