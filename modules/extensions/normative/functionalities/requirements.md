@@ -13,9 +13,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every requirement a `statement` of one sentence."
     documentation:
-    test:
-      - requirements_parser#req-33
-      - requirements_parser#req-17
+    test: resources/tests/extensions/normative/requirements/statements.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -23,8 +21,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification keeps every published requirement of an extension in an extension that is published or deprecated."
     documentation:
-    test:
-      - modules_parser#req-21
+    test: resources/tests/extensions/normative/requirements/published_requirements_of_extensions.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -32,8 +29,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names in `test` only tests that exist."
     documentation:
-    test:
-      - requirements_parser#req-15
+    test: resources/tests/extensions/normative/requirements/tests_exist.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -41,8 +37,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification uses no vague or unverifiable term in a statement."
     documentation:
-    test:
-      - requirements_parser#req-18
+    test: resources/tests/extensions/normative/requirements/vague_terms.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -50,8 +45,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification uses no obligation word in a statement that contradicts its `level`."
     documentation:
-    test:
-      - requirements_parser#req-19
+    test: resources/tests/extensions/normative/requirements/obligation_words_and_level.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -59,8 +53,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification writes a requirement that follows from a choice in an extension, not as a condition in a statement."
     documentation:
-    test:
-      - requirements_parser#req-79
+    test: resources/tests/extensions/normative/requirements/conditions_in_statements.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -76,8 +69,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every classifier of a requirement one of the values defined for it."
     documentation:
-    test:
-      - requirements_parser#req-8
+    test: resources/tests/extensions/normative/requirements/values_of_classifiers.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -85,8 +77,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification writes every classifier explicitly."
     documentation:
-    test:
-      - requirements_parser#req-9
+    test: resources/tests/extensions/normative/requirements/explicit_classifiers.py
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -94,8 +85,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification lists in `documentation` the evidence for every `AUDITABLE` requirement."
     documentation:
-    test:
-      - requirements_parser#req-76
+    test: resources/tests/extensions/normative/requirements/evidence.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -103,9 +93,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification numbers a requirement when it is accepted, and not before."
     documentation:
-    test:
-      - requirements_parser#req-34
-      - requirements_parser#req-7
+    test: resources/tests/extensions/normative/requirements/numbers_and_status.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -113,8 +101,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every requirement an `id` of its own."
     documentation:
-    test:
-      - requirement_id_checker#req-7
+    test: resources/tests/extensions/normative/requirements/ids_used_once.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -123,7 +110,6 @@ requirements:
     statement: "The specification keeps every requirement of its last released version, whatever its status."
     documentation:
     test:
-      - requirement_id_checker#req-8
   - id:
     status: DRAFT
     level: REQUIRED
@@ -132,8 +118,6 @@ requirements:
     statement: "The specification gives every new requirement a number higher than every earlier one."
     documentation:
     test:
-      - requirement_id_checker#req-9
-      - requirement_id_checker#req-14
   - id:
     status: DRAFT
     level: REQUIRED
@@ -142,8 +126,6 @@ requirements:
     statement: "The specification returns no published requirement or extension to an unpublished status."
     documentation:
     test:
-      - requirement_id_checker#req-17
-      - requirement_id_checker#req-31
   - id:
     status: DRAFT
     level: REQUIRED
@@ -152,7 +134,6 @@ requirements:
     statement: "The specification returns no withdrawn requirement that had a number to any other status."
     documentation:
     test:
-      - requirement_id_checker#req-33
   - id:
     status: DRAFT
     level: REQUIRED
@@ -161,7 +142,6 @@ requirements:
     statement: "The specification keeps the `id` of every extension of its last released version."
     documentation:
     test:
-      - requirement_id_checker#req-29
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -170,7 +150,6 @@ requirements:
     statement: "The specification keeps the statement of every `IMMUTABLE` requirement."
     documentation:
     test:
-      - requirement_id_checker#req-10
   - id:
     status: DRAFT
     level: REQUIRED
@@ -178,9 +157,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification writes every choice as a requirement with `select` and at least two `options`."
     documentation:
-    test:
-      - requirements_parser#req-42
-      - requirements_parser#req-43
+    test: resources/tests/extensions/normative/requirements/choices.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -188,8 +165,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification asks in `select` for at least one option and at most the number of options."
     documentation:
-    test:
-      - requirements_parser#req-72
+    test: resources/tests/extensions/normative/requirements/number_of_options_to_meet.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -197,8 +173,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives a requirement with options no `interaction`, `api_operation_id` or `test`."
     documentation:
-    test:
-      - requirements_parser#req-45
+    test: resources/tests/extensions/normative/requirements/fields_of_a_choice.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -206,8 +181,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives the level `OPTION` to every option and to nothing else."
     documentation:
-    test:
-      - requirements_parser#req-46
+    test: resources/tests/extensions/normative/requirements/level_of_options.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -215,8 +189,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification nests no options in an option."
     documentation:
-    test:
-      - requirements_parser#req-47
+    test: resources/tests/extensions/normative/requirements/nested_options.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -224,8 +197,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification numbers every option from its requirement."
     documentation:
-    test:
-      - requirements_parser#req-48
+    test: resources/tests/extensions/normative/requirements/numbers_of_options.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -233,8 +205,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification gives every option a `key`, when it has one, that no other option or extension has."
     documentation:
-    test:
-      - requirements_parser#req-49
+    test: resources/tests/extensions/normative/requirements/keys_of_options.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -242,8 +213,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names in the `extension` of an option only an extension it declares."
     documentation:
-    test:
-      - requirements_parser#req-50
+    test: resources/tests/extensions/normative/requirements/extensions_of_options.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -251,8 +221,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names an operation in `api_operation_id` for every requirement whose `interaction` is `SERVICE_API`."
     documentation:
-    test:
-      - requirements_parser#req-37
+    test: resources/tests/extensions/normative/requirements/operations_of_service_apis.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -260,8 +229,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification names in `api_operation_id` only operations of an OpenAPI file under `resources/`."
     documentation:
-    test:
-      - requirements_parser#req-13
+    test: resources/tests/extensions/normative/requirements/operations_exist.py
   - id:
     status: DRAFT
     level: REQUIRED
@@ -289,7 +257,6 @@ requirements:
         statement: "The specification states requirements whose subject is the Building Block software."
         documentation:
         test:
-          - requirements_parser#req-40
       - id:
         key: cross-functional-requirements
         status: DRAFT
@@ -408,7 +375,7 @@ requirements:
     test:
 ```
 
-`test` is the path of a test under `resources/`. In the Specification Framework it is a list of the compiler checks that verify the requirement, such as `[toc_parser#req-3]`, because the compiler is what assesses a publication.
+`test` is the path of a test under `resources/`. It is empty until the requirement has a test. A test does not depend on the test harness that runs it.
 
 ## Classifiers
 

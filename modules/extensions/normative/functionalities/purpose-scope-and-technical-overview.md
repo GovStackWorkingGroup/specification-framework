@@ -13,7 +13,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The specification introduces its subject in `purpose.md`, `scope.md` and `technical_overview.md`, in this order."
     documentation:
-    test:
+    test: resources/tests/extensions/normative/purpose-scope-and-technical-overview/introduction_files.py
   - id:
     status: DRAFT
     level: REQUIRED

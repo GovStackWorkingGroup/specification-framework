@@ -47,7 +47,7 @@ Proposed option: **Option 2**.
 3. `modules/extensions/` holds two extensions. `publication` is for publications that state no requirements, and `normative` for specifications. Every publication follows the core and one of them.
 4. Each extension has one requirement whose options are the types of publication. The `urn` of a publication gives its extension and its option. A publication declares neither.
 5. The subject of these requirements is the publication.
-6. The `test` field of a requirement lists the compiler checks that verify it. A requirement with no check is reported as not checked.
+6. The `test` field of a requirement names its test, a file in `resources/tests/` of this repository, as in any other specification. The tests examine a publication and depend neither on the compiler nor on a test harness. A requirement without a test is reported as not checked.
 7. A failed check is an error only if its requirement is `REQUIRED` and `PUBLISHED`. Every other failure is a warning.
 8. The compiler carries a copy of one version of the framework, and checks the framework with that copy.
 9. *Compiling Publications* moves from the GovStack Process to the framework. The GovStack Process keeps the types of publication, the namespaces, the publication tracks, *Writing Pages* and the GovStack Index.

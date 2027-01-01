@@ -1,0 +1,15 @@
+---
+toc:
+  introduction:
+    - purpose.md
+    - scope.md
+    - technical_overview.md
+    - terminology.yml
+    - references.yml
+  modules:
+    - core:
+        - introduction.md
+        - functionalities/functionality-a.md
+  resources:
+    - api/
+    - guide.md

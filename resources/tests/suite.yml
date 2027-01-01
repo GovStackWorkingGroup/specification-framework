@@ -1,0 +1,19 @@
+# How to run the tests of this specification. Written for any test harness, and for the compiler,
+# which puts it in the bundle. The format is a proposal.
+subject: publication  # what is tested: a folder with the files of a GovStack publication
+runtime:
+  python: ">=3.12"
+  packages:
+    - markdown-it-py>=4.0,<5
+    - ruamel.yaml>=0.18
+run:
+  command: [python3, resources/tests/run.py, "{publication}", --format, json]
+  optional:
+    - [--tag, "{tag}"]  # only when a version is being released
+    - [--repository, "{owner}/{name}"]  # when the repository of the publication is known
+results:
+  format: json  # one result for each requirement, described in README.md
+  exit_codes:
+    0: No test found a requirement that is not met.
+    1: At least one requirement is not met.
+    2: At least one test could not run because of a fault of its own.
